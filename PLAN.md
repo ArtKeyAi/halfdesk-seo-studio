@@ -44,23 +44,25 @@ has at most one primary button.
 ### Onboarding (first run, inside Home)
 
 Home shows the onboarding while the `domains` collection has no row with role `mine` (a collection, not a file, so
-the trigger can't be fooled by files outside `data/`), as a calm stepper in one panel (Back, Continue, Skip):
+the trigger can't be fooled by files outside `data/`), as a calm stepper in one panel (Back, Continue, Skip).
 
-1. **Welcome.** One sentence on what SEO Studio does and the four things it will set up. "Set up your site".
-2. **Your site.** Domain, business name, what you sell, who it's for, country and language. Writes `brand/profile.md`
-   and the `domains` row with role `mine`.
-3. **Competitors.** Up to five domains, with a hint ("sites that rank for what you sell"). Writes `domains` rows with
-   role `competitor`.
-4. **Your voice.** Tone (Segmented), how you'd describe the business to a friend, words you never use, and "things
-   only you know" (real stories, numbers, opinions). Writes `brand/voice.md` and `brand/experience.md`. The
-   writers draw first-hand angles only from there: nothing is invented.
-5. **Connect.** What each connection unlocks, with Check connections: a quick action that reports which keys it can
-   see, never their values. A reserved key (a password or token) reaches only its gated action, so the check reports
-   its unreserved partner instead ("WordPress address and user set; the password is checked when you publish"):
-   Ahrefs key (DR, free), WordPress, Ghost or a folder (publishing), email (outreach), Search Console (rankings,
-   optional), DataForSEO (optional, paid). Everything is optional; "Connect in the app" says where.
-6. **First quick win.** One click runs Check DR, a 50-page Audit site and Find keywords from the profile; the
-   RunPanel shows them, and Home fills in. "Go to Home".
+Four short steps, "about two minutes", each but the first skippable (only the domain is required; everything else
+can be filled in later on Voice and Settings), with "Step N of 4" and the real work happening in the steps:
+
+1. **Your site.** One line on what SEO Studio does, then the domain (required), business name, what you sell and who
+   it's for (optional). Writes `brand/profile.md` and the `domains` row with role `mine`.
+2. **Competitors.** Up to five domains ("sites that rank for what you sell"). Writes `domains` rows with role
+   `competitor`. Skip.
+3. **Your voice.** Tone (Segmented), how you'd describe the business to a friend, words you never use, and "things
+   only you know" (real stories, numbers, opinions). Writes `brand/voice.md` and `brand/experience.md`; the writers
+   draw first-hand angles only from there, so nothing is invented. Skip.
+4. **First checks.** "Run first checks" (primary) starts Check DR, a 50-page Audit site and Find keywords from the
+   profile; the RunPanel shows them and the step ticks each one off as it ends. Beside it, a compact "What's
+   connected" list: what each connection unlocks and Check connections (a quick action that reports the keys it can
+   see, never their values). A reserved key (a password or token) reaches only its gated action, so the check
+   reports its unreserved partner instead ("WordPress address and user set; the password is checked when you
+   publish"). Ahrefs (DR, free), WordPress, Ghost or a folder (publishing), email (outreach), Search Console
+   (rankings) and DataForSEO (paid) are all optional; "Connect in the app" says where. "Go to Home" ends it.
 
 The onboarding's state is `data/onboarding.json` (step and answers so far), so a reload resumes it.
 
