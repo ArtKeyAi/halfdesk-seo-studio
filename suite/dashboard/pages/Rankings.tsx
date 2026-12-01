@@ -73,7 +73,7 @@ export function Rankings() {
             setOpen(true);
           }}
           columns={[
-            { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) || row.id },
+            { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) || row.id, render: (row) => str(row.fields.keyword) || row.id },
             { key: 'position', title: 'Position', numeric: true, width: '96px', value: (row) => num(row.fields.position) ?? 999, render: (row) => (num(row.fields.position) === null ? <span className="text-fg-tertiary">Not in top 100</span> : String(num(row.fields.position))) },
             {
               key: 'change',

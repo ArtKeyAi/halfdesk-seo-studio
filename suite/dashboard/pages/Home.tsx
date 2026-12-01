@@ -6,7 +6,7 @@ import {
   Metrics,
   Notice,
   Page,
-  RecordTable,
+  Table,
   Section,
   seriesFromHistory,
   Skeleton,
@@ -18,6 +18,7 @@ import {
   usePages,
   useRecordHistory,
   WorkflowButton,
+  type RecordRow,
   type StatusTone,
 } from '@dashagent/dashboard';
 import { Attribution } from '../components/Attribution';
@@ -120,21 +121,7 @@ function Studio({ domain, name }: { domain: string; name: string }) {
 
       <NeedsYou />
 
-      <Section title="Next to write" description="Planned posts, soonest first.">
-        <RecordTable
-          collection="posts"
-          where={{ status: 'planned' }}
-          fields={['title', 'keyword', 'planned']}
-          render={{ planned: (row) => formatDay(row.fields.planned) }}
-          pageSize={5}
-          rowActions={(row) => (
-            <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug: str(row.fields.slug) || row.id, keyword: str(row.fields.keyword) }} size="sm">
-              Write post
-            </WorkflowButton>
-          )}
-          empty="Nothing planned. Plan calendar picks the next keywords to write about."
-        />
-      </Section>
+      <NextToWrite />
     </Page>
   );
 }
@@ -145,6 +132,39 @@ interface Need {
   text: string;
   page: string;
   verb: string;
+}
+
+/** The next planned posts, soonest first, each with Write post. */
+function NextToWrite() {
+  const planned = useCollection('posts', { where: { status: 'planned' }, limit: 200 });
+  const rows = [...(planned.data ?? [])].sort((a, b) => str(a.fields.planned).localeCompare(str(b.fields.planned))).slice(0, 5);
+  return (
+    <Section title="Next to write" description="Planned posts, soonest first.">
+      {planned.error && <Notice tone="failed">{planned.error}</Notice>}
+      <Table<RecordRow>
+        rows={planned.loading && planned.data === undefined ? undefined : rows}
+        loading={planned.loading && planned.data === undefined}
+        rowKey={(row) => row.id}
+        columns={[
+          { key: 'title', title: 'Post', sortable: false, render: (row) => str(row.fields.title) || row.id },
+          { key: 'keyword', title: 'Keyword', sortable: false, render: (row) => str(row.fields.keyword) || DASH },
+          { key: 'planned', title: 'Planned for', sortable: false, width: '136px', render: (row) => formatDay(row.fields.planned) },
+          {
+            key: 'actions',
+            title: '',
+            sortable: false,
+            sticky: true,
+            render: (row) => (
+              <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug: str(row.fields.slug) || row.id, keyword: str(row.fields.keyword) }} size="sm">
+                Write post
+              </WorkflowButton>
+            ),
+          },
+        ]}
+        empty="Nothing planned. Plan calendar picks the next keywords to write about."
+      />
+    </Section>
+  );
 }
 
 /** What needs the person, each with where to act on it. */

@@ -31,6 +31,9 @@ const STAGES = [
   { id: 'lost', label: 'Lost' },
 ];
 
+/** A prospect's kind in sentence case, with PR as people write it. */
+const kindLabel = (value: unknown) => (str(value) === 'digital pr' ? 'Digital PR' : sentence(value));
+
 async function setStatus(row: RecordRow, status: string) {
   await upsertRecord({ collection: 'prospects', id: row.id, fields: { status, ...(status === 'won' || status === 'lost' ? { nextFollowUp: '' } : {}) } });
   if (status === 'won') {
@@ -45,7 +48,7 @@ function ProspectVerb({ row }: { row: RecordRow }) {
   const contact = str(row.fields.contact);
   if ((status === 'found' || status === 'qualified') && !contact)
     return (
-      <ActionButton name="find-contacts" collection="prospects" record={row} inputs={{ url: str(row.fields.url) || row.id }} size="sm">
+      <ActionButton name="find-contacts" collection="prospects" record={row} inputs={{ url: str(row.fields.url) || row.id }} size="sm" variant="secondary">
         Find contact
       </ActionButton>
     );
@@ -129,7 +132,7 @@ export function LinkBuilding() {
       {view === 'prospects' ? (
         <div className="flex flex-col gap-3">
           <Toolbar end={<SearchInput value={query} onChange={setQuery} placeholder="Search pages or contacts" />}>
-            <Segmented value={kind} onValueChange={setKind} options={kinds.map((value) => ({ value, label: value === 'all' ? 'All kinds' : sentence(value) }))} aria-label="Kind" />
+            <Segmented value={kind} onValueChange={setKind} options={kinds.map((value) => ({ value, label: value === 'all' ? 'All kinds' : kindLabel(value) }))} aria-label="Kind" />
           </Toolbar>
           <Table<RecordRow>
             rows={prospects.loading && prospects.data === undefined ? undefined : visible}
@@ -143,12 +146,12 @@ export function LinkBuilding() {
             }}
             columns={[
               { key: 'page', title: 'Page', value: (row) => shortUrl(row.fields.url || row.id), render: (row) => <span className="truncate" title={str(row.fields.url) || row.id}>{shortUrl(row.fields.url || row.id)}</span> },
-              { key: 'kind', title: 'Kind', width: '144px', value: (row) => str(row.fields.kind), render: (row) => sentence(row.fields.kind) },
+              { key: 'kind', title: 'Kind', width: '144px', value: (row) => str(row.fields.kind), render: (row) => kindLabel(row.fields.kind) },
               { key: 'dr', title: 'DR', numeric: true, width: '72px', value: (row) => num(row.fields.dr), render: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))) },
               { key: 'contact', title: 'Contact', value: (row) => str(row.fields.contact), render: (row) => (str(row.fields.contact) ? <span className="truncate" title={str(row.fields.contact)}>{str(row.fields.contactName) || str(row.fields.contact)}</span> : <span className="text-fg-tertiary">{DASH}</span>) },
               { key: 'status', title: 'Status', width: '120px', value: (row) => STAGES.findIndex((entry) => entry.id === row.fields.status), render: (row) => <Status value={row.fields.status} /> },
               { key: 'next', title: 'Follow-up', width: '112px', value: (row) => str(row.fields.nextFollowUp), render: (row) => (str(row.fields.nextFollowUp) ? <span className={str(row.fields.nextFollowUp) <= today() ? 'text-fg' : 'text-fg-secondary'}>{formatDay(row.fields.nextFollowUp, true)}</span> : DASH) },
-              { key: 'actions', title: '', sortable: false, sticky: true, render: (row) => <ProspectVerb row={row} /> },
+              { key: 'actions', title: '', sortable: false, sticky: true, width: '176px', render: (row) => <ProspectVerb row={row} /> },
             ]}
             empty={rows.length === 0 ? 'No prospects yet. Find prospects searches for resource pages, guest posts, broken links and mentions that fit your site.' : 'No prospects match.'}
           />
@@ -167,7 +170,7 @@ export function LinkBuilding() {
           columns={[
             { key: 'subject', title: 'Subject', value: (row) => str(row.fields.subject), render: (row) => <span title={str(row.fields.subject)}>{str(row.fields.subject) || row.id}</span> },
             { key: 'to', title: 'To', value: (row) => str(row.fields.to), render: (row) => <span className="truncate" title={str(row.fields.to)}>{str(row.fields.to) || DASH}</span> },
-            { key: 'step', title: 'Step', numeric: true, width: '72px', value: (row) => num(row.fields.step) },
+            { key: 'step', title: 'Step', numeric: true, width: '72px', value: (row) => num(row.fields.step), render: (row) => String(num(row.fields.step) ?? 1) },
             { key: 'status', title: 'Status', width: '112px', value: (row) => str(row.fields.status), render: (row) => <Status value={row.fields.status} /> },
             { key: 'humanScore', title: 'Reads human', numeric: true, width: '120px', value: (row) => num(row.fields.humanScore), render: (row) => score(row.fields.humanScore) },
             { key: 'when', title: 'Sent or due', width: '128px', value: (row) => str(row.fields.sentAt) || str(row.fields.sendAfter), render: (row) => (str(row.fields.sentAt) ? formatDay(row.fields.sentAt, true) : str(row.fields.sendAfter) ? `Due ${formatDay(row.fields.sendAfter, true)}` : DASH) },
@@ -213,7 +216,7 @@ export function LinkBuilding() {
 
 function ProspectDetail({ row, emails, onOpenEmail }: { row: RecordRow; emails: RecordRow[]; onOpenEmail: (row: RecordRow) => void }) {
   const facts: Array<[string, string]> = [
-    ['Kind', sentence(row.fields.kind)],
+    ['Kind', kindLabel(row.fields.kind)],
     ['Domain Rating', num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))],
     ['Contact', [str(row.fields.contactName), str(row.fields.contact)].filter(Boolean).join(' · ') || DASH],
     ['Contact page', shortUrl(row.fields.contactPage) || DASH],

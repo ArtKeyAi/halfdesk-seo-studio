@@ -83,7 +83,7 @@ export function Content() {
             onRowClick={openRow}
             columns={[
               { key: 'title', title: 'Post', value: (row) => str(row.fields.title) || row.id, render: (row) => <span title={str(row.fields.title) || row.id}>{str(row.fields.title) || row.id}</span> },
-              { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) },
+              { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword), render: (row) => str(row.fields.keyword) || DASH },
               { key: 'status', title: 'Status', width: '120px', value: (row) => ORDER[str(row.fields.status)] ?? 0, render: (row) => <Status value={row.fields.status} /> },
               { key: 'seoScore', title: 'SEO', numeric: true, width: '80px', value: (row) => num(row.fields.seoScore), render: (row) => score(row.fields.seoScore) },
               { key: 'humanScore', title: 'Reads human', numeric: true, width: '120px', value: (row) => num(row.fields.humanScore), render: (row) => score(row.fields.humanScore) },
