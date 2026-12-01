@@ -1,0 +1,150 @@
+import {
+  ActionButton,
+  Button,
+  formatCount,
+  Input,
+  LineChart,
+  Metric,
+  Metrics,
+  Notice,
+  Page,
+  Section,
+  seriesFromHistory,
+  Sheet,
+  Table,
+  upsertRecord,
+  useCollection,
+  useRecordHistory,
+  WorkflowButton,
+  type RecordRow,
+} from '@dashagent/dashboard';
+import { useState, type FormEvent } from 'react';
+import { Waiting } from '../components/Waiting';
+import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../components/util';
+
+const SOURCE = { 'search-console': 'Search Console', dataforseo: 'DataForSEO', manual: 'Typed in' } as Record<string, string>;
+
+export function Rankings() {
+  const rankings = useCollection('rankings', { limit: 1000 });
+  const [shownId, setShownId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const rows = rankings.data ?? [];
+  const shown = rows.find((row) => row.id === shownId) ?? null;
+  const positions = rows.map((row) => num(row.fields.position)).filter((value): value is number => value !== null);
+  const top3 = positions.filter((value) => value <= 3).length;
+  const top10 = positions.filter((value) => value <= 10).length;
+  const average = positions.length ? positions.reduce((sum, value) => sum + value, 0) / positions.length : null;
+  const clicks = rows.reduce((sum, row) => sum + (num(row.fields.clicks) ?? 0), 0);
+  const improved = rows.filter((row) => num(row.fields.previous) !== null && num(row.fields.position) !== null && (num(row.fields.position) as number) < (num(row.fields.previous) as number)).length;
+
+  return (
+    <Page
+      title="Rankings"
+      description="Where your pages rank on Google for the keywords you track. Free from Search Console when it's linked; or bought from DataForSEO, up to $0.15 a check."
+      actions={
+        <div className="flex items-center gap-2">
+          <ActionButton name="buy-data" inputs={{ task: 'rankings' }}>
+            Buy rankings
+          </ActionButton>
+          <WorkflowButton workflow="import-search-console" variant="primary">
+            Import from Search Console
+          </WorkflowButton>
+        </div>
+      }
+    >
+      <Waiting kinds={['money']} title="Waiting for your approval" description="Paid data runs only after you approve its cost." />
+      {rankings.error && <Notice tone="failed">{rankings.error}</Notice>}
+      <Metrics>
+        <Metric label="Tracked" value={formatCount(rows.length)} hint={`${positions.length} ranking in the results`} />
+        <Metric label="Top 3" value={formatCount(top3)} hint="Positions 1 to 3" />
+        <Metric label="Top 10" value={formatCount(top10)} hint={`${improved} moved up at the last check`} />
+        <Metric label="Average position" value={average === null ? DASH : average.toFixed(1)} hint="Of the ranking keywords" />
+        <Metric label="Clicks" value={clicks ? formatCount(clicks) : DASH} hint="Last 28 days, from Search Console" />
+      </Metrics>
+      <Section title="Tracked keywords" description="Open one for its position over time." actions={<TrackKeyword />}>
+        <Table<RecordRow>
+          rows={rankings.loading && rankings.data === undefined ? undefined : rows}
+          loading={rankings.loading && rankings.data === undefined}
+          rowKey={(row) => row.id}
+          initialSort={{ key: 'position', direction: 'asc' }}
+          selectedKey={open ? shownId : null}
+          onRowClick={(row) => {
+            setShownId(row.id);
+            setOpen(true);
+          }}
+          columns={[
+            { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) || row.id },
+            { key: 'position', title: 'Position', numeric: true, width: '96px', value: (row) => num(row.fields.position) ?? 999, render: (row) => (num(row.fields.position) === null ? <span className="text-fg-tertiary">Not in top 100</span> : String(num(row.fields.position))) },
+            {
+              key: 'change',
+              title: 'Change',
+              numeric: true,
+              width: '96px',
+              value: (row) => (num(row.fields.previous) !== null && num(row.fields.position) !== null ? (num(row.fields.previous) as number) - (num(row.fields.position) as number) : null),
+              render: (row) => {
+                const before = num(row.fields.previous);
+                const now = num(row.fields.position);
+                if (before === null || now === null) return DASH;
+                const moved = before - now;
+                return moved === 0 ? '0' : moved > 0 ? `Up ${moved}` : `Down ${-moved}`;
+              },
+            },
+            { key: 'best', title: 'Best', numeric: true, width: '80px', value: (row) => num(row.fields.best), render: (row) => (num(row.fields.best) === null ? DASH : String(num(row.fields.best))) },
+            { key: 'url', title: 'Ranking page', value: (row) => str(row.fields.url), render: (row) => <span className="truncate" title={str(row.fields.url)}>{shortUrl(row.fields.url) || DASH}</span> },
+            { key: 'clicks', title: 'Clicks', numeric: true, width: '88px', value: (row) => num(row.fields.clicks), render: (row) => (num(row.fields.clicks) === null ? DASH : formatCount(num(row.fields.clicks) as number)) },
+            { key: 'source', title: 'Source', width: '136px', value: (row) => str(row.fields.source), render: (row) => SOURCE[str(row.fields.source)] ?? sentence(row.fields.source) },
+          ]}
+          empty="No keywords tracked yet. Import from Search Console, or track a keyword and buy its ranking."
+        />
+      </Section>
+      <Sheet open={open && shown !== null} onOpenChange={setOpen} title={shown ? str(shown.fields.keyword) || shown.id : ''} description={shown ? `Checked ${formatDay(shown.fields.checkedAt)} · ${SOURCE[str(shown.fields.source)] ?? ''}` : undefined} size="lg">
+        {shown && <PositionHistory id={shown.id} />}
+      </Sheet>
+    </Page>
+  );
+}
+
+function PositionHistory({ id }: { id: string }) {
+  const history = useRecordHistory('rankings', { id });
+  const points = seriesFromHistory(history.data ?? [], 'position')
+    .filter((point) => point.value !== null)
+    .map((point) => ({ day: today(new Date(point.at)), position: point.value }));
+  return (
+    <div className="flex flex-col gap-3">
+      <LineChart data={points} x="day" series={[{ key: 'position', label: 'Position (lower is better)' }]} height={220} label="Position over time" empty="One point per check." />
+      <p className="text-caption text-fg-tertiary">Position 1 is the top of the results, so a falling line means the page is climbing.</p>
+    </div>
+  );
+}
+
+function TrackKeyword() {
+  const [value, setValue] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    const keyword = value.trim().toLowerCase();
+    if (!keyword) return;
+    setBusy(true);
+    setProblem(null);
+    try {
+      await upsertRecord({ collection: 'rankings', id: keyword, fields: { keyword, source: 'manual' } });
+      setValue('');
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form onSubmit={submit} className="flex items-start gap-2">
+      <div className="flex flex-col gap-1">
+        <Input aria-label="Keyword to track" value={value} onChange={(event) => setValue(event.target.value)} placeholder="cold brew ratio" className="h-7 w-48" />
+        {problem && <span className="text-caption text-fg-secondary">{problem}</span>}
+      </div>
+      <Button type="submit" size="sm" disabled={busy || !value.trim()}>
+        Track keyword
+      </Button>
+    </form>
+  );
+}
