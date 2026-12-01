@@ -1,0 +1,36 @@
+# Decisions
+
+*Made by the SEO Studio session without asking, as `SUITE-RULES.md` says. Newest last.*
+
+1. **Onboarding lives in the dashboard, not in `setup:`.** A dashboard can't read setup values (`useSuite()` has no
+   setup answers), so the profile the onboarding collects is `brand/profile.md` plus the `domains` collection, which
+   both the agents and the dashboard read. `setup:` stays empty, so Setup never blocks the first run.
+2. **Every key is optional.** The suite is useful on free sources (autocomplete, Openverse, a local crawl, public
+   pages) and local data. Each key unlocks one thing: Ahrefs (DR), WordPress or Ghost or a folder (publish), SMTP or
+   Resend (send), DataForSEO (paid data), and the optional `gsc` MCP server (rankings).
+3. **DR from Ahrefs' free endpoint only.** `GET https://api.ahrefs.com/v3/public/domain-rating-free?target=<domain>&version=dr4`
+   with `Authorization: Bearer <AHREFS_API_KEY>`; the response is `{ "domain_rating": { "domain_rating": <float>,
+   "license": <url> } }` (docs checked 2026-12-01). Its licence (checked the same day) requires "Domain Rating by
+   Ahrefs" with a link to https://ahrefs.com/ next to any DR shown, and forbids bulk harvesting, so every DR on the
+   dashboard carries the attribution, and `check-dr` sends about one request a second, at most 200 a run, only for
+   domains the user tracks. The key isn't reserved: it's free and spends nothing, so no gate is needed.
+4. **No `dr3`.** `version=dr4` (the new model) is used for every request, so a domain's history never mixes models.
+5. **Rankings: no scraping of Google.** Free rankings come from Search Console through an MCP server the user links
+   (optional); paid ones from DataForSEO behind a `money` gate; or typed in. Scraping search results breaks the engines'
+   terms and gets blocked.
+6. **One DataForSEO action.** A key has one owner, so rankings and volumes share `buy-data` (input `task`). Its gate
+   states the most a run can cost, $0.15 (live SERP at $0.002 per 10 results, depth 30, at most 25 keywords; or one
+   search-volume task at $0.09), and the script enforces that cap.
+7. **Publishing and sending are actions, not agents.** `publish-post` and `send-email` are scripts behind `publish` and
+   `send` gates, with the passwords reserved to them. A script is deterministic and re-checks the text before it leaves.
+8. **The reads-human bar is enforced in code.** `publish-post` and `send-email` run the same checker the agents use
+   and refuse text under the bar (parameter, default 80), so no unreviewed AI-sounding text is published or sent.
+9. **Honest "avoid AI detection".** It means better writing in the user's voice: specific details, varied rhythm, no AI
+   tells. It never means invented facts, quotes, reviews, statistics or experiences, and never tricks such as
+   homoglyphs or invisible characters. First-hand angles come only from `brand/experience.md`, which the user writes.
+10. **Email by SMTP with vendored nodemailer** (MIT-0, `nodemailer/nodemailer`, no dependencies), or Resend's HTTPS API.
+    Replies aren't read (no mailbox access); the user marks a prospect Replied, Won or Lost on Link building.
+11. **Images from Openverse** (free, no key): only CC0, public-domain and CC BY images, saved with their credit, which
+    goes into the caption. No image generation (it would need a paid key).
+12. **Demo data isn't packed.** `data/` holds a synthetic business for `dashagent dev` and screenshots; the `.dsuite`
+    ships without data (as `pack` does), so a new install starts on the onboarding.

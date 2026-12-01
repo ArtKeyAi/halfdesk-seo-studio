@@ -1,0 +1,186 @@
+# SEO Studio: plan
+
+*Written 2026-12-01 by the SEO Studio session. The rules are `..\SUITE-RULES.md`; the decisions behind this plan are
+in `DECISIONS.md`.*
+
+## The product
+
+**SEO Studio is the SEO tool a small business runs its whole organic growth from**: keywords and a content calendar,
+blog posts written end to end, link building with outreach, backlink and Domain Rating tracking, rankings and site
+health. The agents are invisible: every verb is a button on the page where its work is, and their runs show in the
+RunPanel and on Activity.
+
+What the user asked for, word by word, and where it lives:
+
+| The user's words | Where |
+|---|---|
+| "seo fully" | Keywords, Content, Rankings, Site health, Home |
+| "backlinks and everything" | Link building (prospects, outreach, pipeline) |
+| "backlinks traking" | Backlinks (each won link checked live or lost on a schedule: anchor, rel) |
+| "dr traking use the free ahref api" | Authority (DR history for you, competitors and prospects), `check-dr` |
+| "writing blog posts too" | Content (brief → outline → draft → reads-human → SEO check → images → publish gate) |
+| "avoid ai detection for all of this things" | Voice page, the `humanizer` skill and agent, `check-text`, and the publish and send scripts refuse text under the bar |
+| "find already built skills and apps on github and copy code" | `third_party/`, `THIRD_PARTY.md`, the sources table below |
+
+### Pages
+
+The sidebar, in order. Every page has loading, error and empty states, works with the demo data and with none, and
+has at most one primary button.
+
+| Page | Icon | What's on it | Primary verb |
+|---|---|---|---|
+| **Home** | Home | First run: the onboarding (below). After: 5 KPIs (Domain Rating with its sparkline and "Domain Rating by Ahrefs", links won, posts published, keywords in the top 10, waiting for you); quick actions; "Needs you" (gates waiting, lost links, follow-ups due, site errors); "Next to write" | Write a post |
+| **Keywords** | Search | Keywords table (term, cluster, intent, volume, difficulty, source, status) with search and filters; a Clusters view (Segmented: Keywords / Clusters), each cluster with its count, pillar and coverage; row verbs Write brief / Write post; Plan calendar | Find keywords |
+| **Content** | Newspaper | Segmented: Library / Calendar. "Ready to publish" gate cards. Library: posts (title, keyword, status, SEO score, reads-human score, words, date) whose row opens the post sheet (Tabs: Post, Brief, Checks, Images) with `BundleView`'s parts. Calendar: a month grid of planned and published posts, with Previous / Next | Write a post |
+| **Link building** | Users | Segmented: Prospects / Outreach. A pipeline strip (found → contacted → replied → won / lost with counts). "Emails to send" gate cards. Prospects: table (site, page, kind, DR, contact, status, next follow-up), row verbs Find contact / Write pitch / Mark replied / Won / Lost. Outreach: every email (to, subject, step, status, reads-human score, send after) opening its text | Find prospects |
+| **Backlinks** | Link | Won links (linking page, target, anchor, rel, DR, status live / lost / changed, last checked); a chart of live links over time; a "Lost this week" notice; schedule proposal for a daily check | Check links |
+| **Authority** | TrendingUp | DR over time for your site (LineChart) and competitors (up to 4 series), a compare table (domain, role, DR, change in 30 days, last checked), the prospects' DR spread; the Ahrefs attribution beside every DR; Add competitor | Check DR |
+| **Rankings** | Chart | Tracked keywords (position, change, best, URL, source, checked); a row opens its position chart; where the data comes from (Search Console via MCP when linked, DataForSEO behind a money gate, or typed in) | Check rankings |
+| **Site health** | Clipboard | Health score and its chart over audits; issues by severity (Segmented: errors / warnings / notices), each with its pages and the fix in plain words; the latest audit report | Audit site |
+| **Voice** | Pen | The brand profile, voice and "things only you know", each read in `DocumentView` with Edit; the reads-human rules; Check text: paste any text, see its score and every flagged line | Check text |
+| Activity (secondary) | Activity | `Approvals`, `History` | – |
+| Settings (secondary) | Settings | Your site and competitors, connections (Check connections), schedules (propose: links daily, DR weekly, rankings weekly, audit monthly, follow-ups daily), `Parameters` | – |
+
+### Onboarding (first run, inside Home)
+
+Home shows the onboarding while `brand/profile.md` is missing, as a calm stepper in one panel (Back, Continue, Skip):
+
+1. **Welcome.** One sentence on what SEO Studio does and the four things it will set up. "Set up your site".
+2. **Your site.** Domain, business name, what you sell, who it's for, country and language. Writes `brand/profile.md`
+   and the `domains` row with role `mine`.
+3. **Competitors.** Up to five domains, with a hint ("sites that rank for what you sell"). Writes `domains` rows with
+   role `competitor`.
+4. **Your voice.** Tone (Segmented), how you'd describe the business to a friend, words you never use, and "things
+   only you know" (real stories, numbers, opinions). Writes `brand/voice.md` and `brand/experience.md`. The
+   writers draw first-hand angles only from there: nothing is invented.
+5. **Connect.** What each connection unlocks, with Check connections (a quick action that reports which keys are
+   set, never their values): Ahrefs key (DR, free), WordPress or Ghost (publishing), email (outreach), Search Console
+   (rankings, optional), DataForSEO (optional, paid). Everything is optional; "Connect in the app" says where.
+6. **First quick win.** One click runs Check DR, a 50-page Audit site and Find keywords from the profile; the
+   RunPanel shows them, and Home fills in. "Go to Home".
+
+The onboarding's state is `settings/onboarding.json` (step and done), so a reload resumes it.
+
+### Data (`suite.yaml`)
+
+**Collections** (key first; every status is a `choice`):
+
+| Collection | Key | Fields |
+|---|---|---|
+| `domains` | `domain` | role (mine, competitor, prospect), name, dr, checkedAt, note |
+| `keywords` | `term` | cluster, intent (informational, commercial, transactional, navigational), volume, difficulty, source (autocomplete, questions, competitor, search-console, dataforseo, manual), status (new, planned, brief, writing, published, skipped), post, priority |
+| `posts` | `slug` | title, keyword, cluster, status (planned, brief, drafting, editing, review, published), planned (date), publishedAt, url, words, seoScore, humanScore, target (wordpress, ghost, folder) |
+| `prospects` | `url` | domain, kind (guest post, resource page, broken link, unlinked mention, competitor gap, digital pr), dr, contact, contactName, contactPage, status (found, qualified, contacted, replied, won, lost), step, nextFollowUp, target, note |
+| `outreach` | `id` | prospect, to, subject, step, status (draft, approved, sent, replied, bounced), humanScore, sendAfter, sentAt, file |
+| `backlinks` | `url` | domain, target, anchor, rel (follow, nofollow, ugc, sponsored), status (pending, live, changed, lost), dr, firstSeen, checkedAt, source (outreach, found, manual), note |
+| `rankings` | `keyword` | position, previous, best, url, source (search-console, dataforseo, manual), checkedAt |
+| `audits` | `id` | pages, errors, warnings, notices, score, finishedAt, report |
+| `issues` | `id` | check, severity (error, warning, notice), url, detail, fix, status (open, fixed, ignored), firstSeen, lastSeen |
+
+Charts come from each row's history (`seriesFromHistory`): DR per domain, position per keyword, link status.
+
+**Bundle** `posts` at `posts/{slug}`, collection `posts`, primary `post.md`, parts: `brief.md` (strategist),
+`outline.md` (writer), `draft.md` (writer), `post.md` (humanizer), `checks/seo.json`, `checks/human.json`,
+`images/*` (optional), `schema.json` (seo-editor).
+
+**Outputs:** `pitches/**`, `reports/**`, `audits/**`, `brand/**`.
+
+### Agents (`agents/*.md`)
+
+| Agent | Job | Skills |
+|---|---|---|
+| `strategist` | keyword research, clusters, intent, SERP analysis, briefs, the calendar, competitor gaps | keyword-research, content-brief, topic-clusters |
+| `writer` | outline and draft from the brief, in the voice | blog-writing |
+| `humanizer` | the reads-human pass on any text, until `check-text` passes; never adds facts | humanizer |
+| `seo-editor` | on-page SEO: title, meta, headings, internal links, schema JSON-LD, alt text, images | on-page-seo, schema |
+| `prospector` | link prospects of each kind, contact discovery, qualifying by DR | link-prospecting |
+| `outreach-writer` | personalised three-step sequences, humanized and checked | outreach |
+| `analyst` | rankings from Search Console, the monthly report, fixes for site issues | seo-reporting |
+
+### Actions (scripts, Node 22, no npm dependencies)
+
+| Action | Gate | Keys | What it does |
+|---|---|---|---|
+| `check-dr` | – | `AHREFS_API_KEY` | Ahrefs' free `GET /v3/public/domain-rating-free` (`version=dr4`) for every domain row (or one domain); writes `dr`, `checkedAt`; also fills prospects' `dr`. ~1 request a second, at most 200 a run |
+| `check-links` | – | – | Fetches each won link's page, finds links to your domain, records anchor, rel and live / changed / lost |
+| `audit-site` | – | – | Local crawl of your site (robots.txt, sitemap.xml, up to N pages, same host): status codes, redirects, titles, meta descriptions, H1s, canonicals, noindex, broken internal and external links, missing alt, thin pages, sitemap coverage; writes `audits`, `issues` and `audits/<date>.md` |
+| `keyword-ideas` | – | – | Free autocomplete expansion (Google suggest, DuckDuckGo) of a seed with question and letter modifiers; adds `keywords` rows with status new |
+| `competitor-pages` | – | – | Reads a competitor's sitemap and lists its pages and titles to `reports/gaps/<domain>.json` |
+| `check-post` | – | – | On-page SEO score and reads-human score of `posts/<slug>/post.md`: writes `checks/seo.json`, `checks/human.json` and the post's scores |
+| `check-text` (quick) | – | – | The reads-human check of a file or text: score and findings, inline |
+| `find-contacts` | – | – | Reads a prospect's page and its contact, about and write-for-us pages for emails, forms and the author |
+| `find-broken-links` | – | – | Checks a resource page's outbound links and lists the dead ones (broken-link building) |
+| `find-images` | – | – | Openverse (free, no key) images for a post, CC0 / public domain / CC BY only, saved with their credit for the alt text and caption |
+| `check-connections` (quick) | – | – | Which connections are set (key names only, never values) |
+| `publish-post` | **publish** "Publish the post on your site" | `WORDPRESS_APP_PASSWORD`, `GHOST_ADMIN_API_KEY` (reserved) | WordPress REST, Ghost Admin API or Markdown to a folder (optional git commit). Refuses a post under the reads-human bar or with SEO errors |
+| `send-email` | **send** "Send the outreach email" | `SMTP_PASSWORD`, `RESEND_API_KEY` (reserved) | SMTP (vendored nodemailer, MIT-0) or Resend. Refuses an email under the reads-human bar; marks the outreach row sent and schedules the follow-up |
+| `buy-data` | **money** "Buy data from DataForSEO" · at most $0.15 a run | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` (reserved) | Rankings (Google organic, live, depth 30, ≤25 keywords) or search volumes (one task, ≤1,000 keywords) |
+
+Every script reads rows from `DASHAGENT_RECORDS_IN`, writes changes to `DASHAGENT_RECORDS_OUT`, prints a `RESULT:`
+line, and is tested against recorded fixtures (`fixtures/`) and a local test site on port 9611.
+
+### Workflows
+
+| Workflow | Inputs | Does |
+|---|---|---|
+| `onboard` | domain | Reads the homepage, fills gaps in `brand/profile.md`, runs Check DR, a 50-page Audit site and Find keywords |
+| `find-keywords` | seed | `keyword-ideas`, then the strategist clusters, sets intent and difficulty from the SERP, adds rows (status new) |
+| `plan-calendar` | weeks | Picks keywords by priority and cluster, adds `posts` rows (status planned, dated by the cadence parameter) |
+| `write-brief` | keyword (slug optional) | SERP analysis and `posts/<slug>/brief.md` |
+| `write-post` | slug, keyword | brief (if missing) → outline → draft → humanize → `check-post` until both scores pass → images and alt → status review → the `publish-post` action, which waits at its gate |
+| `refresh-post` | slug | Updates an older post against today's SERP, then the same checks and gate |
+| `find-prospects` | kind, topic | Prospects of one kind, contacts, DR; status found or qualified |
+| `pitch` | url | A three-step sequence in `pitches/<id>.md` and `outreach` rows, humanized and checked; sends step 1 with `send-email` (gate) |
+| `follow-ups` | – | Sends the follow-ups that are due, through the send gate; stops a sequence on a reply |
+| `competitor-gap` | competitor | Their pages (`competitor-pages`) against your keywords and posts: gap keywords added |
+| `import-search-console` | – | With the `gsc` MCP server: queries and pages into `rankings` and `keywords` |
+| `fix-plan` | – | The open site issues as a prioritised fix list, `reports/fix-plan-<date>.md` |
+| `monthly-report` | month | `reports/<yyyy-mm>.md`: DR, links won and lost, posts, rankings, health |
+
+### Keys (all optional: the suite runs on local data and free sources without any)
+
+`AHREFS_API_KEY`; `WORDPRESS_URL`, `WORDPRESS_USER` (not secret), `WORDPRESS_APP_PASSWORD`; `GHOST_URL` (not
+secret), `GHOST_ADMIN_API_KEY`; `PUBLISH_DIR` (not secret); `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `EMAIL_FROM` (not
+secret), `SMTP_PASSWORD`, `RESEND_API_KEY`; `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`.
+
+**MCP:** `gsc` (Google Search Console), optional, every tool `read`. The user links a shared server (for example
+`AminForou/mcp-gsc`, MIT); the suite ships none.
+
+**Parameters:** tone, post length, posts a week, reads-human bar (default 80), outreach sender name.
+
+### "Reads human" (the user's "avoid ai detection")
+
+1. **Voice files** from the onboarding: `brand/voice.md` and `brand/experience.md` ("things only you know").
+2. **The `humanizer` skill** (copied and adapted from the best MIT humanizer skill), with the rules: specific
+   details, varied sentence rhythm, first-hand angles only from `experience.md`, no AI vocabulary, no em-dash habit,
+   no formulaic intros and outros, no rule-of-three reflex, no sycophancy, plain headings.
+3. **The checker** `scripts/lib/humanlint.mjs` with `rules/ai-tells.json` (word and phrase lists copied from
+   permissive sources): AI vocabulary density, banned phrases, em dashes per 1,000 words, sentence-length variation,
+   paragraph uniformity, triads, "not X but Y", hedges, openers and closers, emoji and bold in emails. A 0–100 score
+   with every finding's line and a suggestion.
+4. **Enforced:** `publish-post` and `send-email` refuse text under the bar, so nothing leaves without passing.
+5. **Honest:** it is about quality and voice. The rules forbid invented facts, quotes, reviews, statistics and
+   experiences; numbers need a source.
+
+## Sources (licences checked)
+
+*Filled in from the GitHub research; every copy is in `THIRD_PARTY.md`.*
+
+## Tasks
+
+Phase 1 (now): research, sources, this plan. Phase 2 starts when the dev kit is READY.
+
+- [ ] T1. `dashagent new` the project; `suite.yaml` with keys, domains, collections, bundle, actions, workflows,
+      parameters, MCP; `validate` green.
+- [ ] T2. SOP (`AGENTS.md`), seven agents, skills (copied and adapted), `rules/ai-tells.json`.
+- [ ] T3. Script library: `scripts/lib/{records,http,html,humanlint,seo}.mjs`, with tests (`node --test`).
+- [ ] T4. Actions: check-dr, check-links, audit-site, keyword-ideas, competitor-pages, check-post, check-text,
+      find-contacts, find-broken-links, find-images, check-connections, publish-post, send-email, buy-data; fixtures
+      and a local test site; tests.
+- [ ] T5. Demo data (`data/`): a realistic synthetic business with months of history, generated by a script.
+- [ ] T6. Dashboard: App, Home with onboarding, Keywords, Content, Link building, Backlinks, Authority, Rankings,
+      Site health, Voice, Activity, Settings; shared components.
+- [ ] T7. Screenshots: every page, light and dark, 1024 / 1280 / 1920, demo, empty and worst data; fix what they show.
+- [ ] T8. Test instance import: Setup and Connect show only real blockers; the onboarding works.
+- [ ] T9. One real end-to-end run on a free or fake path with Codex or OpenCode, gates holding.
+- [ ] T10. `README.md`, `THIRD_PARTY.md`, `dashagent pack`, final report to the orchestrator.
