@@ -34,3 +34,12 @@
     goes into the caption. No image generation (it would need a paid key).
 12. **Demo data isn't packed.** `data/` holds a synthetic business for `dashagent dev` and screenshots; the `.dsuite`
     ships without data (as `pack` does), so a new install starts on the onboarding.
+13. **The DR response shape is confirmed second-hand.** A shared lesson (bhived, 2026-11) reports a live 200 of
+    `{"domain_rating":{"domain_rating":92.0,"license":"http://ahrefs.com/legal/domain-rating-license"}}`, zero API
+    units, one target a call, errors explained only in the body (for example a 403's JSON `error`). The client is
+    written for that shape and tolerant of `license` at the top; no real key is used here.
+14. **The onboarding trigger is a collection row** (`domains` with role `mine`), not a file, and its progress is
+    `data/onboarding.json`, where AUTHORING says lasting dashboard state goes.
+15. **`check-connections` sees only unreserved keys.** Reserved passwords and tokens reach only their gated action, so
+    the check reports each connection by its unreserved partner (address, user, sender) and says the secret is checked
+    when it's used.

@@ -43,7 +43,8 @@ has at most one primary button.
 
 ### Onboarding (first run, inside Home)
 
-Home shows the onboarding while `brand/profile.md` is missing, as a calm stepper in one panel (Back, Continue, Skip):
+Home shows the onboarding while the `domains` collection has no row with role `mine` (a collection, not a file, so
+the trigger can't be fooled by files outside `data/`), as a calm stepper in one panel (Back, Continue, Skip):
 
 1. **Welcome.** One sentence on what SEO Studio does and the four things it will set up. "Set up your site".
 2. **Your site.** Domain, business name, what you sell, who it's for, country and language. Writes `brand/profile.md`
@@ -53,13 +54,15 @@ Home shows the onboarding while `brand/profile.md` is missing, as a calm stepper
 4. **Your voice.** Tone (Segmented), how you'd describe the business to a friend, words you never use, and "things
    only you know" (real stories, numbers, opinions). Writes `brand/voice.md` and `brand/experience.md`. The
    writers draw first-hand angles only from there: nothing is invented.
-5. **Connect.** What each connection unlocks, with Check connections (a quick action that reports which keys are
-   set, never their values): Ahrefs key (DR, free), WordPress or Ghost (publishing), email (outreach), Search Console
-   (rankings, optional), DataForSEO (optional, paid). Everything is optional; "Connect in the app" says where.
+5. **Connect.** What each connection unlocks, with Check connections: a quick action that reports which keys it can
+   see, never their values. A reserved key (a password or token) reaches only its gated action, so the check reports
+   its unreserved partner instead ("WordPress address and user set; the password is checked when you publish"):
+   Ahrefs key (DR, free), WordPress, Ghost or a folder (publishing), email (outreach), Search Console (rankings,
+   optional), DataForSEO (optional, paid). Everything is optional; "Connect in the app" says where.
 6. **First quick win.** One click runs Check DR, a 50-page Audit site and Find keywords from the profile; the
    RunPanel shows them, and Home fills in. "Go to Home".
 
-The onboarding's state is `settings/onboarding.json` (step and done), so a reload resumes it.
+The onboarding's state is `data/onboarding.json` (step and answers so far), so a reload resumes it.
 
 ### Data (`suite.yaml`)
 
@@ -107,7 +110,7 @@ Charts come from each row's history (`seriesFromHistory`): DR per domain, positi
 | `keyword-ideas` | – | – | Free autocomplete expansion (Google suggest, DuckDuckGo) of a seed with question and letter modifiers; adds `keywords` rows with status new |
 | `competitor-pages` | – | – | Reads a competitor's sitemap and lists its pages and titles to `reports/gaps/<domain>.json` |
 | `check-post` | – | – | On-page SEO score and reads-human score of `posts/<slug>/post.md`: writes `checks/seo.json`, `checks/human.json` and the post's scores |
-| `check-text` (quick) | – | – | The reads-human check of a file or text: score and findings, inline |
+| `check-text` (quick) | – | – | The reads-human check of a file: score and findings, inline. Inputs reach a script only as arguments, so the Voice page writes pasted text to `data/scratch/check.md` first and passes the path |
 | `find-contacts` | – | – | Reads a prospect's page and its contact, about and write-for-us pages for emails, forms and the author |
 | `find-broken-links` | – | – | Checks a resource page's outbound links and lists the dead ones (broken-link building) |
 | `find-images` | – | – | Openverse (free, no key) images for a post, CC0 / public domain / CC BY only, saved with their credit for the alt text and caption |
@@ -117,7 +120,16 @@ Charts come from each row's history (`seriesFromHistory`): DR per domain, positi
 | `buy-data` | **money** "Buy data from DataForSEO" · at most $0.15 a run | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` (reserved) | Rankings (Google organic, live, depth 30, ≤25 keywords) or search volumes (one task, ≤1,000 keywords) |
 
 Every script reads rows from `DASHAGENT_RECORDS_IN`, writes changes to `DASHAGENT_RECORDS_OUT`, prints a `RESULT:`
-line, and is tested against recorded fixtures (`fixtures/`) and a local test site on port 9611.
+line, and makes every request through one module (`scripts/lib/http.mjs`) that the tests replace with fixtures. No
+test-only key goes into `suite.yaml`. Script tests run against a local test site (port 9611), a fake WordPress (9612)
+and a fake SMTP server (9613), all under the dev project's `test/`, never in the suite.
+
+The Ahrefs fixture is built from the docs and a shared lesson (`{"domain_rating":{"domain_rating":92.0,"license":…}}`,
+zero units, one target a call), not recorded with a real key. The client parses `license` nested or at the top,
+reads the reason from the body on 401, 403 and 429, backs off on 429, and the final report says it's untested live.
+
+Every place DR shows, the dashboard and the Markdown reports included, carries "Domain Rating by Ahrefs" linked to
+https://ahrefs.com/.
 
 ### Workflows
 
@@ -139,6 +151,8 @@ line, and is tested against recorded fixtures (`fixtures/`) and a local test sit
 
 ### Keys (all optional: the suite runs on local data and free sources without any)
 
+Keys and MCP needs default to `required: true`, so every one is written `required: false`.
+
 `AHREFS_API_KEY`; `WORDPRESS_URL`, `WORDPRESS_USER` (not secret), `WORDPRESS_APP_PASSWORD`; `GHOST_URL` (not
 secret), `GHOST_ADMIN_API_KEY`; `PUBLISH_DIR` (not secret); `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `EMAIL_FROM` (not
 secret), `SMTP_PASSWORD`, `RESEND_API_KEY`; `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`.
@@ -158,7 +172,10 @@ secret), `SMTP_PASSWORD`, `RESEND_API_KEY`; `DATAFORSEO_LOGIN`, `DATAFORSEO_PASS
    permissive sources): AI vocabulary density, banned phrases, em dashes per 1,000 words, sentence-length variation,
    paragraph uniformity, triads, "not X but Y", hedges, openers and closers, emoji and bold in emails. A 0–100 score
    with every finding's line and a suggestion.
-4. **Enforced:** `publish-post` and `send-email` refuse text under the bar, so nothing leaves without passing.
+4. **Enforced:** `publish-post` and `send-email` refuse text under the bar, so nothing leaves without passing. The
+   default bar is set only after calibration: the checker runs over a corpus of human prose (permissively licensed or
+   public-domain essays and posts) and of typical unedited model output, and the bar sits where the human texts pass
+   and the raw model texts don't. The calibration and its numbers go in `test/calibration.md`.
 5. **Honest:** it is about quality and voice. The rules forbid invented facts, quotes, reviews, statistics and
    experiences; numbers need a source.
 
@@ -169,6 +186,14 @@ secret), `SMTP_PASSWORD`, `RESEND_API_KEY`; `DATAFORSEO_LOGIN`, `DATAFORSEO_PASS
 ## Tasks
 
 Phase 1 (now): research, sources, this plan. Phase 2 starts when the dev kit is READY.
+
+**Order: one vertical slice first** (`suite.yaml` → `check-dr` → the Authority page → a screenshot), then widen.
+
+**Must ship** (the user's own words): blog writing end to end, the reads-human layer, backlink tracking, DR tracking,
+link building with outreach, Home with the onboarding.
+
+**Cut line:** if time runs short, these go first, in this order, and the plan and README say so: `buy-data`,
+`refresh-post`, `monthly-report`, `fix-plan`, `find-broken-links`, `competitor-pages` (and `competitor-gap`).
 
 - [ ] T1. `dashagent new` the project; `suite.yaml` with keys, domains, collections, bundle, actions, workflows,
       parameters, MCP; `validate` green.
@@ -182,5 +207,7 @@ Phase 1 (now): research, sources, this plan. Phase 2 starts when the dev kit is 
       Site health, Voice, Activity, Settings; shared components.
 - [ ] T7. Screenshots: every page, light and dark, 1024 / 1280 / 1920, demo, empty and worst data; fix what they show.
 - [ ] T8. Test instance import: Setup and Connect show only real blockers; the onboarding works.
-- [ ] T9. One real end-to-end run on a free or fake path with Codex or OpenCode, gates holding.
+- [ ] T9. One real end-to-end run on a free or fake path with Codex or OpenCode, gates holding: Write a post for one
+      keyword on the test instance, publishing to a folder (`PUBLISH_DIR` under `.test\`), with the publish gate
+      rejected once and approved once; plus Pitch with `send-email` to the fake SMTP server, the send gate held.
 - [ ] T10. `README.md`, `THIRD_PARTY.md`, `dashagent pack`, final report to the orchestrator.
