@@ -1,6 +1,10 @@
+<!-- Adapted from https://github.com/coreyhaines31/marketingskills (MIT, Copyright (c) 2025 Corey Haines), skills/link-building/references/risk-policy.md at 68882ca594fc09dccb6385118df4b06ded66a26e. Changed: a firmer stance for SEO Studio (it never arranges paid followed links, PBNs or link schemes; a sponsored placement is the user's own decision and purchase, with rel="sponsored" and a disclosure); "If the User Decides to Buy Followed Links" became "Judging a Site" for qualification; the repo-disclosure note replaced by SEO Studio's. -->
+
 # Risk Policy
 
-What Google treats as link spam, how to check a site before paying for a placement, how to judge a link vendor, and what to do if the profile already has problems. Policy checked against Google Search Central's spam policies, last updated 2026-08-28. Re-check before advising on a borderline case.
+What Google treats as link spam, how to judge a site before anyone writes to it, how to judge a link vendor when the user asks, and what to do if the profile already has problems. Policy checked against Google Search Central's spam policies, last updated 2026-08-28 (as the source reports it). Re-check before advising on a borderline case.
+
+**SEO Studio's rule:** no paid links without `rel="sponsored"` (or `nofollow`) and a disclosure, no private blog networks, no link farms, no automated links, no link schemes, no keyword-rich anchors in guest posts. The agents never offer money, products or link swaps for a followed link, and never promise a ranking lift.
 
 ## What Google Says
 
@@ -26,33 +30,34 @@ Paying for visibility is legitimate. The rule is about ranking credit and disclo
 | Sponsored listing in a directory or "best X" list | Yes | Needs a `sponsored` or `nofollow` link and a visible disclosure |
 | Newsletter or podcast sponsorship | Yes | Disclose it as sponsored; links in email don't pass ranking credit anyway |
 | Free product sent for review | Yes | The reviewer qualifies the link and discloses the relationship (FTC endorsement rules apply in the US) |
-| Paid guest post with a followed link | No | Google names it as link spam. The user decides; run the site checks below |
-| Paid insertion into an existing article ("niche edit," contextual link) | No | Same. Also check that the sentence reads naturally and the page is on topic |
+| Paid guest post with a followed link | No | Google names it as link spam. SEO Studio won't arrange it |
+| Paid insertion into an existing article ("niche edit," contextual link) | No | Same |
 | Rented link, paid monthly | No | Same. The link disappears when the payment stops, so any effect is temporary |
 | Sitewide or footer link package | No | The easiest paid pattern to detect. Higher risk than single placements |
 | Private blog network links | No | Don't use |
 
-A sponsored placement can still be worth buying for referral traffic and AI visibility. AI engines read the page whether or not the link passes ranking credit. Judge it on audience and citation value, and never promise the user an SEO lift from it.
+A sponsored placement can still be worth buying for referral traffic and AI visibility. AI engines read the page whether or not the link passes ranking credit. That is the user's own decision and purchase, made outside SEO Studio: say what it needs (the attribute and the disclosure), and never promise an SEO lift from it.
 
-## If the User Decides to Buy Followed Links
+If the user asks about buying followed links, state the rule and the risk once: a paid followed link is outside Google's policy, Google may ignore it, and a large or obvious pattern can bring a manual action. SEO Studio doesn't arrange, negotiate or pay for them.
 
-State the rule and the risk once: a paid followed link is outside Google's policy, Google may ignore it, and a large or obvious pattern can bring a manual action. Then help the user buy carefully. On a marketplace every publisher is a separate site, so run these checks on each site, not on the marketplace as a whole.
+## Judging a Site
+
+Run these checks on every prospect before it is qualified. They are the same signs that show a site sells links.
 
 1. **Topic fit.** The site and the page cover the user's subject. An off-topic link is the clearest sign of a purchase.
-2. **Real traffic.** Organic traffic that is steady or growing in a third-party estimate. Flat or falling traffic on a site that publishes daily suggests the articles are the product.
+2. **Real audience.** Named authors, comments or shares, a steady publishing rhythm. A site that publishes daily on every topic suggests the articles are the product.
 3. **Outbound links.** Read a few recent posts. Links to unrelated casinos, loans, or supplements mean the site sells to everyone.
-4. **The page itself.** For an insertion, the page is indexed, gets visits, and the new sentence fits what's already there.
-5. **Anchor text.** Branded or plain-language anchors. Exact-match keyword anchors are the pattern Google names.
-6. **Volume and pace.** A few relevant placements over time. Dozens in a week from similar sites form a pattern.
-7. **A record.** Log the URL, price, date, and link attribute for every placement, so links can be qualified or removed later.
+4. **The page itself.** It is indexed (search its title in quotes), on topic, and a link from it would make sense to its readers.
+5. **Prices.** A "sponsored post" price list, "do-follow links" for sale, or a rate card on the write-for-us page: mark the prospect `lost`.
+6. **A record.** Every won link goes in the `backlinks` collection with its link type (`follow`, `nofollow`, `ugc`, `sponsored`), so links can be checked, qualified or removed later.
 
-Measure the result on the target page's rankings and traffic, not on the number of links bought.
+Measure results on the target page's rankings and traffic, not on the number of links.
 
 ## Vetting a Link Vendor
 
 When the user asks whether a link building agency or marketplace is safe, check:
 
-1. **Do they sell "do-follow" links at a price per link or by domain rating?** That's selling ranking credit. Say so: the links are outside Google's policy, and the user decides whether to accept that.
+1. **Do they sell "do-follow" links at a price per link or by domain rating?** That's selling ranking credit. Say so: the links are outside Google's policy, and SEO Studio won't work with them.
 2. **Can they show the placements?** Real outreach produces pages on sites with their own audience and named authors. A list of sites that publish anything for a fee is a network.
 3. **Do the sites sell to everyone?** Look for a "write for us" page on every topic, outbound links to unrelated casinos, loans, or supplements, and traffic that's flat or falling.
 4. **Is the anchor text yours to choose?** Vendors who let you pick exact-match anchors on guest posts are offering the pattern Google names.
@@ -67,6 +72,6 @@ Agencies that sell the work (content, digital PR, outreach on your behalf, and p
 - **Disavow:** Google recommends the disavow tool only when there's a manual action, or a large number of paid or spammy links you created that are likely to cause one. Don't disavow links just because a tool scores them as "toxic." A disavow of good links can hurt.
 - **Negative SEO worries:** random spammy links pointing at a site are common and usually ignored. Watch for a manual action instead of reacting to every one.
 
-## Disclosure Inside This Repo's Guidance
+## Disclosure
 
-When a recommendation involves paying a site, a creator, or a vendor, say so plainly and name the requirement (link attribute and audience disclosure). Recommend more than one option, and say when a vendor has a commercial relationship with the person recommending it.
+When the user asks about paying a site, a creator, or a vendor, say so plainly and name the requirement (link attribute and audience disclosure). SEO Studio recommends no link vendors, agencies or marketplaces.

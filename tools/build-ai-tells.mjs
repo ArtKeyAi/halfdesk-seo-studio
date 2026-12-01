@@ -64,6 +64,18 @@ function unquote(value) {
   return value;
 }
 
+/**
+ * Tokens left out after calibrating on human prose (test/calibration.md): the tricolons built on pronouns, modals,
+ * "to" or a bare "-s" (they match any list of clauses), the bare "of course", "absolutely" and "certainly", and the
+ * ", no …" negation branch (", no less").
+ */
+function keep(file, token) {
+  if (file === 'VerbTricolon') return token.startsWith(String.raw`\b(?:\w+ly )?\w+ing `) || token.startsWith(String.raw`\b(?:\w+ly )?\w+ed `);
+  if (file === 'SycophancyMarkers') return !/^(of course|absolutely|certainly)$/i.test(token.trim());
+  if (file === 'ContrastiveNegation') return !token.startsWith(', no');
+  return true;
+}
+
 /** A vale token (RE2 syntax) as a JS regex source, or null when JS can't compile it. */
 function jsToken(token) {
   let source = token;
@@ -95,7 +107,11 @@ const byId = new Map();
 let dropped = 0;
 for (const [file, id, label, weight, cap, fix] of RULES) {
   const rule = parseRule(readFileSync(join(VALE, `${file}.yml`), 'utf8'));
-  const tokens = rule.tokens.map(jsToken).filter((token) => {
+  const tokens = rule.tokens
+    .map((token) => token.replace(/^pattern:\s*/, ''))
+    .filter((token) => !/^tag:/.test(token) && keep(file, token))
+    .map(jsToken)
+    .filter((token) => {
     if (!token) dropped += 1;
     return token !== null;
   });
@@ -112,7 +128,7 @@ const extra = slopWords().filter((word) => !known.has(word.toLowerCase()));
 if (extra.length) vocabulary.patterns.push({ source: `\\b(?:${extra.map(escape).join('|')})\\b`, flags: 'gi', from: 'slop-guard/rules/word/slop_word.py' });
 
 const out = {
-  about: 'AI-tell patterns for SEO Studio\'s reads-human check (scripts/lib/humanlint.mjs). Built by tools/build-ai-tells.mjs from tbhb/vale-ai-tells (MIT, (c) 2025-2026 Tony Burns) and eric-tramel/slop-guard (MIT, (c) 2026 Eric W. Tramel). See THIRD_PARTY.md.',
+  about: 'AI-tell patterns for SEO Studio\'s reads-human check (lib/humanlint.mjs). Built by tools/build-ai-tells.mjs from tbhb/vale-ai-tells (MIT, (c) 2025-2026 Tony Burns) and eric-tramel/slop-guard (MIT, (c) 2026 Eric W. Tramel). See THIRD_PARTY.md.',
   rules: [...byId.values()],
 };
 writeFileSync(join(TOP, 'suite', 'style', 'ai-tells.json'), `${JSON.stringify(out, null, 1)}\n`);

@@ -3,8 +3,8 @@
 // PNG or WebP, at least 800 px wide, under 8 MB) into posts/<slug>/images/ and writes images/credits.json with each
 // one's title, creator, licence and source, which the post's caption must carry.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { download, request } from './lib/http.mjs';
-import { fail, finish, slugify } from './lib/records.mjs';
+import { download, request } from '../lib/http.mjs';
+import { fail, finish, slugify } from '../lib/records.mjs';
 
 const slug = String(process.argv[2] ?? '').trim();
 const query = String(process.argv[3] ?? '').trim();

@@ -1,6 +1,6 @@
 // Markdown with front matter, as the agents write posts and emails: a small YAML subset (`key: value`, quoted
 // strings, numbers, booleans, `[a, b]` and `- item` lists), the body as Markdown, and HTML through the vendored
-// `marked` (MIT, scrip../vendor/marked.mjs) for publishing.
+// `marked` (MIT, vendor/marked.mjs) for publishing.
 import { marked } from '../vendor/marked.mjs';
 
 function scalar(raw) {

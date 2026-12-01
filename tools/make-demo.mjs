@@ -5,9 +5,9 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkText } from '../suite/scripts/lib/humanlint.mjs';
-import { frontMatter } from '../suite/scripts/lib/markdown.mjs';
-import { checkPost } from '../suite/scripts/lib/seo.mjs';
+import { checkText } from '../suite/lib/humanlint.mjs';
+import { frontMatter } from '../suite/lib/markdown.mjs';
+import { checkPost } from '../suite/lib/seo.mjs';
 import { DOCUMENTS } from './demo-docs.mjs';
 
 const SUITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'suite');
@@ -77,21 +77,21 @@ for (const p of prospects) {
 // ---- Outreach emails -------------------------------------------------------------------------------------------
 const outreach = [
   ['pourandponder-1', 'https://pourandponder.com/resources/brewing-guides', 'mira@pourandponder.com', 'A cold brew guide for your brewing list', 1, 'sent', 91, 68],
-  ['pourandponder-2', 'https://pourandponder.com/resources/brewing-guides', 'mira@pourandponder.com', 'Re: A cold brew guide for your brewing list', 2, 'replied', 88, 64],
-  ['grindtime-1', 'https://grindtimejournal.com/write-for-us', 'editors@grindtimejournal.com', 'Pitch: what a blade grinder does to a light roast', 1, 'replied', 86, 62],
-  ['kettlediaries-1', 'https://thekettlediaries.com/best-coffee-blogs', 'sam@thekettlediaries.com', 'Your best coffee blogs list', 1, 'sent', 84, 28],
+  ['pourandponder-2', 'https://pourandponder.com/resources/brewing-guides', 'mira@pourandponder.com', 'Re: A cold brew guide for your brewing list', 2, 'replied', 90, 64],
+  ['grindtime-1', 'https://grindtimejournal.com/write-for-us', 'editors@grindtimejournal.com', 'Pitch: what a blade grinder does to a light roast', 1, 'replied', 93, 62],
+  ['kettlediaries-1', 'https://thekettlediaries.com/best-coffee-blogs', 'sam@thekettlediaries.com', 'Your best coffee blogs list', 1, 'sent', 89, 28],
   ['kettlediaries-2', 'https://thekettlediaries.com/best-coffee-blogs', 'sam@thekettlediaries.com', 'Re: Your best coffee blogs list', 2, 'replied', 87, 24],
   ['slowmornings-1', 'https://slowmorningsmag.com/coffee-at-home', 'hello@slowmorningsmag.com', 'Thank you for the mention in Coffee at home', 1, 'replied', 93, 20],
   ['brewcraft-1', 'https://brewcrafthub.net/links/equipment', 'owner@brewcrafthub.net', 'A dead link on your equipment page', 1, 'sent', 89, 10],
   ['brewcraft-2', 'https://brewcrafthub.net/links/equipment', 'owner@brewcrafthub.net', 'Re: A dead link on your equipment page', 2, 'draft', 82, -1],
-  ['homecafe-1', 'https://homecafeweekly.com/guest-posts', 'pitch@homecafeweekly.com', 'Guest post idea: grind size for espresso, by the gram', 1, 'sent', 85, 16],
-  ['homecafe-2', 'https://homecafeweekly.com/guest-posts', 'pitch@homecafeweekly.com', 'Re: Guest post idea', 2, 'sent', 83, 12],
+  ['homecafe-1', 'https://homecafeweekly.com/guest-posts', 'pitch@homecafeweekly.com', 'Guest post idea: grind size for espresso, by the gram', 1, 'sent', 92, 16],
+  ['homecafe-2', 'https://homecafeweekly.com/guest-posts', 'pitch@homecafeweekly.com', 'Re: Guest post idea', 2, 'sent', 90, 12],
   ['homecafe-3', 'https://homecafeweekly.com/guest-posts', 'pitch@homecafeweekly.com', 'Last note on the espresso piece', 3, 'draft', 80, 3],
   ['greenbean-1', 'https://thegreenbeanreport.org/roasters-we-love', 'tips@thegreenbeanreport.org', 'A small roaster for Roasters we love', 1, 'sent', 90, 7],
   ['greenbean-2', 'https://thegreenbeanreport.org/roasters-we-love', 'tips@thegreenbeanreport.org', 'Re: A small roaster for Roasters we love', 2, 'draft', 61, 2],
-  ['dailydrip-3', 'https://dailydripblog.com/resources', 'jo@dailydripblog.com', 'One last note on storing beans', 3, 'sent', 86, 4],
+  ['dailydrip-3', 'https://dailydripblog.com/resources', 'jo@dailydripblog.com', 'One last note on storing beans', 3, 'sent', 91, 4],
   ['cafeculture-1', 'https://cafeculturemonthly.com/contributors', 'submissions@cafeculturemonthly.com', 'Pitch: why we stopped selling dark roast', 1, 'draft', 92, 0],
-  ['coffeecommons-3', 'https://coffeeandcommons.org/press', 'press@coffeeandcommons.org', 'Last follow-up on the origin trip story', 3, 'stopped', 81, 34],
+  ['coffeecommons-3', 'https://coffeeandcommons.org/press', 'press@coffeeandcommons.org', 'Last follow-up on the origin trip story', 3, 'stopped', 88, 34],
 ];
 for (const [id, prospect, to, subject, step, status, humanScore, sentDaysAgo] of outreach) {
   const file = `pitches/${id}.md`;
@@ -176,7 +176,7 @@ for (const slug of ['cold-brew-ratio', 'pour-over-ratio', 'espresso-grind-size']
   const at = iso(daysAgo(slug === 'cold-brew-ratio' ? 20 : 1, 14));
   const file = DOCUMENTS[`posts/${slug}/post.md`] ? `posts/${slug}/post.md` : `posts/${slug}/draft.md`;
   const seo = checkPost(source, { slug, keyword, length: 'standard', siteDomain: MINE, folder: join(SUITE, 'posts', slug) });
-  const human = checkText(source, { kind: 'post', bar: 75 });
+  const human = checkText(source, { kind: 'post', bar: 86 });
   CHECKED[slug] = { seo, human };
   DOCUMENTS[`posts/${slug}/checks/seo.json`] = `${JSON.stringify({ file, checkedAt: at, ...seo }, null, 2)}
 `;
@@ -186,11 +186,11 @@ for (const slug of ['cold-brew-ratio', 'pour-over-ratio', 'espresso-grind-size']
 
 // ---- Posts -------------------------------------------------------------------------------------------------------
 const posts = [
-  ['how-to-make-pour-over-coffee', 'How to make pour over coffee that tastes like the café', 'how to make pour over coffee', 'Pour over', 'published', 150, 1840, 92, 86],
-  ['light-vs-dark-roast', 'Light vs dark roast: what actually changes in the cup', 'light vs dark roast', 'Beans and roasting', 'published', 118, 1620, 88, 84],
+  ['how-to-make-pour-over-coffee', 'How to make pour over coffee that tastes like the café', 'how to make pour over coffee', 'Pour over', 'published', 150, 1840, 92, 91],
+  ['light-vs-dark-roast', 'Light vs dark roast: what actually changes in the cup', 'light vs dark roast', 'Beans and roasting', 'published', 118, 1620, 88, 89],
   ['how-to-store-coffee-beans', 'How to store coffee beans (and the one container we stopped using)', 'how to store coffee beans', 'Beans and roasting', 'published', 96, 1390, 90, 89],
-  ['burr-vs-blade-grinder', 'Burr vs blade grinder: we ground the same beans both ways', 'burr vs blade grinder', 'Grinders', 'published', 72, 1710, 86, 82],
-  ['single-origin-coffee', 'Single origin coffee, explained without the jargon', 'single origin coffee', 'Beans and roasting', 'published', 44, 1480, 84, 80],
+  ['burr-vs-blade-grinder', 'Burr vs blade grinder: we ground the same beans both ways', 'burr vs blade grinder', 'Grinders', 'published', 72, 1710, 86, 90],
+  ['single-origin-coffee', 'Single origin coffee, explained without the jargon', 'single origin coffee', 'Beans and roasting', 'published', 44, 1480, 84, 87],
   ['cold-brew-ratio', 'The cold brew ratio we use for every batch', 'cold brew ratio', 'Cold brew', 'published', 19, 1560, 94, 88],
   ['pour-over-ratio', 'Pour over ratio: a starting point and how to adjust it', 'pour over ratio', 'Pour over', 'review', null, 1510, 91, 83],
   ['espresso-grind-size', 'Espresso grind size, in grams and seconds', 'espresso grind size', 'Espresso at home', 'editing', null, 1270, 74, 69],

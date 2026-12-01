@@ -117,7 +117,7 @@ parameters:
     type: number
     title: Reads-human bar
     description: The lowest reads-human score (0 to 100) a post or email needs before it can be published or sent.
-    default: 75
+    default: 86
   senderName:
     type: text
     title: Your name on outreach

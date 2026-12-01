@@ -2,9 +2,9 @@
 // write-for-us pages (from the page's own links, or the usual paths), for an email address, a contact form and the
 // author. Only public pages, at most eight requests. Writes contact, contactName and contactPage on the prospect,
 // and qualifies it when an address turns up. Prefers an address on the site's own domain and a person's over a role.
-import { emailsIn, onDomain, parsePage } from './lib/html.mjs';
-import { pool, request } from './lib/http.mjs';
-import { domainOf, fail, finish, readRecords, upsert } from './lib/records.mjs';
+import { emailsIn, onDomain, parsePage } from '../lib/html.mjs';
+import { pool, request } from '../lib/http.mjs';
+import { domainOf, fail, finish, readRecords, upsert } from '../lib/records.mjs';
 
 const url = String(process.argv[2] ?? '').trim();
 if (!/^https?:\/\//i.test(url)) fail('Give the prospect\'s page as a full address, such as https://example.com/resources.');

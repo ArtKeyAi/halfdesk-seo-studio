@@ -1,4 +1,8 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo/references/backlink-quality.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: an SEO Studio note (what it applies to, disavow only as risk-policy.md says, the user decides and uploads); the disavow file comment no longer names Claude SEO. -->
+
 # Backlink Quality Scoring Methodology
+
+**In SEO Studio:** use these patterns to drop link prospects that look like spam (link-prospecting, Step 4) and to review the `backlinks` collection (see `backlink-profile.md`). The benchmarks are heuristics from the source, not Google rules. A disavow file is rarely warranted: follow `risk-policy.md` (a manual action, or many paid or spammy links the user created). The analyst may recommend one; the user decides and uploads it in Search Console.
 
 ## Toxic Link Indicators (30 Patterns)
 
@@ -74,7 +78,7 @@
 
 **Disavow file format:**
 ```
-# Toxic domains identified by Claude SEO backlink analysis
+# Domains reviewed in SEO Studio's link review
 # Date: YYYY-MM-DD
 # Total domains disavowed: X
 domain:spamsite1.com

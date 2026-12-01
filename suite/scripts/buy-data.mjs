@@ -5,9 +5,9 @@
 // - volumes: Google Ads search volumes for up to 1,000 keywords in one task ($0.09).
 // The location and language come from brand/profile.md (United Kingdom or United States; English).
 import { existsSync, readFileSync } from 'node:fs';
-import { request } from './lib/http.mjs';
-import { frontMatter } from './lib/markdown.mjs';
-import { domainOf, fail, finish, now, plural, readRecords, upsert } from './lib/records.mjs';
+import { request } from '../lib/http.mjs';
+import { frontMatter } from '../lib/markdown.mjs';
+import { domainOf, fail, finish, now, plural, readRecords, upsert } from '../lib/records.mjs';
 
 const task = String(process.argv[2] ?? '').trim();
 if (task !== 'rankings' && task !== 'volumes') fail('Say which data to buy: rankings or volumes. Nothing was bought.');

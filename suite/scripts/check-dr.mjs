@@ -3,9 +3,9 @@
 // have no DR yet or were checked over 30 days ago. At most 200 domains a run, about three a second, as the data's
 // licence asks for reasonable use. Writes `dr` and `checkedAt` on the domains collection, and `dr` on the prospects
 // and backlinks of the same site, so each domain's history is its DR over time.
-import { AhrefsError, ATTRIBUTION, domainRating } from './lib/ahrefs.mjs';
-import { sleep } from './lib/http.mjs';
-import { domainOf, fail, finish, now, plural, readRecords, upsert } from './lib/records.mjs';
+import { AhrefsError, ATTRIBUTION, domainRating } from '../lib/ahrefs.mjs';
+import { sleep } from '../lib/http.mjs';
+import { domainOf, fail, finish, now, plural, readRecords, upsert } from '../lib/records.mjs';
 
 const MAX = 200;
 const STALE_DAYS = 30;

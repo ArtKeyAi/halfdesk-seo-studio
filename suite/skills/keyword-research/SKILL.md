@@ -4,7 +4,7 @@ description: >
   Find and qualify keywords for SEO Studio from free sources: the keyword-ideas
   action (Google and DuckDuckGo autocomplete), People Also Ask and related searches
   from web search, and competitors' pages. Classify intent, estimate difficulty from
-  who ranks (with Domain Rating from check-dr), and keep the keywords collection
+  who ranks (with Domain Rating by Ahrefs, https://ahrefs.com/, from check-dr), and keep the keywords collection
   current. Search volume only from Search Console or the gated buy-data action, never
   guessed. Use in the find-keywords and competitor-gap workflows, at onboarding, and
   whenever the strategist needs keyword opportunities for a topic.

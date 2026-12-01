@@ -9,12 +9,12 @@ import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, isAbsolute, join } from 'node:path';
-import { checkText } from './lib/humanlint.mjs';
-import { request } from './lib/http.mjs';
-import { firstHeading, frontMatter, toHtml, withFrontMatter } from './lib/markdown.mjs';
-import { humanBar, preferences } from './lib/prefs.mjs';
-import { domainOf, fail, finish, now, readRecords, today, upsert } from './lib/records.mjs';
-import { checkPost } from './lib/seo.mjs';
+import { checkText } from '../lib/humanlint.mjs';
+import { request } from '../lib/http.mjs';
+import { firstHeading, frontMatter, toHtml, withFrontMatter } from '../lib/markdown.mjs';
+import { humanBar, preferences } from '../lib/prefs.mjs';
+import { domainOf, fail, finish, now, readRecords, today, upsert } from '../lib/records.mjs';
+import { checkPost } from '../lib/seo.mjs';
 
 const slug = String(process.argv[2] ?? '').trim();
 if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) fail("Give the post's slug, such as cold-brew-ratio. Nothing was published.");

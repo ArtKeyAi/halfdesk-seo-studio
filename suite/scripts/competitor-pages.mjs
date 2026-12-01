@@ -2,10 +2,10 @@
 // (robots.txt's sitemaps, else /sitemap.xml), keeps the content pages (blog, guides, learn, recipes…) and reads the
 // title of up to 80 of them. Writes reports/gaps/<domain>.json for Find content gaps to compare with your keywords.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { parsePage } from './lib/html.mjs';
-import { pool, request } from './lib/http.mjs';
-import { domainOf, fail, finish, plural, slugify } from './lib/records.mjs';
-import { parseRobots, sitemapUrls } from './lib/sitemap.mjs';
+import { parsePage } from '../lib/html.mjs';
+import { pool, request } from '../lib/http.mjs';
+import { domainOf, fail, finish, plural, slugify } from '../lib/records.mjs';
+import { parseRobots, sitemapUrls } from '../lib/sitemap.mjs';
 
 const domain = domainOf(process.argv[2]);
 if (!domain) fail('Give the competitor\'s domain, such as example.com.');

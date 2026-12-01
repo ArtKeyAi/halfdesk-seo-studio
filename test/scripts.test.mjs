@@ -8,6 +8,9 @@ import { DOCUMENTS } from '../tools/demo-docs.mjs';
 import { runScript, scratchSuite } from './helpers.mjs';
 import { smtpSink } from './smtp-sink.mjs';
 
+/** The demo post with a local cover image, as the SEO editor leaves it. */
+const WITH_COVER = DOCUMENTS['posts/cold-brew-ratio/post.md'].replace('slug: cold-brew-ratio\n', 'slug: cold-brew-ratio\nimage: images/cold-brew-jar.jpg\nimage_alt: A jar of cold brew steeping on a kitchen counter\n');
+
 const SITE = 'northwind-coffee.com';
 const domains = [{ id: SITE, domain: SITE, role: 'mine' }];
 const page = (body, head = '<title>A page about coffee and how to brew it</title><meta name="description" content="A page.">') => `<!doctype html><html lang="en"><head>${head}<meta name="viewport" content="width=device-width"></head><body>${body}</body></html>`;
@@ -111,7 +114,7 @@ test('check-post scores the demo post, writes both checks and the scores', () =>
   const seo = JSON.parse(readFileSync(join(dir, 'posts/cold-brew-ratio/checks/seo.json'), 'utf8'));
   const human = JSON.parse(readFileSync(join(dir, 'posts/cold-brew-ratio/checks/human.json'), 'utf8'));
   assert.ok(human.score >= 85, `the demo post reads human (${human.score})`);
-  assert.ok(seo.checks.some((check) => check.id === 'alt-text'));
+  assert.ok(seo.checks.some((check) => check.id === 'images' || check.id === 'alt-text'));
   assert.equal(run.changes[0].fields.humanScore, human.score);
   assert.match(run.result, /^SEO \d+, reads human \d+\./);
 });
@@ -130,7 +133,7 @@ test('check-text treats pitches as emails and catches a template pitch', () => {
 test('publish-post refuses a post under the bar and publishes a good one to the folder', () => {
   const publishDir = mkdtempSync(join(tmpdir(), 'seo-publish-'));
   const sloppy = `---\ntitle: The ultimate guide to cold brew coffee at home\ndescription: In today's fast-paced world, cold brew is a game-changer that will elevate your mornings and unlock flavour.\nslug: sloppy\n---\n\n# The ultimate guide to cold brew coffee at home\n\nIn today's fast-paced world, cold brew is a game-changer. Let's delve into the rich tapestry of flavours. It's not just coffee — it's a journey. In conclusion, cold brew is a testament to craft.\n`;
-  const dir = scratchSuite({ 'posts/cold-brew-ratio/post.md': DOCUMENTS['posts/cold-brew-ratio/post.md'], 'posts/sloppy/post.md': sloppy, 'posts/cold-brew-ratio/images/cold-brew-jar.jpg': 'jpg-bytes' });
+  const dir = scratchSuite({ 'posts/cold-brew-ratio/post.md': WITH_COVER, 'posts/sloppy/post.md': sloppy, 'posts/cold-brew-ratio/images/cold-brew-jar.jpg': 'jpg-bytes' });
   const env = { PUBLISH_DIR: publishDir };
   const refused = runScript(dir, 'publish-post', ['sloppy'], { records: { posts: [{ id: 'sloppy', slug: 'sloppy' }], domains }, env });
   assert.equal(refused.code, 1);
@@ -149,7 +152,7 @@ test('publish-post refuses a post under the bar and publishes a good one to the 
 });
 
 test('publish-post to WordPress uploads the cover, then creates the post (recorded responses)', () => {
-  const dir = scratchSuite({ 'posts/cold-brew-ratio/post.md': DOCUMENTS['posts/cold-brew-ratio/post.md'], 'posts/cold-brew-ratio/images/cold-brew-jar.jpg': 'jpg-bytes' });
+  const dir = scratchSuite({ 'posts/cold-brew-ratio/post.md': WITH_COVER, 'posts/cold-brew-ratio/images/cold-brew-jar.jpg': 'jpg-bytes' });
   const fixtures = [
     { match: '/wp-json/wp/v2/media', method: 'POST', status: 201, body: { id: 41, source_url: 'https://blog.example-wp.com/wp-content/uploads/cold-brew-jar.jpg' } },
     { match: '/wp-json/wp/v2/posts?slug=', method: 'GET', status: 200, body: [] },

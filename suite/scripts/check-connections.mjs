@@ -2,7 +2,7 @@
 // can see. It never prints a key's value. A reserved key (a password or token) reaches only its gated action, so a
 // connection is reported by its partner that isn't reserved (an address, a user, a sender), and its secret is
 // checked when it's used. Prints a JSON list and a RESULT line.
-import { output } from './lib/records.mjs';
+import { output } from '../lib/records.mjs';
 
 const set = (name) => {
   const value = process.env[name]?.trim();

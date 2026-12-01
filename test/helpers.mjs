@@ -13,7 +13,7 @@ export const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), 'fixtures'
 /** A scratch copy of the suite's scripts and style rules, so a script's files land in a throwaway folder. */
 export function scratchSuite(files = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'seo-studio-'));
-  cpSync(join(SUITE, 'scripts'), join(dir, 'scripts'), { recursive: true });
+  for (const folder of ['scripts', 'lib', 'vendor']) cpSync(join(SUITE, folder), join(dir, folder), { recursive: true });
   if (existsSync(join(SUITE, 'style'))) cpSync(join(SUITE, 'style'), join(dir, 'style'), { recursive: true });
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });

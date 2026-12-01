@@ -13,7 +13,7 @@ metadata:
   version: "2.7.1-seo-studio"
 ---
 
-<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/SKILL.md at b209a0976b2bf5b1363c537c2505a53c2680316f; folds in https://github.com/coreyhaines31/marketingskills (MIT, Copyright (c) 2025 Corey Haines), skills/content-strategy/SKILL.md at 68882ca594fc09dccb6385118df4b06ded66a26e as references/content-strategy.md. Changed: works on the keywords collection (cluster, intent, priority, difficulty, status, post) and writes the plan to reports/clusters/; SERP checks by web search with a search budget, no DataForSEO, no Python scripts; pillar and order chosen without search volumes when none are known; audit mode, the interactive cluster map, strategy import, the claude-blog execution, the /seo commands, PDF reports and the FLOW section removed; the scorecard reads the posts collection. -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/SKILL.md at b209a0976b2bf5b1363c537c2505a53c2680316f; folds in https://github.com/coreyhaines31/marketingskills (MIT, Copyright (c) 2025 Corey Haines), skills/content-strategy/SKILL.md at 68882ca594fc09dccb6385118df4b06ded66a26e as references/content-strategy.md. Changed: works on the keywords collection (cluster, intent, priority, difficulty, status, post) and writes the plan to reports/clusters/; SERP checks by web search with a search budget, no DataForSEO, no Python scripts; pillar and order chosen without search volumes when none are known; audit mode, the interactive cluster map, strategy import, the claude-blog execution, the output-files and cross-skill tables, the /seo commands, PDF reports and the FLOW section removed; template names aligned with the blog-writing skill's templates; the scorecard reads the posts collection. -->
 
 # Semantic Topic Clustering
 
@@ -102,14 +102,14 @@ Load `references/hub-spoke-architecture.md` for full specifications.
 
 | Intent Pattern | Template Options |
 |---------------|-----------------|
-| Informational (broad) | ultimate-guide (pillar) |
-| Informational (how) | how-to |
+| Informational (broad) | pillar-page (the pillar) |
+| Informational (how) | how-to-guide |
 | Informational (list) | listicle |
-| Informational (concept) | explainer |
+| Informational (concept) | faq-knowledge ("what is X") or how-to-guide |
 | Commercial (compare) | comparison |
-| Commercial (evaluate) | review (only with real first-hand testing in `brand/experience.md`) |
-| Commercial (rank) | best-of |
-| Transactional | landing-page (usually not a blog post: flag it for the user) |
+| Commercial (evaluate) | product-review (only with real first-hand testing in `brand/experience.md`; otherwise comparison) |
+| Commercial (rank) | listicle ("best X") |
+| Transactional | not a blog post: a product or landing page (flag it for the user) |
 
 5. **Topical coverage floors (planning guidelines, not Google ranking targets):** the pillar is the long post of the cluster; spokes follow the user's post-length setting. Note in the plan when a pillar needs the long length.
 

@@ -1,4 +1,4 @@
-<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/references/hub-spoke-architecture.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: word counts follow the post-length setting; the pillar is chosen without volumes when none are known; the cluster-plan.json schema replaced by the Markdown plan file in reports/clusters/ and the keywords collection fields. -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/references/hub-spoke-architecture.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: word counts follow the post-length setting; the pillar is chosen without volumes when none are known; the cluster-plan.json schema replaced by the Markdown plan file in reports/clusters/ and the keywords collection fields; template names aligned with the blog-writing skill's templates. -->
 
 # Hub-and-Spoke Content Architecture
 
@@ -28,7 +28,7 @@ coverage; spokes provide deep dives into subtopics.
 | Word count | The long post length (about 2,500 words), unless the user sets otherwise |
 | Keyword | Broadest keyword in the set (highest volume when volumes are known); its `term` is the cluster name |
 | Content type | Comprehensive overview covering all cluster subtopics |
-| Template | `ultimate-guide` (default) |
+| Template | `pillar-page` (default) |
 | Internal links | Link to EVERY spoke post in every cluster (mandatory) |
 | Structure | Table of contents, section per cluster, summary per subtopic |
 | Schema | Article + BreadcrumbList + ItemList (listing all cluster pages) |
@@ -59,14 +59,14 @@ coverage; spokes provide deep dives into subtopics.
 
 | Intent Pattern | Template | Description |
 |---------------|----------|-------------|
-| Informational (broad) | `ultimate-guide` | Comprehensive topic overview |
-| Informational (how) | `how-to` | Step-by-step instructions |
+| Informational (broad) | `pillar-page` | Comprehensive topic overview |
+| Informational (how) | `how-to-guide` | Step-by-step instructions |
 | Informational (list) | `listicle` | Numbered list of items/tips |
-| Informational (concept) | `explainer` | Deep explanation of a concept |
+| Informational (concept) | `faq-knowledge` | Clear answers to "what is X" questions |
 | Commercial (compare) | `comparison` | Side-by-side product/service comparison |
-| Commercial (evaluate) | `review` | In-depth review of a single product/service |
-| Commercial (rank) | `best-of` | Ranked list of top options |
-| Transactional | `landing-page` | Conversion-focused page |
+| Commercial (evaluate) | `product-review` | In-depth review of a single product (only with real first-hand testing) |
+| Commercial (rank) | `listicle` | Ranked list of top options ("best X") |
+| Transactional | none | A product or landing page, not a blog post: flag it for the user |
 
 **Selection logic:**
 1. Match the keyword's classified intent to the table above
@@ -103,7 +103,7 @@ coverage; spokes provide deep dives into subtopics.
 3. After clustering, verify uniqueness: list all primary keywords and check for
    near-duplicates (e.g., "best CRM" and "top CRM software")
 4. If near-duplicates found, either merge the posts or differentiate by intent
-   (e.g., one as "best-of" list, another as "comparison")
+   (e.g., one as "best X" listicle, another as "comparison")
 
 ## JSON-LD Schema Templates
 
@@ -153,14 +153,14 @@ updated: 2026-12-01
 # Cluster: cold brew
 
 ## Pillar
-- cold brew (informational, ultimate-guide, long)
+- cold brew (informational, pillar-page, long)
 
 ## Subtopics and spokes
 ### Ratios and recipes
-- cold brew ratio (how-to)
-- cold brew concentrate (explainer)
+- cold brew ratio (how-to-guide)
+- cold brew concentrate (faq-knowledge)
 ### Equipment
-- best cold brew maker (best-of)
+- best cold brew maker (listicle)
 
 ## Merged keywords
 - "cold brew coffee ratio" -> cold brew ratio (overlap 8/10)

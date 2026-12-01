@@ -5,11 +5,11 @@
 // sent, the prospect contacted, and its next follow-up date set.
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { checkText } from './lib/humanlint.mjs';
-import { request } from './lib/http.mjs';
-import { frontMatter } from './lib/markdown.mjs';
-import { humanBar } from './lib/prefs.mjs';
-import { fail, finish, now, readRecords, upsert } from './lib/records.mjs';
+import { checkText } from '../lib/humanlint.mjs';
+import { request } from '../lib/http.mjs';
+import { frontMatter } from '../lib/markdown.mjs';
+import { humanBar } from '../lib/prefs.mjs';
+import { fail, finish, now, readRecords, upsert } from '../lib/records.mjs';
 
 const id = String(process.argv[2] ?? '').trim();
 if (!id) fail('Give the email to send (its id in Outreach). Nothing was sent.');
@@ -60,7 +60,7 @@ try {
     via = 'Resend';
   } else {
     if (!env('SMTP_HOST')) throw new Error('Set up a mail server (or a Resend key) in Connect.');
-    const nodemailer = createRequire(import.meta.url)('./vendor/nodemailer/lib/nodemailer.js');
+    const nodemailer = createRequire(import.meta.url)('../vendor/nodemailer/lib/nodemailer.js');
     const port = Number(env('SMTP_PORT')) || 587;
     const transport = nodemailer.createTransport({
       host: env('SMTP_HOST'),

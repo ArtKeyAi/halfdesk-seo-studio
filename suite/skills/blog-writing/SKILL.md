@@ -12,7 +12,7 @@ description: >
 license: MIT
 ---
 
-<!-- Adapted from https://github.com/AgriciDaniel/claude-blog (MIT, Copyright (c) 2025-2026 AgriciDaniel), skills/blog-write/SKILL.md and skills/blog-write/references/drafting-reference.md (outline skeleton, information-gain markers, evidence-backed explanations, internal-linking zones) at 4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987; references/outline.md from skills/blog-outline/SKILL.md, references/content-templates.md and references/internal-linking.md from skills/blog/references/. Changed: SEO Studio inputs and outputs (brief.md, outline.md, draft.md, the seven front-matter keys, the post-length and tone settings, brand/voice.md); never-invent rule, with first-hand material only from brand/experience.md or the brief's sources; one marker convention shared with humanizer and on-page-seo; images left to the seo-editor's find-images; Phase 0 (FLOW surfaces), personas, chart and video generation, NotebookLM, the Python delivery gates, rendering, hero generation and the ai-slop-detection.md pointer removed. -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-blog (MIT, Copyright (c) 2025-2026 AgriciDaniel), skills/blog-write/SKILL.md and skills/blog-write/references/drafting-reference.md (outline skeleton, information-gain markers, evidence-backed explanations, internal-linking zones) at 4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987; references/outline.md from skills/blog-outline/SKILL.md, references/content-templates.md and references/internal-linking.md from skills/blog/references/. Changed: SEO Studio inputs and outputs (brief.md, outline.md, draft.md, the seven front-matter keys, the post-length and tone settings, brand/voice.md); never-invent rule, with first-hand material only from brand/experience.md or the brief's sources; one marker convention shared with humanizer and on-page-seo; images left to the seo-editor's find-images; Phase 0 (FLOW surfaces), personas, chart and video generation, NotebookLM, the Python delivery gates, rendering, hero generation, the information-gain HTML-comment markers (now notes in outline.md) and the ai-slop-detection.md pointer removed. -->
 
 # Blog Writer: New Article Generation
 
@@ -29,7 +29,7 @@ Writes complete blog articles from a brief or an outline. Every article is writt
 
 ### Never invent
 
-Never invent facts, statistics, quotes, reviews, testimonials, customer stories or first-hand experiences. First-hand angles ("we tested", "our customers", "at the roastery") come only from `brand/experience.md` or from sources cited in the brief, and say only what those say. A number needs a source link (or comes from `brand/experience.md`). If a section needs evidence you don't have, write it qualitatively, drop the claim, or leave a note for the user in the outline; never fill the gap with something plausible. "Avoid AI detection" means good writing in the user's voice, never tricks.
+Never invent facts, statistics, quotes, reviews, testimonials, customer stories or first-hand experiences. First-hand angles ("we tested", "our customers", "at the roastery") come only from `brand/experience.md` or from sources cited in the brief, and say only what those say. A number needs a source link (or comes from `brand/experience.md`). If a section needs evidence you don't have, write it qualitatively, drop the claim, or leave a note for the user in the outline; never fill the gap with something plausible. "Avoid AI detection" means writing quality and a natural voice in the user's words, never tricks: no homoglyphs, invisible characters, deliberate typos or odd word swaps to fool a checker.
 
 ### Markers (shared with humanizer and on-page-seo)
 
@@ -172,7 +172,7 @@ keep an unsourceable number.
 
 #### 4d. Information Gain
 
-The piece must add what the brief's "Unique Angle and Information Gain" names. Original data and first-hand experience come only from `brand/experience.md` (use the details as written; don't embellish them). You may mark such a paragraph for the editors with an HTML comment before it: `<!-- [ORIGINAL DATA] -->`, `<!-- [PERSONAL EXPERIENCE] -->` or `<!-- [UNIQUE INSIGHT] -->`. The marker is not a search signal and earns no points; use it only where the material is real.
+The piece must add what the brief's "Unique Angle and Information Gain" names. Original data and first-hand experience come only from `brand/experience.md` (use the details as written; don't embellish them). Note in `outline.md`, not in the draft, which sections carry original data, first-hand experience or a unique insight, and where each comes from; the draft itself carries no markers other than the two above.
 
 #### 4e. Evidence-Backed Explanations
 

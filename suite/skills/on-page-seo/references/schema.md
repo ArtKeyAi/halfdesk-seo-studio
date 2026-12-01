@@ -97,7 +97,7 @@ accepts `url` or `sameAs` to disambiguate an author. For an author page itself,
 Google supports `ProfilePage` markup (only `mainEntity` is required, a `Person`
 or `Organization` with a `name`;
 https://developers.google.com/search/docs/appearance/structured-data/profile-page,
-fetched 2026-10-12); see `${CLAUDE_SKILL_DIR}/../blog/references/schema-stack.md`.
+fetched 2026-10-12); see `schema-stack.md`.
 
 Optional properties (include when available):
 - `alumniOf` - Educational institution (Organization type)

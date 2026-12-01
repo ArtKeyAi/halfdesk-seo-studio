@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { frontMatter } from './markdown.mjs';
 
-const DEFAULTS = { tone: 'plain-spoken', postLength: 'standard', postsPerWeek: 2, humanBar: 75, senderName: '' };
+const DEFAULTS = { tone: 'plain-spoken', postLength: 'standard', postsPerWeek: 2, humanBar: 86, senderName: '' };
 
 export function preferences() {
   if (!existsSync('preferences.md')) return { ...DEFAULTS };

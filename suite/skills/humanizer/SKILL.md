@@ -81,7 +81,7 @@ These are the strongest and most frequent tells in current model prose. Act on o
 > It's not just about the beans sitting in the grinder; it's part of the whole morning ritual. It's not merely a cup of coffee, it's a statement.
 
 **After:**
-> Freshly ground beans make the morning cup taste better.
+> Grinding the beans is part of the morning ritual.
 
 **Before (split across sentences):**
 > This does not mean every choice is equal. It means there is no external system that confirms which choice is right.
@@ -331,7 +331,7 @@ The fact underneath is usually sound. Keep it and remove the dressing.
 > Nestled in the heart of the breathtaking old mill district, the roastery stands as a vibrant hub with a rich heritage of craft and stunning industrial charm.
 
 **After:**
-> The roastery is in a converted mill in the old mill district.
+> The roastery is in the old mill district.
 
 ### 17. Borrowed authority
 
@@ -375,7 +375,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 > The guide covers **TDS (Total Dissolved Solids)**, **EY (Extraction Yield)**, and brewing tools such as the **brew ratio calculator** and **grind size chart**.
 
 **After:**
-> The guide covers TDS, extraction yield, and two tools: a brew ratio calculator and a grind size chart.
+> The guide covers total dissolved solids (TDS), extraction yield, and brewing tools like a brew ratio calculator and a grind size chart.
 
 **Before (labeled list):**
 > - **User Experience:** The user experience has been significantly improved with a new interface.

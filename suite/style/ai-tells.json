@@ -1,5 +1,5 @@
 {
- "about": "AI-tell patterns for SEO Studio's reads-human check (scripts/lib/humanlint.mjs). Built by tools/build-ai-tells.mjs from tbhb/vale-ai-tells (MIT, (c) 2025-2026 Tony Burns) and eric-tramel/slop-guard (MIT, (c) 2026 Eric W. Tramel). See THIRD_PARTY.md.",
+ "about": "AI-tell patterns for SEO Studio's reads-human check (lib/humanlint.mjs). Built by tools/build-ai-tells.mjs from tbhb/vale-ai-tells (MIT, (c) 2025-2026 Tony Burns) and eric-tramel/slop-guard (MIT, (c) 2026 Eric W. Tramel). See THIRD_PARTY.md.",
  "rules": [
   {
    "id": "ai-vocabulary",
@@ -14,12 +14,12 @@
      "from": "vale-ai-tells/OverusedVocabulary"
     },
     {
-     "source": "\\b(?:pattern: leverage|leveraging|leverages|navigate|navigates|navigating|navigated|showcase|showcases|showcasing|harness|harnessing|harnesses|embark|embarks|embarking|foster|fosters|fostering|spearhead|spearheads|spearheading)\\b",
+     "source": "\\b(?:leverage|leveraging|leverages|navigate|navigates|navigating|navigated|showcase|showcases|showcasing|harness|harnessing|harnesses|embark|embarks|embarking|foster|fosters|fostering|spearhead|spearheads|spearheading)\\b",
      "flags": "g",
      "from": "vale-ai-tells/OverusedVocabularyVerbs"
     },
     {
-     "source": "\\b(?:pivotal|seamless|multifaceted|invaluable|noteworthy|game-changing|revolutionary|pioneering|visionary|formidable|quintessential|stunning|breathtaking|captivating|nestled|cutting-edge|collaborative|societal|impeccable|stylistic|embrace|unlock|orchestrate|transcend|underscore|leverage|ensuring|highlighting|emphasizing|reflecting|reshape|landscape|tapestry|journey|testament|trajectory|nexus|symphony|spectrum|odyssey|pinnacle|realm|ecosystem|authenticity|narrative|perseverance)\\b",
+     "source": "\\b(?:pivotal|seamless|multifaceted|invaluable|noteworthy|game-changing|revolutionary|pioneering|visionary|formidable|quintessential|stunning|breathtaking|captivating|nestled|cutting-edge|collaborative|societal|impeccable|stylistic|embrace|unlock|orchestrate|transcend|underscore|ensuring|highlighting|emphasizing|reflecting|reshape|landscape|tapestry|journey|testament|trajectory|nexus|symphony|spectrum|odyssey|pinnacle|realm|ecosystem|authenticity|narrative|perseverance)\\b",
      "flags": "gi",
      "from": "slop-guard/rules/word/slop_word.py"
     }
@@ -38,7 +38,7 @@
      "from": "vale-ai-tells/AICompoundPhrases"
     },
     {
-     "source": "\\b(?:pattern: multifaceted|intricate|holistic|transformative|groundbreaking|unparalleled|unprecedented|seamless|pivotal|innovative|sophisticated|comprehensive|tag: NN|NNS)\\b",
+     "source": "\\b(?:multifaceted|intricate|holistic|transformative|groundbreaking|unparalleled|unprecedented|seamless|pivotal|innovative|sophisticated|comprehensive)\\b",
      "flags": "gi",
      "from": "vale-ai-tells/AIAdjectiveNounPairs"
     }
@@ -85,7 +85,7 @@
    "fix": "Drop the compliment, or make it specific and true.",
    "patterns": [
     {
-     "source": "\\b(?:Great question|Excellent question|That's a great question|That's an excellent question|What a great question|Fantastic question|Wonderful question|I'm glad you asked|I'm happy to help|I'd be happy to help|I'd be glad to help|Absolutely|Certainly|Of course|Without a doubt|You're absolutely right|You make an excellent point|That's a wonderful idea|That's a fantastic point|I couldn't agree more)\\b",
+     "source": "\\b(?:Great question|Excellent question|That's a great question|That's an excellent question|What a great question|Fantastic question|Wonderful question|I'm glad you asked|I'm happy to help|I'd be happy to help|I'd be glad to help|Without a doubt|You're absolutely right|You make an excellent point|That's a wonderful idea|That's a fantastic point|I couldn't agree more)\\b",
      "flags": "gi",
      "from": "vale-ai-tells/SycophancyMarkers"
     }
@@ -151,7 +151,7 @@
      "from": "vale-ai-tells/ContrastiveFormulas"
     },
     {
-     "source": "(?:\\bno [^,.;:!?]{2,}, no [^.!?]+|, no [a-z][^.!?,;:]*[.!?])",
+     "source": "(?:\\bno [^,.;:!?]{2,}, no [^.!?]+)",
      "flags": "gi",
      "from": "vale-ai-tells/ContrastiveNegation",
      "exceptions": [
@@ -211,7 +211,7 @@
    "fix": "Use the number of items you actually have.",
    "patterns": [
     {
-     "source": "(?:\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, and (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, or (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, and (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, or (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, and (?:\\w+ly )?\\w+s [^.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, or (?:\\w+ly )?\\w+s [^.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, to (?:\\w+ly )?\\w+ [^,.!?]+, and to (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, to (?:\\w+ly )?\\w+ [^,.!?]+, or to (?:\\w+ly )?\\w+ [^.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|\\b[Tt]he (?:\\w+ ){1,3}\\w+s [^,.!?]+, the (?:\\w+ ){1,3}\\w+s [^,.!?]+, and the (?:\\w+ ){1,3}\\w+s [^.!?]+|\\b[Tt]he (?:\\w+ ){1,3}\\w+s [^,.!?]+, the (?:\\w+ ){1,3}\\w+s [^,.!?]+, or the (?:\\w+ ){1,3}\\w+s [^.!?]+)",
+     "source": "(?:\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, and (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, or (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, and (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, or (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+)",
      "flags": "g",
      "from": "vale-ai-tells/VerbTricolon"
     }

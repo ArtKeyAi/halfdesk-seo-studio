@@ -3,9 +3,9 @@
 // domain that no longer resolves. Each is a reason to write to the page's owner with a working replacement. Writes
 // the list into the prospect's note (kind broken link) and reports/broken-links/<site>.md.
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { onDomain, parsePage } from './lib/html.mjs';
-import { HttpError, pool, request } from './lib/http.mjs';
-import { domainOf, fail, finish, plural, readRecords, slugify, upsert } from './lib/records.mjs';
+import { onDomain, parsePage } from '../lib/html.mjs';
+import { HttpError, pool, request } from '../lib/http.mjs';
+import { domainOf, fail, finish, plural, readRecords, slugify, upsert } from '../lib/records.mjs';
 
 const url = String(process.argv[2] ?? '').trim();
 if (!/^https?:\/\//i.test(url)) fail('Give the resource page as a full address, such as https://example.com/resources.');

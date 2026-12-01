@@ -29,7 +29,7 @@ Generate research-backed content briefs that help writers produce pages capable 
 
 ### Never invent
 
-Never invent facts, statistics, quotes, reviews, testimonials, customer stories or first-hand experiences, in the brief or in what it asks the writer to say. First-hand angles come only from `brand/experience.md` or from sources cited in the brief. A number needs a source link. When the best angle needs material the business hasn't supplied (a test, a photo, a customer quote with permission), list it under "Ask the user" instead of pretending it exists.
+Never invent facts, statistics, quotes, reviews, testimonials, customer stories or first-hand experiences, in the brief or in what it asks the writer to say. First-hand angles come only from `brand/experience.md` or from sources cited in the brief. A number needs a source link. When the best angle needs material the business hasn't supplied (a test, a photo, a customer quote with permission), list it under "Ask the user" instead of pretending it exists. "Avoid AI detection" means writing quality and a natural voice, never tricks: the brief never asks for homoglyphs, invisible characters, deliberate typos or other ways to fool a checker.
 
 ## Process
 

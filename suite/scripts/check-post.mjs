@@ -3,11 +3,11 @@
 // in your settings). Writes both checks, with every finding, to posts/<slug>/checks/seo.json and human.json, and the
 // scores and word count on the post's row.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { checkText } from './lib/humanlint.mjs';
-import { frontMatter } from './lib/markdown.mjs';
-import { humanBar, preferences } from './lib/prefs.mjs';
-import { domainOf, fail, finish, now, readRecords, upsert } from './lib/records.mjs';
-import { checkPost } from './lib/seo.mjs';
+import { checkText } from '../lib/humanlint.mjs';
+import { frontMatter } from '../lib/markdown.mjs';
+import { humanBar, preferences } from '../lib/prefs.mjs';
+import { domainOf, fail, finish, now, readRecords, upsert } from '../lib/records.mjs';
+import { checkPost } from '../lib/seo.mjs';
 
 const slug = String(process.argv[2] ?? '').trim();
 if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) fail('Give the post\'s slug, such as cold-brew-ratio.');

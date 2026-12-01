@@ -3,8 +3,8 @@
 // requests a run at a polite pace. Each idea not already in Keywords is added with status new and its source
 // (questions for question-led ideas). The endpoints and the cap follow AgriciDaniel/claude-seo's keyword_discover.py
 // (MIT). Autocomplete gives no search volumes: Buy SEO data (optional, paid) or Search Console fills those.
-import { request, sleep } from './lib/http.mjs';
-import { fail, finish, plural, readRecords, upsert } from './lib/records.mjs';
+import { request, sleep } from '../lib/http.mjs';
+import { fail, finish, plural, readRecords, upsert } from '../lib/records.mjs';
 
 const seed = String(process.argv[2] ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 if (!seed) fail('Give a seed keyword, such as "cold brew".');

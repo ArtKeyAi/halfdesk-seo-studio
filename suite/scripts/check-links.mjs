@@ -2,9 +2,9 @@
 // your site: live (still there), changed (the link type, anchor or target moved, said in the note) or lost (gone, or
 // the page answers 404 or 410). A page that can't be reached right now keeps its status, with the reason in the note,
 // so a slow server never marks a link lost. The approach follows AgriciDaniel/claude-seo's verify_backlinks.py (MIT).
-import { onDomain, parsePage } from './lib/html.mjs';
-import { HttpError, pool, request } from './lib/http.mjs';
-import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from './lib/records.mjs';
+import { onDomain, parsePage } from '../lib/html.mjs';
+import { HttpError, pool, request } from '../lib/http.mjs';
+import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from '../lib/records.mjs';
 
 const records = readRecords();
 const backlinks = records.backlinks ?? [];

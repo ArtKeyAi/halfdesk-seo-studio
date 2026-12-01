@@ -5,10 +5,10 @@
 // Writes one `audits` row, the `issues` it finds (and marks fixed the ones it no longer finds), and a report in
 // audits/<date>.md. The crawl follows linkinator's queue and AgriciDaniel/claude-seo's crawl_site.py (both MIT).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { onDomain, parsePage } from './lib/html.mjs';
-import { HttpError, pool, request } from './lib/http.mjs';
-import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from './lib/records.mjs';
-import { allowed, parseRobots, sitemapUrls } from './lib/sitemap.mjs';
+import { onDomain, parsePage } from '../lib/html.mjs';
+import { HttpError, pool, request } from '../lib/http.mjs';
+import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from '../lib/records.mjs';
+import { allowed, parseRobots, sitemapUrls } from '../lib/sitemap.mjs';
 
 const RULES = JSON.parse(readFileSync(new URL('../style/audit-rules.json', import.meta.url), 'utf8')).rules;
 const SEVERITY = {
