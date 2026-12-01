@@ -4,8 +4,6 @@ description: "1:8 coffee to water, steeped 16 hours in the fridge. Why that rati
 keyword: cold brew ratio
 slug: cold-brew-ratio
 date: 2026-11-12
-image: images/cold-brew-jar.jpg
-image_alt: A jar of cold brew coffee steeping on a kitchen counter
 ---
 
 # The cold brew ratio we use for every batch
@@ -36,7 +34,8 @@ out even more.
 1. Add the coffee to the jar, then the water. Stir until there are no dry clumps.
 2. Lid on, into the fridge for 16 hours. Overnight plus a morning is about right.
 3. Pour it through the filter. Don't squeeze the grounds; that's where the muddy taste comes from.
-4. Bottle it and keep it cold. Drink it within ten days.
+4. Bottle it and keep it cold. Drink it within ten days, and keep the unopened beans as we describe in
+   [how to store coffee beans](/blog/how-to-store-coffee-beans).
 
 ## Changing the ratio
 
@@ -48,7 +47,7 @@ hours it turned woody.
 
 ## Which beans
 
-We use our Brazil Cerrado, a medium roast. It's chocolatey and low in acidity, and that carries through cold water.
+We use our [Brazil Cerrado](/shop/brazil-cerrado), a medium roast. It's chocolatey and low in acidity, and that carries through cold water.
 Light Ethiopian coffees, which we love as pour over, came out thin and sour as cold brew. If you only have a light
 roast, use 1:7 and give it the full 20 hours.
 
@@ -59,5 +58,7 @@ roast, use 1:7 and give it the full 20 hours.
 **It tastes bitter or muddy.** You squeezed the filter, or ground too fine. Coarser, and let it drip.
 
 **It's weak with ice.** Brew at 1:7, or make coffee ice cubes from yesterday's batch.
+
+For hot coffee, our [pour over ratio](/blog/pour-over-ratio) guide starts from 1:16.
 
 If you try 1:8 and land somewhere else, tell us what you settled on. We're still adjusting ours too.

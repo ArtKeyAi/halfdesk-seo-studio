@@ -71,8 +71,6 @@ description: "1:8 coffee to water, steeped 16 hours in the fridge. Why that rati
 keyword: cold brew ratio
 slug: cold-brew-ratio
 date: 2026-11-12
-image: images/cold-brew-jar.jpg
-image_alt: A jar of cold brew coffee steeping on a kitchen counter
 ---
 
 # The cold brew ratio we use for every batch
@@ -103,7 +101,8 @@ out even more.
 1. Add the coffee to the jar, then the water. Stir until there are no dry clumps.
 2. Lid on, into the fridge for 16 hours. Overnight plus a morning is about right.
 3. Pour it through the filter. Don't squeeze the grounds; that's where the muddy taste comes from.
-4. Bottle it and keep it cold. Drink it within ten days.
+4. Bottle it and keep it cold. Drink it within ten days, and keep the unopened beans as we describe in
+   [how to store coffee beans](/blog/how-to-store-coffee-beans).
 
 ## Changing the ratio
 
@@ -115,7 +114,7 @@ hours it turned woody.
 
 ## Which beans
 
-We use our Brazil Cerrado, a medium roast. It's chocolatey and low in acidity, and that carries through cold water.
+We use our [Brazil Cerrado](/shop/brazil-cerrado), a medium roast. It's chocolatey and low in acidity, and that carries through cold water.
 Light Ethiopian coffees, which we love as pour over, came out thin and sour as cold brew. If you only have a light
 roast, use 1:7 and give it the full 20 hours.
 
@@ -126,6 +125,8 @@ roast, use 1:7 and give it the full 20 hours.
 **It tastes bitter or muddy.** You squeezed the filter, or ground too fine. Coarser, and let it drip.
 
 **It's weak with ice.** Brew at 1:7, or make coffee ice cubes from yesterday's batch.
+
+For hot coffee, our [pour over ratio](/blog/pour-over-ratio) guide starts from 1:16.
 
 If you try 1:8 and land somewhere else, tell us what you settled on. We're still adjusting ours too.
 `;
@@ -184,7 +185,9 @@ decide what to change.
 ## Why a ratio at all
 
 Scoops vary by up to a third depending on the roast and the grind. A light roast is denser than a dark one, so the same
-scoop holds more coffee. Weighing takes that out of the picture, and it means the next cup can be repeated.
+scoop holds more coffee. Weighing takes that out of the picture, and it means the next cup can be repeated. The
+[Specialty Coffee Association's brewing guidance](https://sca.coffee/research/coffee-standards) uses weight for the
+same reason.
 
 ## Adjusting from 1:16
 
@@ -199,7 +202,8 @@ Change one thing per brew. If you change the dose and the grind together, you wo
 
 ## Our everyday recipe
 
-We brew at 1:16 with water just off the boil. For washed coffees we grind a little finer than for naturals, because
+We brew at 1:16 with water just off the boil. For washed coffees we grind a little finer than for naturals (see
+[washed vs natural coffee](/blog/washed-vs-natural-coffee)), because
 they tend to taste sharper when under-extracted.
 
 1. Rinse the paper filter and warm the brewer.
@@ -210,7 +214,8 @@ they tend to taste sharper when under-extracted.
 
 ## For more than one cup
 
-The ratio scales, the timing doesn't quite. For 30 g to 480 g, grind a touch coarser so it doesn't run long.
+The ratio scales, the timing doesn't quite. For 30 g to 480 g, grind a touch coarser so it doesn't run long. If your grinder struggles with that, our
+[burr vs blade grinder](/blog/burr-vs-blade-grinder) test shows why.
 
 If you want a second opinion on your cup, send us what you brewed and how it tasted. We read every one.
 `;
@@ -335,6 +340,8 @@ export const DOCUMENTS = {
   'pitches/homecafe-3.md': pitch('pitch@homecafeweekly.com', 'Last note on the espresso piece', 3, '2026-11-28', 'Hi Lena,\n\nLast one from me on this. If a piece on espresso grind size, measured in grams and seconds, would suit Home Café Weekly in the new year, I\'d be glad to write it. If not, thanks for reading these.\n\nSam\n'),
   'pitches/greenbean-2.md': pitch('tips@thegreenbeanreport.org', 'Re: A small roaster for Roasters we love', 2, '2026-11-29', 'Hi Tom,\n\nIn today\'s fast-paced coffee world, we would love to delve into how our journey as a roastery could be a perfect addition to your list. Our coffee is truly a testament to craft.\n\nBest regards,\nSam\n'),
   'pitches/cafeculture-1.md': pitch('submissions@cafeculturemonthly.com', 'Pitch: why we stopped selling dark roast', 1, '2026-12-01', 'Hello,\n\nI roast at Northwind in Leeds. Two years ago we dropped our only dark roast, and our sales went up. I\'d like to write about why, with the numbers from our shop: what people asked for, what they reordered, and what we got wrong.\n\nAbout 1,200 words, with photos from the roastery. Happy to send an outline first.\n\nSam Lee\nNorthwind Coffee Roasters\n'),
+  'posts/cold-brew-ratio/schema.json': `${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'BlogPosting', headline: 'The cold brew ratio we use for every batch', description: '1:8 coffee to water, steeped 16 hours in the fridge.', datePublished: '2026-11-12', author: { '@type': 'Organization', name: 'Northwind Coffee Roasters' }, publisher: { '@type': 'Organization', name: 'Northwind Coffee Roasters' }, mainEntityOfPage: 'https://northwind-coffee.com/blog/cold-brew-ratio' }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Blog', item: 'https://northwind-coffee.com/blog' }, { '@type': 'ListItem', position: 2, name: 'Cold brew ratio' }] }] }, null, 2)}
+`,
   'audits/2026-11-28.md': auditReport,
   'reports/2026-11.md': monthly,
 };

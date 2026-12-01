@@ -1,0 +1,125 @@
+{
+  "file": "posts/cold-brew-ratio/post.md",
+  "checkedAt": "2026-11-11T14:00:00Z",
+  "score": 86,
+  "passed": true,
+  "keyword": "cold brew ratio",
+  "title": "The cold brew ratio we use for every batch",
+  "stats": {
+    "words": 503,
+    "readingEase": 99.1,
+    "headings": 6,
+    "internalLinks": 3,
+    "externalLinks": 0,
+    "images": 0,
+    "keywordDensity": 1.2
+  },
+  "checks": [
+    {
+      "id": "title",
+      "severity": "pass",
+      "title": "Title",
+      "message": "42 characters.",
+      "fix": ""
+    },
+    {
+      "id": "title-keyword",
+      "severity": "pass",
+      "title": "Keyword in the title",
+      "message": "The title contains the keyword.",
+      "fix": ""
+    },
+    {
+      "id": "description",
+      "severity": "pass",
+      "title": "Meta description",
+      "message": "123 characters.",
+      "fix": ""
+    },
+    {
+      "id": "description-keyword",
+      "severity": "notice",
+      "title": "Keyword in the description",
+      "message": "The description doesn't mention the keyword.",
+      "fix": "Mention it once; search engines bold it in results."
+    },
+    {
+      "id": "slug",
+      "severity": "pass",
+      "title": "Slug",
+      "message": "cold-brew-ratio",
+      "fix": ""
+    },
+    {
+      "id": "h1",
+      "severity": "pass",
+      "title": "H1 heading",
+      "message": "One H1.",
+      "fix": ""
+    },
+    {
+      "id": "intro-keyword",
+      "severity": "pass",
+      "title": "Keyword early",
+      "message": "In the first 100 words.",
+      "fix": ""
+    },
+    {
+      "id": "subheadings",
+      "severity": "pass",
+      "title": "Subheadings",
+      "message": "5 H2 headings.",
+      "fix": ""
+    },
+    {
+      "id": "subheading-keyword",
+      "severity": "notice",
+      "title": "Keyword in a subheading",
+      "message": "No H2 mentions the keyword.",
+      "fix": "Use the keyword, or a close variant, in one H2."
+    },
+    {
+      "id": "length",
+      "severity": "warning",
+      "title": "Length",
+      "message": "503 words, short of the 1500-word target.",
+      "fix": "Cover what the brief asks, or set a shorter post length in Settings."
+    },
+    {
+      "id": "readability",
+      "severity": "pass",
+      "title": "Readability",
+      "message": "Reading ease 99.1.",
+      "fix": ""
+    },
+    {
+      "id": "internal-links",
+      "severity": "pass",
+      "title": "Internal links",
+      "message": "3 internal links.",
+      "fix": ""
+    },
+    {
+      "id": "external-links",
+      "severity": "notice",
+      "title": "Sources",
+      "message": "No outbound links.",
+      "fix": "Link the source of any number or claim you didn't measure yourself."
+    },
+    {
+      "id": "images",
+      "severity": "notice",
+      "title": "Images",
+      "message": "No images.",
+      "fix": "Run Find images, or add your own photo with alt text."
+    },
+    {
+      "id": "schema",
+      "severity": "pass",
+      "title": "Structured data",
+      "message": "schema.json is there.",
+      "fix": ""
+    }
+  ],
+  "summary": "1 warnings, no errors."
+}

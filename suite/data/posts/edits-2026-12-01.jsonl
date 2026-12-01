@@ -30,9 +30,9 @@
 {"v":1,"at":1792317600000,"op":"upsert","id":"single-origin-coffee","fields":{"status":"published","publishedAt":"2026-10-18T10:00:00Z","url":"https://northwind-coffee.com/blog/single-origin-coffee"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1793264400000,"op":"upsert","id":"cold-brew-ratio","fields":{"slug":"cold-brew-ratio","title":"The cold brew ratio we use for every batch","keyword":"cold brew ratio","cluster":"Cold brew","status":"planned","target":"wordpress","planned":"2026-11-12"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1793444400000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"brief"},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1793617200000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"drafting","words":1560},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1793790000000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"editing","seoScore":85,"humanScore":76},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1793977200000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"review","seoScore":94,"humanScore":88},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1793617200000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"drafting","words":503},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1793790000000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"editing","seoScore":77,"humanScore":85},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1793977200000,"op":"upsert","id":"cold-brew-ratio","fields":{"status":"review","seoScore":86,"humanScore":97},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1794387600000,"op":"upsert","id":"pour-over-ratio","fields":{"slug":"pour-over-ratio","title":"Pour over ratio: a starting point and how to adjust it","keyword":"pour over ratio","cluster":"Pour over","status":"planned","target":"wordpress","planned":"2026-12-02"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1794387600000,"op":"upsert","id":"espresso-grind-size","fields":{"slug":"espresso-grind-size","title":"Espresso grind size, in grams and seconds","keyword":"espresso grind size","cluster":"Espresso at home","status":"planned","target":"wordpress","planned":"2026-12-03"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1794387600000,"op":"upsert","id":"best-beans-for-cold-brew","fields":{"slug":"best-beans-for-cold-brew","title":"The best beans for cold brew (from a roaster who drinks it daily)","keyword":"best beans for cold brew","cluster":"Cold brew","status":"planned","target":"wordpress","planned":"2026-12-04"},"by":{"kind":"script","runId":null,"stepId":null}}
@@ -44,9 +44,9 @@
 {"v":1,"at":1794567600000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"brief"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1794567600000,"op":"upsert","id":"espresso-grind-size","fields":{"status":"brief"},"by":{"kind":"script","runId":null,"stepId":null}}
 {"v":1,"at":1794567600000,"op":"upsert","id":"best-beans-for-cold-brew","fields":{"status":"brief"},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1794740400000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"drafting","words":1510},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1794740400000,"op":"upsert","id":"espresso-grind-size","fields":{"status":"drafting","words":1270},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1794913200000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"editing","seoScore":82,"humanScore":71},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1794913200000,"op":"upsert","id":"espresso-grind-size","fields":{"status":"editing","seoScore":65,"humanScore":57},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1795100400000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"review","seoScore":91,"humanScore":83},"by":{"kind":"script","runId":null,"stepId":null}}
-{"v":1,"at":1796036400000,"op":"upsert","id":"espresso-grind-size","fields":{"seoScore":74,"humanScore":69},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1794740400000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"drafting","words":322},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1794740400000,"op":"upsert","id":"espresso-grind-size","fields":{"status":"drafting","words":98},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1794913200000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"editing","seoScore":77,"humanScore":88},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1794913200000,"op":"upsert","id":"espresso-grind-size","fields":{"status":"editing","seoScore":50,"humanScore":88},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1795100400000,"op":"upsert","id":"pour-over-ratio","fields":{"status":"review","seoScore":86,"humanScore":100},"by":{"kind":"script","runId":null,"stepId":null}}
+{"v":1,"at":1796036400000,"op":"upsert","id":"espresso-grind-size","fields":{"seoScore":59,"humanScore":100},"by":{"kind":"script","runId":null,"stepId":null}}

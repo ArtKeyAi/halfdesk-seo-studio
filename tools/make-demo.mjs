@@ -5,6 +5,9 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkText } from '../suite/scripts/lib/humanlint.mjs';
+import { frontMatter } from '../suite/scripts/lib/markdown.mjs';
+import { checkPost } from '../suite/scripts/lib/seo.mjs';
 import { DOCUMENTS } from './demo-docs.mjs';
 
 const SUITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'suite');
@@ -165,6 +168,22 @@ keywords.forEach(([term, cluster, intent, volume, difficulty, status, post, prio
   if (status !== 'new') put('keywords', at + 5 * DAY, term, { status, ...(post ? { post } : {}) });
 });
 
+// The demo posts' real checks, so their scores match what Check post would say.
+const CHECKED = {};
+for (const slug of ['cold-brew-ratio', 'pour-over-ratio', 'espresso-grind-size']) {
+  const source = DOCUMENTS[`posts/${slug}/post.md`] ?? DOCUMENTS[`posts/${slug}/draft.md`];
+  const keyword = frontMatter(source).fields.keyword ?? slug.replace(/-/g, ' ');
+  const at = iso(daysAgo(slug === 'cold-brew-ratio' ? 20 : 1, 14));
+  const file = DOCUMENTS[`posts/${slug}/post.md`] ? `posts/${slug}/post.md` : `posts/${slug}/draft.md`;
+  const seo = checkPost(source, { slug, keyword, length: 'standard', siteDomain: MINE, folder: join(SUITE, 'posts', slug) });
+  const human = checkText(source, { kind: 'post', bar: 75 });
+  CHECKED[slug] = { seo, human };
+  DOCUMENTS[`posts/${slug}/checks/seo.json`] = `${JSON.stringify({ file, checkedAt: at, ...seo }, null, 2)}
+`;
+  DOCUMENTS[`posts/${slug}/checks/human.json`] = `${JSON.stringify({ file, checkedAt: at, ...human }, null, 2)}
+`;
+}
+
 // ---- Posts -------------------------------------------------------------------------------------------------------
 const posts = [
   ['how-to-make-pour-over-coffee', 'How to make pour over coffee that tastes like the café', 'how to make pour over coffee', 'Pour over', 'published', 150, 1840, 92, 86],
@@ -182,7 +201,10 @@ const posts = [
   ['washed-vs-natural-coffee', 'Washed vs natural coffee: taste the process', 'washed vs natural coffee', 'Beans and roasting', 'planned', null, null, null, null],
 ];
 const planned = { 'best-beans-for-cold-brew': 3, 'how-long-to-steep-cold-brew': 5, 'chemex-vs-v60': 8, 'how-to-dial-in-espresso': 10, 'washed-vs-natural-coffee': 15, 'pour-over-ratio': 1, 'espresso-grind-size': 2 };
-for (const [slug, title, keyword, cluster, status, publishedDaysAgo, words, seoScore, humanScore] of posts) {
+for (const [slug, title, keyword, cluster, status, publishedDaysAgo, listedWords, listedSeo, listedHuman] of posts) {
+  const words = CHECKED[slug]?.seo.stats.words ?? listedWords;
+  const seoScore = CHECKED[slug]?.seo.score ?? listedSeo;
+  const humanScore = CHECKED[slug]?.human.score ?? listedHuman;
   const start = publishedDaysAgo === null ? 20 : publishedDaysAgo + 14;
   put('posts', daysAgo(start, 9), slug, { slug, title, keyword, cluster, status: 'planned', target: 'wordpress', planned: date(publishedDaysAgo === null ? END + (planned[slug] ?? 7) * DAY : daysAgo(publishedDaysAgo)) });
   if (status === 'planned') continue;

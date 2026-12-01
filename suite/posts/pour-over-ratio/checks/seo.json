@@ -1,0 +1,118 @@
+{
+  "file": "posts/pour-over-ratio/post.md",
+  "checkedAt": "2026-11-30T14:00:00Z",
+  "score": 86,
+  "passed": true,
+  "keyword": "pour over ratio",
+  "title": "Pour over ratio: a starting point and how to adjust it",
+  "stats": {
+    "words": 322,
+    "readingEase": 96.4,
+    "headings": 5,
+    "internalLinks": 2,
+    "externalLinks": 1,
+    "images": 0,
+    "keywordDensity": 0.9
+  },
+  "checks": [
+    {
+      "id": "title",
+      "severity": "pass",
+      "title": "Title",
+      "message": "54 characters.",
+      "fix": ""
+    },
+    {
+      "id": "title-keyword",
+      "severity": "pass",
+      "title": "Keyword in the title",
+      "message": "The title contains the keyword.",
+      "fix": ""
+    },
+    {
+      "id": "description",
+      "severity": "pass",
+      "title": "Meta description",
+      "message": "115 characters.",
+      "fix": ""
+    },
+    {
+      "id": "description-keyword",
+      "severity": "notice",
+      "title": "Keyword in the description",
+      "message": "The description doesn't mention the keyword.",
+      "fix": "Mention it once; search engines bold it in results."
+    },
+    {
+      "id": "slug",
+      "severity": "pass",
+      "title": "Slug",
+      "message": "pour-over-ratio",
+      "fix": ""
+    },
+    {
+      "id": "h1",
+      "severity": "pass",
+      "title": "H1 heading",
+      "message": "One H1.",
+      "fix": ""
+    },
+    {
+      "id": "intro-keyword",
+      "severity": "pass",
+      "title": "Keyword early",
+      "message": "In the first 100 words.",
+      "fix": ""
+    },
+    {
+      "id": "subheadings",
+      "severity": "pass",
+      "title": "Subheadings",
+      "message": "4 H2 headings.",
+      "fix": ""
+    },
+    {
+      "id": "subheading-keyword",
+      "severity": "notice",
+      "title": "Keyword in a subheading",
+      "message": "No H2 mentions the keyword.",
+      "fix": "Use the keyword, or a close variant, in one H2."
+    },
+    {
+      "id": "length",
+      "severity": "warning",
+      "title": "Length",
+      "message": "322 words, short of the 1500-word target.",
+      "fix": "Cover what the brief asks, or set a shorter post length in Settings."
+    },
+    {
+      "id": "readability",
+      "severity": "pass",
+      "title": "Readability",
+      "message": "Reading ease 96.4.",
+      "fix": ""
+    },
+    {
+      "id": "internal-links",
+      "severity": "pass",
+      "title": "Internal links",
+      "message": "2 internal links.",
+      "fix": ""
+    },
+    {
+      "id": "images",
+      "severity": "notice",
+      "title": "Images",
+      "message": "No images.",
+      "fix": "Run Find images, or add your own photo with alt text."
+    },
+    {
+      "id": "schema",
+      "severity": "notice",
+      "title": "Structured data",
+      "message": "No schema.json for the post.",
+      "fix": "Write Article (and FAQPage, if the post answers questions) JSON-LD in schema.json."
+    }
+  ],
+  "summary": "1 warnings, no errors."
+}

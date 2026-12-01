@@ -1,0 +1,125 @@
+{
+  "file": "posts/espresso-grind-size/draft.md",
+  "checkedAt": "2026-11-30T14:00:00Z",
+  "score": 59,
+  "passed": false,
+  "keyword": "espresso grind size",
+  "title": "Espresso grind size, in grams and seconds",
+  "stats": {
+    "words": 98,
+    "readingEase": 98.5,
+    "headings": 3,
+    "internalLinks": 0,
+    "externalLinks": 0,
+    "images": 0,
+    "keywordDensity": 3.1
+  },
+  "checks": [
+    {
+      "id": "title",
+      "severity": "pass",
+      "title": "Title",
+      "message": "41 characters.",
+      "fix": ""
+    },
+    {
+      "id": "title-keyword",
+      "severity": "pass",
+      "title": "Keyword in the title",
+      "message": "The title contains the keyword.",
+      "fix": ""
+    },
+    {
+      "id": "description",
+      "severity": "error",
+      "title": "Meta description",
+      "message": "There is no meta description.",
+      "fix": "Add `description:` to the front matter: 120 to 160 characters that answer the search."
+    },
+    {
+      "id": "slug",
+      "severity": "pass",
+      "title": "Slug",
+      "message": "espresso-grind-size",
+      "fix": ""
+    },
+    {
+      "id": "h1",
+      "severity": "pass",
+      "title": "H1 heading",
+      "message": "One H1.",
+      "fix": ""
+    },
+    {
+      "id": "intro-keyword",
+      "severity": "pass",
+      "title": "Keyword early",
+      "message": "In the first 100 words.",
+      "fix": ""
+    },
+    {
+      "id": "subheadings",
+      "severity": "pass",
+      "title": "Subheadings",
+      "message": "2 H2 headings.",
+      "fix": ""
+    },
+    {
+      "id": "subheading-keyword",
+      "severity": "notice",
+      "title": "Keyword in a subheading",
+      "message": "No H2 mentions the keyword.",
+      "fix": "Use the keyword, or a close variant, in one H2."
+    },
+    {
+      "id": "length",
+      "severity": "warning",
+      "title": "Length",
+      "message": "98 words, short of the 1500-word target.",
+      "fix": "Cover what the brief asks, or set a shorter post length in Settings."
+    },
+    {
+      "id": "keyword-density",
+      "severity": "warning",
+      "title": "Keyword stuffing",
+      "message": "The keyword is 3.1% of the words.",
+      "fix": "Use it where it reads naturally; vary with synonyms."
+    },
+    {
+      "id": "readability",
+      "severity": "pass",
+      "title": "Readability",
+      "message": "Reading ease 98.5.",
+      "fix": ""
+    },
+    {
+      "id": "internal-links",
+      "severity": "warning",
+      "title": "Internal links",
+      "message": "No links to your other pages.",
+      "fix": "Link to two or three related posts or products."
+    },
+    {
+      "id": "external-links",
+      "severity": "notice",
+      "title": "Sources",
+      "message": "No outbound links.",
+      "fix": "Link the source of any number or claim you didn't measure yourself."
+    },
+    {
+      "id": "images",
+      "severity": "notice",
+      "title": "Images",
+      "message": "No images.",
+      "fix": "Run Find images, or add your own photo with alt text."
+    },
+    {
+      "id": "schema",
+      "severity": "notice",
+      "title": "Structured data",
+      "message": "No schema.json for the post.",
+      "fix": "Write Article (and FAQPage, if the post answers questions) JSON-LD in schema.json."
+    }
+  ],
+  "summary": "1 SEO error to fix."
+}

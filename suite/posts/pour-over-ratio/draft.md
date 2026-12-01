@@ -14,7 +14,9 @@ decide what to change.
 ## Why a ratio at all
 
 Scoops vary by up to a third depending on the roast and the grind. A light roast is denser than a dark one, so the same
-scoop holds more coffee. Weighing takes that out of the picture, and it means the next cup can be repeated.
+scoop holds more coffee. Weighing takes that out of the picture, and it means the next cup can be repeated. The
+[Specialty Coffee Association's brewing guidance](https://sca.coffee/research/coffee-standards) uses weight for the
+same reason.
 
 ## Adjusting from 1:16
 
@@ -29,7 +31,8 @@ Change one thing per brew. If you change the dose and the grind together, you wo
 
 ## Our everyday recipe
 
-We brew at 1:16 with water just off the boil. For washed coffees we grind a little finer than for naturals, because
+We brew at 1:16 with water just off the boil. For washed coffees we grind a little finer than for naturals (see
+[washed vs natural coffee](/blog/washed-vs-natural-coffee)), because
 they tend to taste sharper when under-extracted.
 
 1. Rinse the paper filter and warm the brewer.
@@ -40,6 +43,7 @@ they tend to taste sharper when under-extracted.
 
 ## For more than one cup
 
-The ratio scales, the timing doesn't quite. For 30 g to 480 g, grind a touch coarser so it doesn't run long.
+The ratio scales, the timing doesn't quite. For 30 g to 480 g, grind a touch coarser so it doesn't run long. If your grinder struggles with that, our
+[burr vs blade grinder](/blog/burr-vs-blade-grinder) test shows why.
 
 If you want a second opinion on your cup, send us what you brewed and how it tasted. We read every one.

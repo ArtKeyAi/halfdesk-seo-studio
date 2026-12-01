@@ -1,0 +1,31 @@
+{
+  "file": "posts/cold-brew-ratio/post.md",
+  "checkedAt": "2026-11-11T14:00:00Z",
+  "score": 97,
+  "bar": 75,
+  "passed": true,
+  "kind": "post",
+  "stats": {
+    "words": 503,
+    "sentences": 33,
+    "sentenceVariation": 0.54,
+    "emDashesPer1000": 0,
+    "readingEase": 99.1
+  },
+  "deductions": [
+    {
+      "rule": "triad",
+      "points": 3
+    }
+  ],
+  "findings": [
+    {
+      "rule": "triad",
+      "label": "Rule of three",
+      "line": 12,
+      "text": "We filter it, drink it as it is or with a splash of milk, and it keeps for about ten days",
+      "fix": "Use the number of items you actually have."
+    }
+  ],
+  "summary": "1 tell: rule of three."
+}
