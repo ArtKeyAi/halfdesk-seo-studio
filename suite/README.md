@@ -1,0 +1,72 @@
+# SEO Studio
+
+Your whole organic growth in one place: keywords and a content calendar, blog posts written end to end that read
+human, link building with outreach, and your backlinks, Domain Rating, rankings and site health tracked over time.
+An AI Suite for [Dashagent](https://github.com/ArtKeyAi/dashagent): it runs on the agent you already use (Claude Code,
+Codex, OpenCode or Antigravity), on your computer.
+
+## What it does
+
+| Page | What you do there |
+|---|---|
+| **Home** | Where the site stands (Domain Rating, links won, posts published, keywords in the top 10, what waits for you), the main verbs, what needs you and what to write next. The first time, a four-step setup. |
+| **Keywords** | Free keyword ideas from Google's and DuckDuckGo's autocomplete, clustered by topic with intent, difficulty and priority. Brief a keyword or write its post. |
+| **Content** | Every post from planned to published, as a library or a calendar. Each post's text, brief, SEO check and reads-human check. Posts wait for your approval before they're published. |
+| **Link building** | Prospects of six kinds (guest posts, resource pages, broken links, unlinked mentions, competitor gaps, digital PR), their contacts and Domain Rating, a pipeline from found to won, and personal three-email sequences that wait for you to send them. |
+| **Backlinks** | Every link you've won, checked on its page: live, changed (link type, anchor or target) or lost, with its anchor text and rel. |
+| **Authority** | Domain Rating over time for your site and your competitors, from Ahrefs' free API, and how strong your prospects are. |
+| **Rankings** | Positions and clicks for the keywords you track, from Search Console (free, when linked) or DataForSEO (paid, optional). |
+| **Site health** | A crawl of your site: broken links, redirects, titles, descriptions, headings, canonicals, images, the sitemap, each with the fix. |
+| **Voice** | Your profile, your voice, the things only you know, and a checker you can paste any text into. |
+
+## "Reads human"
+
+Every post, email and pitch goes through a humanizer pass in your voice and a local check of the known AI tells (AI
+vocabulary, stock phrases, formula openings and closings, "not X but Y", reflex groups of three, hedging, em-dash
+habits, flat rhythm). **Publish post and Send email refuse any text under your bar** (Settings, default 75), so
+nothing goes out unreviewed.
+
+It is about writing quality and your own voice. The writers never invent facts, statistics, quotes, reviews or
+experiences: first-hand detail comes only from "Things only you know" on Voice. No tricks such as odd characters or
+planted typos.
+
+## Setup
+
+1. Import the suite in Dashagent.
+2. Open it: Home walks you through your site, competitors, voice and the first checks (about two minutes).
+3. Connect what you want in the app's Connect. **Everything is optional**; without connections SEO Studio uses free
+   sources (autocomplete, Openverse images, public pages, a local crawl) and its own data.
+
+## Keys
+
+| Key | For | Cost |
+|---|---|---|
+| `AHREFS_API_KEY` | Domain Rating. Create one in Ahrefs (a free account works): Account settings, API keys. | Free, no API units |
+| `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` | Publishing to WordPress (Users, Profile, Application passwords). | Free |
+| `GHOST_URL`, `GHOST_ADMIN_API_KEY` | Publishing to Ghost (Settings, Integrations, custom integration). | Free |
+| `PUBLISH_DIR` | Publishing Markdown to a folder (a static site, or a git repository: it's committed). | Free |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Sending outreach from your mailbox. | Free |
+| `RESEND_API_KEY` | Sending outreach through Resend instead of a mail server. | Resend's pricing |
+| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | Optional paid rankings and search volumes. | At most $0.15 a run, approved each time |
+
+Passwords and tokens reach only the action that uses them, and only after you approve it. **Search Console** is
+optional: link any Search Console MCP server as `gsc` for free rankings and clicks.
+
+## Costs
+
+- **Your agent:** workflows (writing, prospecting, outreach) run on your own agent and use its plan or API usage.
+  The tracking actions (Check DR, Check links, Audit site, Check post, Find contact…) are scripts and use no agent.
+- **Paid data:** only Buy SEO data (DataForSEO), at most $0.15 a run, after you approve it.
+- Everything else is free.
+
+## What waits for you
+
+- **Publish post** (publish gate): nothing is published until you approve the post.
+- **Send email** (send gate): no email is sent until you approve it.
+- **Buy SEO data** (money gate): nothing is bought until you approve the cost.
+
+## Data and credits
+
+Domain Rating by [Ahrefs](https://ahrefs.com/), under its Domain Rating licence. Images from
+[Openverse](https://openverse.org/), each with its own licence and credit. Code and rule sets adapted from open-source
+projects are listed in `THIRD_PARTY.md`.

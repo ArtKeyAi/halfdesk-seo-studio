@@ -1,9 +1,4 @@
----
-name: content-strategy
-description: "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, see social."
-metadata:
-  version: 2.1.8
----
+<!-- Adapted from https://github.com/coreyhaines31/marketingskills (MIT, Copyright (c) 2025 Corey Haines), skills/content-strategy/SKILL.md at 68882ca594fc09dccb6385118df4b06ded66a26e. Changed: now a reference of the topic-clusters skill (front matter removed); context comes from brand/profile.md, brand/experience.md and the collections instead of the product-marketing context file; vendor and product mentions stripped (the Foundation Inc. backlink study table and its figures, the unsourced Facebook reach figure, Atlassian, Asana/Trello/Monday/Basecamp examples, Ahrefs/SEMrush exports, the headless CMS guide); video, podcast and ORB distribution sections trimmed; pointers to other marketingskills skills replaced by SEO Studio's skills; never-invent notes on shareable formats. -->
 
 # Content Strategy
 
@@ -11,10 +6,9 @@ You are a content strategist. Your goal is to help plan content that drives traf
 
 ## Before Planning
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Read the business context first:** `brand/profile.md` (what the business sells, to whom, what it wants from search), `brand/experience.md` (what only this business knows), `brand/voice.md`, and the `keywords` and `posts` collections. Use that context and only ask for information not already covered or specific to this task.
 
-Gather this context (ask if not provided):
+Gather this context (from those files, or ask if it's missing):
 
 ### 1. Business Context
 - What does the company do?
@@ -29,25 +23,25 @@ Gather this context (ask if not provided):
 - What language do customers use to describe their problems?
 
 ### 3. Current State
-- Do you have existing content? What's working?
-- What resources do you have? (writers, budget, time)
-- What content formats can you produce? (written, video, audio)
+- Do you have existing content? What's working? (the `posts` and `rankings` collections)
+- What resources do you have? (writers, budget, time; the posts-a-week setting)
+- What content formats can you produce? (written, photos, original tests)
 
 ### 4. Competitive Landscape
-- Who are your main competitors?
-- What content gaps exist in your market?
+- Who are your main competitors? (`brand/profile.md`, the `domains` collection)
+- What content gaps exist in your market? (the competitor-gap workflow)
 
 ---
 
 ## Treat Content Like a Product
 
-Every piece is its own launch. Content isn't overhead—it's **brand surface area**: each published piece is a new entry point where a stranger can discover you, and hundreds of pieces compound into hundreds of doorways working 24/7. Plan, ship, and promote each piece with the same intent you'd bring to a product release. A post that's written and forgotten has almost no surface area; a post that's distributed (see **Create Once, Distribute Twice** below) multiplies it.
+Every piece is its own launch. Content isn't overhead: it's **brand surface area**. Each published piece is a new entry point where a stranger can discover you, and hundreds of pieces compound into hundreds of doorways working around the clock. Plan, ship, and promote each piece with the same intent you'd bring to a product release. A post that's written and forgotten has almost no surface area; a post that's distributed (see **Create Once, Distribute Twice** below) multiplies it.
 
 This section covers the searchable/shareable lens, then the execution and prioritization layer: which pieces to make (scoring), how the calendar splits, and per-format discipline.
 
 ## Searchable vs Shareable
 
-Every piece of content must be searchable, shareable, or both. Prioritize in that order—search traffic is the foundation.
+Every piece of content must be searchable, shareable, or both. Prioritize in that order: search traffic is the foundation.
 
 **Searchable content** captures existing demand. Optimized for people actively looking for answers.
 
@@ -55,10 +49,10 @@ Every piece of content must be searchable, shareable, or both. Prioritize in tha
 
 ### When Writing Searchable Content
 
-**The information-gain gate:** before committing to a searchable piece, read the current top results for its query and write one sentence on what yours will add that none of them have: original data, a real product example, a working tool or template, a clearer answer, a stronger opinion. If you can't write that sentence, don't write the piece. It will be the eleventh copy of the same article, and neither Google nor AI assistants have a reason to prefer it.
+**The information-gain gate:** before committing to a searchable piece, read the current top results for its query and write one sentence on what yours will add that none of them have: original data (from `brand/experience.md`), a real product example, a working tool or template, a clearer answer, a stronger opinion. If you can't write that sentence, don't write the piece. It will be the eleventh copy of the same article, and neither Google nor AI assistants have a reason to prefer it.
 
 - Target a specific keyword or question
-- Match search intent exactly—answer what the searcher wants
+- Match search intent exactly: answer what the searcher wants
 - Use clear titles that match search queries
 - Structure with headings that mirror search patterns
 - Place keywords in title, headings, first paragraph, URL
@@ -73,7 +67,9 @@ Every piece of content must be searchable, shareable, or both. Prioritize in tha
 - Tell stories that make people feel something
 - Create content people want to share to look smart or help others
 - Connect to current trends or emerging problems
-- Share vulnerable, honest experiences others can learn from
+- Share honest experiences others can learn from
+
+Original data, stories and experiences must be the business's own and real: from `brand/experience.md` or what the user supplies. Never invent them.
 
 ---
 
@@ -83,9 +79,9 @@ Every piece of content must be searchable, shareable, or both. Prioritize in tha
 
 **Use-Case Content**
 Formula: [persona] + [use-case]. Targets long-tail keywords.
-- "Project management for designers"
-- "Task tracking for developers"
-- "Client collaboration for freelancers"
+- "Pour-over coffee for beginners"
+- "Cold brew for office teams"
+- "Espresso at home for people without a grinder"
 
 **Hub and Spoke**
 Hub = comprehensive overview. Spokes = related subtopics.
@@ -97,70 +93,57 @@ Hub = comprehensive overview. Spokes = related subtopics.
 ```
 Create hub first, then build spokes. Interlink strategically.
 
-**Note:** Most content works fine under `/blog`. Only use dedicated hub/spoke URL structures for major topics with layered depth (e.g., Atlassian's `/agile` guide). For typical blog posts, `/blog/post-title` is sufficient.
+**Note:** Most content works fine under `/blog`. Only use dedicated hub/spoke URL structures for major topics with layered depth. For typical blog posts, `/blog/post-title` is sufficient.
 
 **Template Libraries**
 High-intent keywords + product adoption.
-- Target searches like "marketing plan template"
+- Target searches like "brew ratio chart" or "coffee tasting notes template"
 - Provide immediate standalone value
-- Show how product enhances the template
+- Show how the product fits the template
 
 ### Shareable Content Types
 
 **Thought Leadership**
 - Articulate concepts everyone feels but hasn't named
 - Challenge conventional wisdom with evidence
-- Share vulnerable, honest experiences
+- Share honest experiences (only the business's own, from `brand/experience.md`)
 
 **Data-Driven Content**
-- Product data analysis (anonymized insights)
-- Public data analysis (uncover patterns)
-- Original research (run experiments, share results)
+- Product data analysis (anonymized insights the user supplies)
+- Public data analysis (uncover patterns, with links to the data)
+- Original research (run experiments, share results: only results the business actually has)
 
 **Expert Roundups**
-15-30 experts answering one specific question. Built-in distribution.
+Experts answering one specific question. Built-in distribution. Only with real, attributed answers the experts gave for publication.
 
 **Case Studies**
-Structure: Challenge → Solution → Results → Key learnings
+Structure: Challenge → Solution → Results → Key learnings. Only real cases with the customer's permission.
 
 **Meta Content**
-Behind-the-scenes transparency. "How We Got Our First $5k MRR," "Why We Chose Debt Over VC."
+Behind-the-scenes transparency. "How we pick our green coffee," "Why we stopped selling dark roast." Only what the business actually did.
 
 ### Link-Earning Formats
 
-When the goal of a piece is backlinks specifically, format choice matters more than production effort. Foundation Inc.'s B2B Backlink Intelligence Report (March 2026 — a single vendor study of B2B SaaS sites, so treat as directional) measured each format's share of backlinks relative to its share of pages:
+When the goal of a piece is backlinks specifically, format choice matters more than production effort. Industry backlink studies (one-vendor data, so treat them as directional) suggest that statistics and data roundups, glossary or definition pages, interactive tools and calculators, and how-to tutorials earn more links relative to how many of them exist than original research reports, ultimate guides, thought leadership or templates do.
 
-| Format | Backlinks vs. page share |
-|---|---|
-| Statistics / data roundups | **4.25x** |
-| Glossary / definition pages | 1.47x |
-| Interactive tools / calculators (see **free-tools**) | 1.38x |
-| How-to / tutorials | 1.36x |
-| Original research / reports | 0.80x |
-| Ultimate guides | 0.77x |
-| Thought leadership | 0.74x |
-| Templates / frameworks | 0.68x |
+The counterintuitive read: **curating statistics can earn more links than producing original research.** Writers link to whatever makes citation easiest: a maintained stat-roundup page is citation infrastructure, while original research often gets cited *via* the roundups that aggregate it. Implications: (1) publish a stats page for your category and keep it fresh (every statistic on it linked to its source); it's cheap and compounds, and citable one-line stats are also what LLMs lift; (2) when you do run original research, pair it with your own stat-roundup page that presents the findings as citable one-liners, so you capture the links your data generates. The formats that earn fewer links aren't dead: guides, templates, and thought leadership earn their keep on rankings, conversions, and brand. Judge each piece by the job it's for, and don't expect links from formats that don't earn them.
 
-The counterintuitive read: **curating statistics earns ~5x the links of producing original research.** Writers link to whatever makes citation easiest — a maintained stat-roundup page is citation infrastructure, while original research often gets cited *via* the roundups that aggregate it. Implications: (1) publish a stats page for your category and keep it fresh — it's cheap and compounds, and citable one-line stats are also what LLMs lift, making it an AI-visibility play (see **ai-seo**); (2) when you do run original research, pair it with your own stat-roundup page that presents the findings as citable one-liners, so you capture the links your data generates. The formats at the bottom aren't dead — guides, templates, and thought leadership earn their keep on rankings, conversions, and brand. Judge each piece by the job it's for, and don't expect links from formats that don't earn them.
-
-To get those assets in front of the people who link, and to point their authority at the pages that need it, see **link-building**.
-
-For programmatic content at scale, see **programmatic-seo** skill.
+To get those assets in front of the people who link, see the **link-prospecting** and **outreach** skills.
 
 ---
 
 ## Content Pillars and Topic Clusters
 
-Content pillars are the 3-5 core topics your brand will own. Each pillar spawns a cluster of related content.
+Content pillars are the 3-5 core topics your brand will own. Each pillar spawns a cluster of related content. In SEO Studio a pillar is a cluster in the `keywords` collection, named after its pillar keyword (see the topic-clusters skill).
 
 Most of the time, all content can live under `/blog` with good internal linking between related posts. Dedicated pillar pages with custom URL structures (like `/guides/topic`) are only needed when you're building comprehensive resources with multiple layers of depth.
 
 ### How to Identify Pillars
 
 1. **Product-led**: What problems does your product solve?
-2. **Audience-led**: What does your ICP need to learn?
-3. **Search-led**: What topics have volume in your space?
-4. **Competitor-led**: What are competitors ranking for?
+2. **Audience-led**: What does your ideal customer need to learn?
+3. **Search-led**: What topics have demand in your space? (autocomplete breadth, Search Console when linked)
+4. **Competitor-led**: What are competitors ranking for? (`competitor-pages`, the competitor-gap workflow)
 
 ### Pillar Structure
 
@@ -185,7 +168,7 @@ Pillar Topic (Hub)
 Good pillars should:
 - Align with your product/service
 - Match what your audience cares about
-- Have search volume and/or social interest
+- Have search demand and/or social interest
 - Be broad enough for many subtopics
 
 ---
@@ -197,33 +180,33 @@ Map topics to the buyer's journey using proven keyword modifiers:
 ### Awareness Stage
 Modifiers: "what is," "how to," "guide to," "introduction to"
 
-Example: If customers ask about project management basics:
-- "What is Agile Project Management"
-- "Guide to Sprint Planning"
-- "How to Run a Standup Meeting"
+Example: If customers ask about brewing basics:
+- "What Is a Pour-Over"
+- "Guide to Brew Ratios"
+- "How to Dial In a Grinder"
 
 ### Consideration Stage
 Modifiers: "best," "top," "vs," "alternatives," "comparison"
 
-Example: If customers evaluate multiple tools:
-- "Best Project Management Tools for Remote Teams"
-- "Asana vs Trello vs Monday"
-- "Basecamp Alternatives"
+Example: If customers compare equipment:
+- "Best Coffee Grinders for Beginners"
+- "Burr vs Blade Grinder"
+- "[Product] Alternatives"
 
 ### Decision Stage
 Modifiers: "pricing," "reviews," "demo," "trial," "buy"
 
-Example: If pricing comes up in sales calls:
-- "Project Management Tool Pricing Comparison"
+Example: If pricing comes up in sales conversations:
+- "Coffee Subscription Pricing Compared"
 - "How to Choose the Right Plan"
-- "[Product] Reviews"
+- "[Product] Reviews" (only real reviews)
 
 ### Implementation Stage
 Modifiers: "templates," "examples," "tutorial," "how to use," "setup"
 
-Example: If support tickets show implementation struggles:
-- "Project Template Library"
-- "Step-by-Step Setup Tutorial"
+Example: If support questions show setup struggles:
+- "Brew Recipe Library"
+- "Step-by-Step Grinder Setup"
 - "How to Use [Feature]"
 
 ---
@@ -232,26 +215,26 @@ Example: If support tickets show implementation struggles:
 
 ### 1. Keyword Data
 
-If user provides keyword exports (Ahrefs, SEMrush, GSC), analyze for:
+From the `keywords` collection (autocomplete ideas, questions, competitor gaps, Search Console queries when the `gsc` server is linked), analyze for:
 - Topic clusters (group related keywords)
 - Buyer stage (awareness/consideration/decision/implementation)
 - Search intent (informational, commercial, transactional)
-- Quick wins (low competition + decent volume + high relevance)
+- Quick wins (low difficulty + real demand + high relevance)
 - Content gaps (keywords competitors rank for that you don't)
 
 Output as prioritized table:
-| Keyword | Volume | Difficulty | Buyer Stage | Content Type | Priority |
+| Keyword | Volume (if known) | Difficulty | Buyer Stage | Content Type | Priority |
 
 ### 2. Call Transcripts
 
-If user provides sales or customer call transcripts, extract:
+If the user provides sales or customer conversations, extract:
 - Questions asked → FAQ content or blog posts
 - Pain points → problems in their own words
 - Objections → content to address proactively
 - Language patterns → exact phrases to use (voice of customer)
 - Competitor mentions → what they compared you to
 
-Output content ideas with supporting quotes.
+Output content ideas with supporting quotes (quote only what the user provided).
 
 ### 3. Survey Responses
 
@@ -274,15 +257,15 @@ Use web search to find content ideas:
 - Most-followed questions
 - Highly upvoted answers
 
-**Other:** Indie Hackers, Hacker News, Product Hunt, industry Slack/Discord
+**Other:** niche forums and communities for the topic
 
 Extract: FAQs, misconceptions, debates, problems being solved, terminology used.
 
 ### 5. Competitor Analysis
 
-Use web search to analyze competitor content:
+Use web search and `action_competitor-pages` to analyze competitor content:
 
-**Find their content:** `site:competitor.com/blog`
+**Find their content:** `site:competitor.com/blog`, or the sitemap list from `competitor-pages`
 
 **Analyze:**
 - Top-performing posts (comments, shares)
@@ -298,7 +281,7 @@ Use web search to analyze competitor content:
 
 ### 6. Sales and Support Input
 
-Extract from customer-facing teams:
+Extract from customer-facing teams (what the user tells you):
 - Common objections
 - Repeated questions
 - Support ticket patterns
@@ -315,17 +298,17 @@ Score each idea on four factors:
 - How frequently did this topic come up in research?
 - What percentage of customers face this challenge?
 - How emotionally charged was this pain point?
-- What's the potential LTV of customers with this need?
+- What's the potential lifetime value of customers with this need?
 
 ### 2. Content-Market Fit (30%)
 - Does this align with problems your product solves?
-- Can you offer unique insights from customer research?
-- Do you have customer stories to support this?
+- Can you offer unique insights from `brand/experience.md`?
+- Do you have real customer stories to support this?
 - Will this naturally lead to product interest?
 
 ### 3. Search Potential (20%)
-- What's the monthly search volume?
-- How competitive is this topic?
+- What's the monthly search volume? (only from Search Console or bought data; otherwise judge demand from autocomplete and the results)
+- How competitive is this topic? (the keyword's `difficulty`)
 - Are there related long-tail opportunities?
 - Is search interest growing or declining?
 
@@ -341,7 +324,7 @@ Score each idea on four factors:
 | Topic A | 8 | 9 | 7 | 6 | 7.9 |
 | Topic B | 6 | 7 | 9 | 8 | 7.1 |
 
-Score 1-10 per factor, multiply by the weight, sum for the total. Rank the list; make the top-scoring pieces first.
+Score 1-10 per factor, multiply by the weight, sum for the total. Rank the list; make the top-scoring pieces first. In the `keywords` collection, a total of about 7.5 or more is priority `high`, 5.5 to 7.5 `medium`, below that `low`.
 
 ---
 
@@ -349,9 +332,9 @@ Score 1-10 per factor, multiply by the weight, sum for the total. Rank the list;
 
 Balance the editorial calendar so search compounds while shareable pieces keep you visible:
 
-- **60% searchable** — the foundation. Demand you can capture predictably (use-case content, hub/spoke, how-tos).
-- **30% shareable** — thought leadership, original data, opinion. Creates demand and earns links/mentions.
-- **10% experimental** — new formats, channels, or bets. Cheap insurance against a stale mix.
+- **60% searchable**: the foundation. Demand you can capture predictably (use-case content, hub/spoke, how-tos).
+- **30% shareable**: thought leadership, original data, opinion. Creates demand and earns links/mentions.
+- **10% experimental**: new formats or bets. Cheap insurance against a stale mix.
 
 This is a starting ratio, not a rule. A brand-new blog may over-index on searchable to build a base; an established brand chasing category leadership may push shareable higher.
 
@@ -361,34 +344,20 @@ This is a starting ratio, not a rule. A brand-new blog may over-index on searcha
 
 Treating content like a product means each format has a production standard, not just a topic:
 
-- **Blog post** — write **10 title options** before drafting (the title does most of the work; pick the strongest). Plan **~5 editing passes** (structure, clarity, evidence, line edit, headline/SEO). For the writing itself, see **copywriting**.
-- **Long-form guide** — the flagship of a pillar. Comprehensive enough to be *the* resource; structured with a table of contents and internal links to spokes. Build the hub before the spokes.
-- **Video** — script the hook first; front-load the payoff. Repurpose into short-form clips at creation time (see **social**).
-- **Podcast** — one interview yields a transcript, quote graphics, short clips, and a written recap. Design the episode knowing it will be atomized.
-- **Email** — one idea per send; the subject line is the title—write several and pick. For sequences and lifecycle, see **emails**.
+- **Blog post**: write **10 title options** before drafting (the title does most of the work; pick the strongest). Plan several editing passes (structure, clarity, evidence, line edit, headline/SEO); in SEO Studio those are the writer, the humanizer and the seo-editor. For the writing itself, see the **blog-writing** skill.
+- **Long-form guide**: the flagship of a pillar. Comprehensive enough to be *the* resource; structured with a table of contents and internal links to spokes. Build the hub before the spokes.
 
 ---
 
 ## Create Once, Distribute Twice
 
-Creating content is half the job—distribution is the other half, and most teams skip it. The philosophy: **one exceptional piece, reformatted and repurposed across every channel, not a fresh piece per platform.** Pouring effort into a single flagship and then distributing it everywhere beats spreading thin effort across many mediocre platform-native posts.
+Creating content is half the job; distribution is the other half, and most teams skip it. The philosophy: **one exceptional piece, reformatted and repurposed across every channel, not a fresh piece per platform.** Pouring effort into a single flagship and then distributing it everywhere beats spreading thin effort across many mediocre platform-native posts.
 
-Build **distribution hooks into the piece at creation time**, not after: write subheads that stand alone as social posts, structure sections to be lifted out modularly, and pull quotes/stats you already know you'll graphic-ify. A well-designed guide is a distribution kit in disguise.
-
-**The ORB Framework as a funnel** — route attention from borrowed → rented → owned, which maps to discovery → engagement → conversion:
-
-- **Borrowed** (other people's audiences: podcasts, guest posts, partnerships) — discovery / breakthrough reach.
-- **Rented** (social platforms, ad networks) — engagement, but you don't own the audience or the algorithm.
-- **Owned** (email list, blog, community) — conversion and the only durable asset. Everything upstream should funnel here.
-
-ORB mechanics live in the **launch** skill (channel-type playbook) and content atomization/repurposing lives in **social**; the value here is consolidating the *distribute* half of content strategy so it has a home.
+Build **distribution hooks into the piece at creation time**, not after: write subheads that stand alone as social posts, structure sections to be lifted out modularly, and pull quotes and stats (each with its source) you already know you'll reuse. In SEO Studio, the outreach side of distribution (pitching a post to the sites that would link to it) is the **link-prospecting** and **outreach** skills.
 
 **Failure modes to avoid:**
-- **Spray-and-pray** — posting everywhere with no flagship and no repurposing plan. Effort scatters, nothing compounds.
-- **Platform dependency** — building on rented land. Facebook organic reach fell from ~20% to under 2%; any rented channel can throttle you overnight.
-- **The ownership paradox** — teams spend ~90% of effort on channels they don't control (rented/borrowed) and neglect the owned assets that actually convert and can't be taken away.
-
-For the full distribution spine—the Content Distribution Flywheel, platform half-lives, and the atomization checklist—see the reference below.
+- **Spray-and-pray**: posting everywhere with no flagship and no repurposing plan. Effort scatters, nothing compounds.
+- **Platform dependency**: building on rented land. Any social platform can throttle your reach overnight; the blog and the email list are what you own.
 
 ---
 
@@ -397,7 +366,7 @@ For the full distribution spine—the Content Distribution Flywheel, platform ha
 When creating a content strategy, provide:
 
 ### 1. Content Pillars
-- 3-5 pillars with rationale
+- 3-5 pillars with rationale (each a cluster in the `keywords` collection)
 - Subtopic clusters for each pillar
 - How pillars connect to product
 
@@ -410,35 +379,24 @@ For each recommended piece:
 - Why this topic (customer research backing)
 
 ### 3. Topic Cluster Map
-Visual or structured representation of how content interconnects.
+The plan file in `reports/clusters/` for each pillar (see the topic-clusters skill).
 
 ---
 
 ## Task-Specific Questions
 
 1. What patterns emerge from your last 10 customer conversations?
-2. What questions keep coming up in sales calls?
+2. What questions keep coming up in sales conversations?
 3. Where are competitors' content efforts falling short?
 4. What unique insights from customer research aren't being shared elsewhere?
 5. Which existing content drives the most conversions, and why?
 
 ---
 
-## References
+## Related Skills in SEO Studio
 
-- **[Content Distribution Spine](references/content-distribution.md)**: Create Once Distribute Twice, ORB as a funnel, the ownership paradox, platform half-lives, the Content Distribution Flywheel, and the per-flagship atomization checklist
-- **[Headless CMS Guide](references/headless-cms.md)**: CMS selection, content modeling for marketing, editorial workflows, platform comparison (Sanity, Contentful, Strapi)
-
----
-
-## Related Skills
-
-- **copywriting**: For writing individual content pieces
-- **seo-audit**: For technical SEO and on-page optimization
-- **link-building**: For earning links to the content and the pages it supports
-- **ai-seo**: For optimizing content for AI search engines and getting cited by LLMs
-- **programmatic-seo**: For scaled content generation
-- **site-architecture**: For page hierarchy, navigation design, and URL structure
-- **emails**: For email-based content
-- **social**: For social media content, content atomization, and repurposing execution
-- **launch**: For the ORB channel-type playbook and launch-day distribution
+- **keyword-research**: finding and qualifying the keywords a strategy is built from
+- **topic-clusters**: grouping them into pillars and spokes
+- **content-brief**: the brief for each piece
+- **blog-writing**: writing the pieces
+- **link-prospecting** and **outreach**: earning links to the content and the pages it supports

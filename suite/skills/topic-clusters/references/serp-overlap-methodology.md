@@ -1,3 +1,5 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/references/serp-overlap-methodology.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: web search as the only SERP source (DataForSEO removed); a fallback when search volumes are unknown; the matrix is kept in the plan file under reports/clusters/ instead of cluster-plan.json. -->
+
 # SERP Overlap Methodology
 
 ## Core Principle
@@ -12,7 +14,7 @@ content architecture rather than relying on keyword text similarity or stemming.
 ### Step 1: Collect SERP Data
 
 For each keyword in the candidate set, retrieve the top 10 organic results:
-- Use WebSearch or DataForSEO `serp_organic_live_advanced`
+- Use web search (the agent's own search tool), in the user's country and language from `brand/profile.md` when the tool allows it
 - Extract only organic result URLs (ignore ads, featured snippets, PAA, knowledge panels)
 - Normalize URLs: strip protocol, trailing slash, and query parameters (except meaningful ones)
 - Store as a set of 10 URLs per keyword
@@ -28,7 +30,7 @@ For each pair of keywords (A, B):
 
 | Overlap Score | Relationship | Action |
 |--------------|-------------|--------|
-| 7-10 | **Same post** | Merge keywords into one target page. Use higher-volume keyword as primary. |
+| 7-10 | **Same post** | Merge keywords into one target page. Use the higher-volume keyword as primary (without volumes: the broader, clearer phrasing). |
 | 4-6 | **Same cluster** | Place in same spoke cluster. May be separate posts or same post depending on volume difference. |
 | 2-3 | **Interlink** | Place in adjacent clusters. Create cross-cluster internal links. |
 | 0-1 | **Separate** | Different clusters entirely or exclude from current pillar topic. |
@@ -38,7 +40,7 @@ For each pair of keywords (A, B):
 Scores in the 3-4 range require tiebreaking:
 1. Check domain overlap (same domains but different pages = closer relationship)
 2. Check intent alignment (same intent category = lean toward same cluster)
-3. Check volume ratio (if one keyword has 10x+ more volume, it likely deserves its own post)
+3. Check volume ratio when volumes are known (if one keyword has 10x+ more volume, it likely deserves its own post); without volumes, check whether the results answer the same question
 4. When in doubt, keep in same cluster with separate posts (err toward cohesion)
 
 ## Optimization Strategy
@@ -51,7 +53,7 @@ keywords, that is 780 comparisons. Optimize by reducing unnecessary checks:
 1. Classify all keywords by intent (Informational, Commercial, Transactional)
 2. Group keywords that share the same head term (e.g., "CRM software" variants)
 3. Only run pairwise SERP comparison within pre-groups
-4. Cross-check boundary keywords (highest volume in each group) across groups
+4. Cross-check boundary keywords (the broadest, or highest volume when known, in each group) across groups
 
 ### Skip Rules
 
@@ -63,7 +65,7 @@ keywords, that is 780 comparisons. Optimize by reducing unnecessary checks:
 
 ## Scoring Matrix Format
 
-Store the overlap data as a symmetric matrix in `cluster-plan.json`:
+Keep the overlap data as a symmetric matrix in the cluster plan (`reports/clusters/<cluster-slug>.md`), as a table or as this JSON block:
 
 ```json
 {
@@ -94,12 +96,11 @@ Diagonal is always 10 (a keyword overlaps perfectly with itself).
    Consider filtering out ubiquitous domains (top 5 most common) before scoring, or
    weighting domain-specific results higher.
 
-## Data Source Priority
+## Data Source
 
-1. **DataForSEO** (if available): Most reliable, consistent SERP data. Use
-   `serp_organic_live_advanced` with `location_code: 2840` (US) and `language_code: "en"`.
-2. **WebSearch** (fallback): Adequate for clustering but results may vary by session.
-   Run multiple searches for the same keyword and use the most common result set.
+**Web search** is the source in SEO Studio. It is adequate for clustering, but results
+may vary by session and by location. For a borderline pair (overlap 3-4), search both
+keywords again and use the most common result set. Stay inside the run's search budget.
 
 ## Caching
 

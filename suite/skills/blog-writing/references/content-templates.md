@@ -1,9 +1,10 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-blog (MIT, Copyright (c) 2025-2026 AgriciDaniel), skills/blog/references/content-templates.md at 4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987. Changed: the structures below are the templates (claude-blog's templates/ folder is not shipped); word counts give way to the post-length setting; every [STAT] and stat-led hook needs a linked source or brand/experience.md; [VISUAL] charts become [IMAGE] markers or tables; evidence requirements point at brand/experience.md; the /blog commands, the 100-point scoring map, template customization and quality-scoring.md pointers removed. -->
+
 # Content Type Template Reference
 
-Index and guide to the 12 content templates in `templates/`. These
-templates are structural blueprints that `/blog write` uses to generate
-consistently optimized content. This reference explains when to use each
-template, how the template system works, and how to customize it.
+Index and guide to the 12 content templates the blog-writing skill uses. These
+templates are structural blueprints for consistently optimized content. This
+reference explains when to use each template and what each one looks like.
 
 ## Contents
 
@@ -11,9 +12,7 @@ template, how the template system works, and how to customize it.
 - [Template Selection Guide](#template-selection-guide)
 - [Template Structure Anatomy](#template-structure-anatomy)
 - [Template Details](#template-details)
-- [How `/blog write` Uses Templates](#how-blog-write-uses-templates)
-- [Template and Scoring Integration](#template-and-scoring-integration)
-- [Customization](#customization)
+- [How blog-writing Uses Templates](#how-blog-writing-uses-templates)
 - [FAQ Section Guidelines (All Templates)](#faq-section-guidelines-all-templates)
 
 ---
@@ -24,18 +23,22 @@ Templates enforce the structural patterns that drive both Google rankings
 and AI citations. Without templates, content quality varies post to post,
 optimization elements get forgotten, and writing takes longer.
 
-| Benefit | Impact | How |
-|---------|--------|-----|
-| Consistent structure | Internal quality benchmark | Every post follows a proven section pattern |
-| Faster writing | Internal workflow benchmark | Writer focuses on content, not structure |
-| Complete optimization | All scoring elements included | Answer-first, visible Q&A, visuals, citations built into skeleton |
-| Predictable output | Scoring 75+ without additional passes | Template alignment maps directly to scoring categories |
-| Reduced revision cycles | Fewer review rounds needed | Structure issues caught at outline stage, not in review |
+| Benefit | How |
+|---------|-----|
+| Consistent structure | Every post follows a proven section pattern |
+| Faster writing | Writer focuses on content, not structure |
+| Complete optimization | Answer-first, visible Q&A, images, citations built into the skeleton |
+| Reduced revision cycles | Structure issues caught at outline stage, not in check-post |
 
-A well-followed template naturally produces content that scores 75+ on the
-quality scoring checklist (see `skills/blog/references/quality-scoring.md`). Templates
-do not constrain creativity: they ensure the structural foundations are
-in place so the writer can focus on delivering unique value.
+Templates do not constrain creativity: they ensure the structural foundations
+are in place so the writer can focus on delivering unique value.
+
+**In SEO Studio:** the word counts below are the templates' typical ranges; the
+user's post-length setting (short about 900, standard about 1,500, long about
+2,500 words) decides the actual target. Every `[STAT]` and every hook "with a
+stat" needs a linked source or a figure from `brand/experience.md`; when there
+is none, open with the reader's problem instead. `[VISUAL: ...]` means an
+`[IMAGE: ...]` marker or a Markdown table: SEO Studio doesn't generate charts.
 
 ---
 
@@ -74,7 +77,9 @@ headers and must be updated in the same change.
 ## Template Structure Anatomy
 
 Every template follows a consistent internal structure using markers that
-guide the writer (and `/blog write`) on what content each section needs.
+guide the writer on what content each section needs. Only `[IMAGE: ...]` and
+`[INTERNAL-LINK: ...]` may stay in `draft.md` (the seo-editor resolves them);
+the others are planning notes for `outline.md`.
 
 ### Section Markers
 
@@ -83,8 +88,8 @@ guide the writer (and `/blog write`) on what content each section needs.
 | `[ANSWER-FIRST]` | State the section point early, then add the context and verified support it needs; no fixed length | "[Direct point]. [Source-backed context follows when needed]." |
 | `[VISUAL: chart-type]` | Place a chart of the specified type here | `[VISUAL: grouped-bar]` for before/after data |
 | `[IMAGE]` | Place a relevant image with descriptive alt text here | After H2 heading, before body text |
-| `[INFO-GAIN: type]` | Section requires original data or unique perspective | `[INFO-GAIN: case-study]`, `[INFO-GAIN: personal-experience]` |
-| `[STAT: description]` | A specific statistic is needed in this location | `[STAT: market size or growth rate]` |
+| `[INFO-GAIN: type]` | Section requires original data or unique perspective (only from `brand/experience.md` or cited sources) | `[INFO-GAIN: case-study]`, `[INFO-GAIN: personal-experience]` |
+| `[STAT: description]` | A specific, sourced statistic would help here (drop it when no source exists) | `[STAT: market size or growth rate]` |
 | `[FAQ]` | Optional Q&A when genuine reader questions warrant it | Usually before the conclusion when included |
 | `[INTERNAL-LINK]` | Natural place for an internal link to related content | `[INTERNAL-LINK: related pillar page or supporting post]` |
 
@@ -96,7 +101,7 @@ Every template, regardless of content type, follows this outer structure:
 # [Title: Question Format with Primary Keyword]
 
 ## Introduction (100-150 words)
-- Hook: [Surprising stat or counterintuitive finding]
+- Hook: [Sourced surprising stat, counterintuitive finding, or the reader's problem]
 - Problem/opportunity: [Why the reader should care]
 - Promise: [What they'll learn by reading]
 
@@ -211,8 +216,9 @@ Screenshots, dashboards, team/process photos.
 **Reader-usefulness note**: Verified case-study methods and results can provide
 original evidence. The template itself earns no search or AI-citation benefit.
 
-**Critical requirement**: Real metrics from the actual project. Without genuine
-data, this template produces content that fails E-E-A-T evaluation.
+**Critical requirement**: Real metrics from the actual project, from
+`brand/experience.md` or supplied by the user, with permission to name the
+client. Without genuine data, don't use this template.
 
 ---
 
@@ -298,8 +304,9 @@ Conclusion (final rating + recommendation)
 **Visual plan**: Performance benchmark chart + pricing comparison.
 Screenshots from actual testing (critical for E-E-A-T).
 
-**Critical requirement**: First-hand testing data. Product reviews without
-genuine hands-on experience are exposed to quality and spam enforcement risk.
+**Critical requirement**: First-hand testing data, from `brand/experience.md`.
+Product reviews without genuine hands-on experience are exposed to quality and
+spam enforcement risk. Without it, write a comparison from cited sources instead.
 Treat third-party affiliate visibility-loss figures as methodology-limited context.
 
 ---
@@ -325,7 +332,8 @@ Conclusion (key thesis + call to action)
 **Visual plan**: Trend line chart + market shift chart.
 
 **Differentiator**: Personal perspective and predictions are the entire value
-proposition. AI cannot replicate genuine opinions from experienced practitioners.
+proposition. AI cannot replicate genuine opinions from experienced practitioners,
+so the opinions must be the user's own (from `brand/` or what they wrote).
 
 ---
 
@@ -459,12 +467,12 @@ rich results and earns no Google or AI-readiness score benefit.
 
 ---
 
-## How `/blog write` Uses Templates
+## How blog-writing Uses Templates
 
 ### Auto-Detection Logic
 
-When the user invokes `/blog write [topic]` without specifying a content type,
-the system analyzes the topic to select the best template:
+When the brief doesn't name a content type, the writer analyzes the topic and
+the brief's search intent to select the best template:
 
 | Topic Signal | Template Selected |
 |-------------|-------------------|
@@ -481,93 +489,29 @@ the system analyzes the topic to select the best template:
 | Industry trend, "prediction", "future of", "why I think" | thought-leadership |
 | "Experts say", "roundup", "collection", "what X think" | roundup |
 
-### Explicit User Selection
-
-Users can specify the template directly:
-```
-/blog write case study: Acme Corp migration results
-/blog write listicle: "10 Best CI/CD Tools for 2026"
-/blog write tutorial: "Building a RAG Pipeline with LangChain"
-```
+Templates that need evidence (product-review, case-study, data-research,
+roundup) are only chosen when that evidence exists in `brand/experience.md`, the
+brief's sources, or what the user supplied.
 
 ### Default Behavior
 
 If the topic is ambiguous and auto-detection is uncertain:
 - **Informational intent**: Defaults to `how-to-guide` (most versatile)
 - **Commercial intent**: Defaults to `comparison`
-- The system confirms the template selection with the user before proceeding
-
----
-
-## Template and Scoring Integration
-
-Templates guide content creation; the scoring system validates the result.
-Here is how template features map to scoring categories:
-
-| Template Feature | Scoring Category | Points at Stake |
-|-----------------|------------------|-----------------|
-| Section structure, originality, readability, engagement | Content Quality | 30 pts |
-| Heading hierarchy, title, meta, keyword use, internal links | SEO Optimization | 25 pts |
-| `[INFO-GAIN]`, author signals, citations, trust markers | E-E-A-T Signals | 15 pts |
-| `[VISUAL]`, `[IMAGE]`, schema, performance, OG metadata | Technical Elements | 15 pts |
-| Evidence-backed sections, purpose fit, entity clarity, crawlability | AI Citation Readiness | 15 pts |
-
-A content piece that follows its template structure has coverage for the 100-point
-rubric. Final scoring still depends on evidence quality, originality, and execution.
-
----
-
-## Customization
-
-### Modifying an Existing Template
-
-Templates are editable markdown files in the installed skill at
-`~/.claude/skills/blog/templates/` or in this repo at `skills/blog/templates/`.
-Changes take effect immediately: no restart needed.
-
-1. Open the template file you want to modify
-2. Adjust section structure, word count targets, or marker placement
-3. Test by running `/blog write` with a topic that matches the template
-
-### Creating a New Template
-
-1. Copy an existing template as a starting point:
-   ```bash
-   cp skills/blog/templates/how-to-guide.md \
-      skills/blog/templates/my-custom-type.md
-   ```
-
-2. Define the section structure for your content type:
-   - How many H2 sections does this type naturally have?
-   - What is the logical flow from introduction to conclusion?
-   - Where do visuals add the most value?
-
-3. Add markers where they help:
-   - `[ANSWER-FIRST]` on important sections that need a clearer opening
-   - `[VISUAL]` or `[IMAGE]` on 60-70% of H2 sections
-   - `[INFO-GAIN]` on sections that need original perspective
-   - `[STAT]` where specific data points are essential
-   - `[INTERNAL-LINK]` where related content connections are natural
-
-4. Optionally estimate length for planning, while letting intent-dependent
-   completeness determine the final article
-
-5. Add a topic signal entry to the auto-detection table (update the
-   blog-write SKILL.md or document the detection keywords)
+- The writer names the selected template at the top of `outline.md`
 
 ### Template Best Practices
 
 | Practice | Why |
 |----------|-----|
 | Keep sections focused on one topic each | Readers can follow and reuse the material |
-| Place `[VISUAL]` where data naturally supports a chart | Forced visuals feel awkward |
+| Place `[IMAGE]` where an image explains something | Forced visuals feel awkward |
 | Use `[INFO-GAIN]` only for supported original material | Labels alone add no value |
-| Use length estimates only for planning | Completeness matters more than a word band |
+| Use length estimates only for planning | The post-length setting and completeness matter more than a word band |
 | Include `[FAQ]` only when warranted | FAQ presence has no Google or AI score effect |
-| Test with `/blog analyze` after writing | Validates template effectiveness |
+| Run check-post after the seo-editor's pass | It checks the structure the template set up |
 
 ---
-
 ## FAQ Section Guidelines (All Templates)
 
 Templates may include a visible Q&A section when genuine reader questions

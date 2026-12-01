@@ -1,3 +1,5 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel), skills/seo-cluster/references/hub-spoke-architecture.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: word counts follow the post-length setting; the pillar is chosen without volumes when none are known; the cluster-plan.json schema replaced by the Markdown plan file in reports/clusters/ and the keywords collection fields. -->
+
 # Hub-and-Spoke Content Architecture
 
 ## Structure Overview
@@ -23,8 +25,8 @@ coverage; spokes provide deep dives into subtopics.
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 2,500-4,000 words |
-| Keyword | Broadest, highest-volume keyword in the set |
+| Word count | The long post length (about 2,500 words), unless the user sets otherwise |
+| Keyword | Broadest keyword in the set (highest volume when volumes are known); its `term` is the cluster name |
 | Content type | Comprehensive overview covering all cluster subtopics |
 | Template | `ultimate-guide` (default) |
 | Internal links | Link to EVERY spoke post in every cluster (mandatory) |
@@ -36,7 +38,7 @@ coverage; spokes provide deep dives into subtopics.
 
 | Attribute | Requirement |
 |-----------|-------------|
-| Word count | 1,200-1,800 words |
+| Word count | The post-length setting (short about 900, standard about 1,500 words) |
 | Keyword | Specific subtopic keyword (unique per post) |
 | Content type | Deep-dive into a single subtopic |
 | Template | Selected by intent (see template mapping below) |
@@ -131,51 +133,48 @@ coverage; spokes provide deep dives into subtopics.
 ]
 ```
 
-## cluster-plan.json Schema
+## The cluster plan file and the keywords collection
 
-```json
-{
-  "version": "2.2.5",
-  "seed_keyword": "string",
-  "created_at": "ISO-8601",
-  "pillar": {
-    "title": "string",
-    "keyword": "string",
-    "volume": 0,
-    "template": "ultimate-guide",
-    "wordCount": 4000,
-    "url": "string",
-    "status": "planned|written"
-  },
-  "clusters": [
-    {
-      "name": "Cluster Name",
-      "posts": [
-        {
-          "title": "string",
-          "keyword": "string",
-          "volume": 0,
-          "template": "string",
-          "wordCount": 1500,
-          "url": "string",
-          "status": "planned|written"
-        }
-      ]
-    }
-  ],
-  "links": [
-    { "from": "pillar", "to": "cluster-0-post-0", "type": "mandatory", "anchor": "keyword" }
-  ],
-  "serp_matrix": {
-    "keywords": ["string"],
-    "scores": [[0]]
-  },
-  "scorecard": {
-    "coverage": 0.0,
-    "linkDensity": 0.0,
-    "orphanPages": 0,
-    "cannibalization": 0,
-    "contentGaps": 0
-  }
-}
+SEO Studio keeps the plan in two places:
+
+**The `keywords` collection** (one row per keyword): `cluster` (the pillar keyword's term, the same on every row of
+the cluster), `intent`, `priority` (the pillar `high`), `status` (`skipped` for merged or off-topic keywords) and,
+once a post exists, `post` (its slug). `difficulty` and `volume` come from keyword-research.
+
+**`reports/clusters/<cluster-slug>.md`**, for people and the other agents:
+
+```markdown
+---
+cluster: cold brew
+pillar: cold brew
+updated: 2026-12-01
+---
+
+# Cluster: cold brew
+
+## Pillar
+- cold brew (informational, ultimate-guide, long)
+
+## Subtopics and spokes
+### Ratios and recipes
+- cold brew ratio (how-to)
+- cold brew concentrate (explainer)
+### Equipment
+- best cold brew maker (best-of)
+
+## Merged keywords
+- "cold brew coffee ratio" -> cold brew ratio (overlap 8/10)
+
+## SERP overlap checked
+| Keyword A | Keyword B | Shared top-10 URLs |
+|---|---|---|
+| cold brew ratio | cold brew concentrate | 5 |
+
+## Internal links
+| From | To | Anchor | Type |
+|---|---|---|---|
+| cold brew ratio | cold brew | cold brew guide | mandatory |
+| cold brew | cold brew ratio | how much coffee for cold brew | mandatory |
 ```
+
+The example rows are placeholders that show the format, not research.
