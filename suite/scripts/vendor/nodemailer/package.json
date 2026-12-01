@@ -1,0 +1,9 @@
+{
+  "name": "nodemailer",
+  "version": "9.1.1",
+  "description": "Nodemailer's lib/ folder, vendored unchanged from v9.1.1 (MIT-0). See THIRD_PARTY.md.",
+  "license": "MIT-0",
+  "homepage": "https://nodemailer.com/",
+  "type": "commonjs",
+  "main": "lib/nodemailer.js"
+}

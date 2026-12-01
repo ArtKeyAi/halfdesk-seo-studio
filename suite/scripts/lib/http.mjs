@@ -130,3 +130,26 @@ export async function pool(items, limit, work) {
   await Promise.all(runners);
   return results;
 }
+
+/** Downloads a file's bytes (for images), with the same address checks; at most `maxBytes`. */
+export async function download(target, { timeout = 30_000, maxBytes = 8_000_000 } = {}) {
+  const url = new URL(target);
+  const fixture = fixtureFor(url.href, 'GET');
+  if (fixture) return { status: fixture.status, type: fixture.headers?.['content-type'] ?? '', bytes: Buffer.from(fixture.bodyBase64 ?? '', 'base64') };
+  await checkHost(url);
+  let response;
+  try {
+    response = await fetch(url, { headers: { 'user-agent': AGENT }, redirect: 'follow', signal: AbortSignal.timeout(timeout) });
+  } catch (error) {
+    throw new HttpError(`${url.host}: ${error.name === 'TimeoutError' ? 'no answer in time' : (error.cause?.code ?? error.message)}`, 'network');
+  }
+  await checkHost(new URL(response.url));
+  const length = Number(response.headers.get('content-length'));
+  if (Number.isFinite(length) && length > maxBytes) {
+    await response.body?.cancel();
+    throw new HttpError(`${url.host}: the file is over ${Math.round(maxBytes / 1_000_000)} MB.`, 'size');
+  }
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length > maxBytes) throw new HttpError(`${url.host}: the file is over ${Math.round(maxBytes / 1_000_000)} MB.`, 'size');
+  return { status: response.status, type: response.headers.get('content-type') ?? '', bytes };
+}

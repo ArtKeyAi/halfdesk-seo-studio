@@ -1,11 +1,11 @@
 # Status
 
-**Phase 1 (research and plan) done, 2026-12-01; waiting for the dev kit.** `PLAN.md` holds the product (pages,
-onboarding, data, agents, actions, workflows, gates, keys, the reads-human layer), the sources with verified licences
-and what is copied from each, the task list, the vertical-slice order and the cut line. Clones (shallow, never run) are
-in `..\_sources\seo-studio\`: humanizer, stop-slop, vale-ai-tells, slop-guard, TextStatistics.js,
-knowledge-work-plugins, marketingskills, claude-seo, claude-blog, iannuttall-seo, linkinator, nodemailer v9.1.1.
-Next: Phase 2 (T1, the vertical slice) as soon as `SUITE-RULES.md` says the dev kit is READY. Blockers: none.
+**Phase 2 (build), 2026-12-01 late.** On the dev kit template (`suite/`), `validate` green. Done: `suite.yaml` (9
+collections, the posts bundle, 14 actions with publish, send and money gates, 13 workflows), the script library and
+all 14 actions with 13 tests passing (`npm test`), the reads-human checker with rules built from vale-ai-tells and
+slop-guard, audit rules from iannuttall/seo, vendored marked and nodemailer, demo data (`tools/make-demo.mjs`), and
+the Authority page. Next: agents, skills and SOP; the other dashboard pages and the onboarding; screenshots; README,
+THIRD_PARTY, pack. Blockers: none.
 
 ## App issues
 

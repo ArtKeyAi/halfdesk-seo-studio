@@ -1,0 +1,156 @@
+{
+ "about": "Site health checks: what each means and how to fix it. Most from iannuttall/seo (Apache-2.0, Copyright 2026 Ian Nuttall), packages/core/src/rules.ts; see THIRD_PARTY.md. The rest are SEO Studio's own.",
+ "rules": {
+  "missing-title": {
+   "title": "Title missing",
+   "why": "The title is the main search-result headline and one of the clearest page-topic signals. Without it, search engines invent a label and users get a weaker reason to click.",
+   "fix": "Add one descriptive title that names the page topic and matches the main query intent. Keep it useful for humans first.",
+   "from": "iannuttall/seo rules.ts: missing_title"
+  },
+  "title-too-long": {
+   "title": "Title may truncate on some devices",
+   "why": "Google has no fixed title length limit, but title links are truncated to fit the available device width. Important wording placed late may not always display.",
+   "fix": "Review the title rather than shortening it blindly. Put the clearest page-specific wording first and remove filler only when meaning is preserved.",
+   "from": "iannuttall/seo rules.ts: title_too_wide"
+  },
+  "duplicate-title": {
+   "title": "Duplicate title",
+   "why": "When multiple pages share the same title, search engines and users get a weaker signal about which page is the right result.",
+   "fix": "Rewrite each title so it reflects the specific page, including the unique entity, intent, location, product, or angle.",
+   "from": "iannuttall/seo rules.ts: title_duplicate"
+  },
+  "missing-h1": {
+   "title": "Missing H1",
+   "why": "A descriptive main heading helps readers and assistive technology identify the page topic and navigate its content.",
+   "fix": "Add one clear H1 near the top of the main content. Make it describe the specific page, not just a generic section label.",
+   "from": "iannuttall/seo rules.ts: h1_missing"
+  },
+  "multiple-h1": {
+   "title": "Multiple H1 headings",
+   "why": "Multiple H1 headings are valid HTML. Keeping one H1 is a common convention that keeps the visible document outline clear for readers and assistive technology. This is a convention heuristic, not a search-engine requirement.",
+   "fix": "Review the headings before changing anything. If one heading describes the whole page, keep it as the H1 and move the others to H2 or below so the outline stays consistent.",
+   "from": "iannuttall/seo rules.ts: h1_multiple"
+  },
+  "canonical-mismatch": {
+   "title": "Canonicalized page",
+   "why": "A canonicalized page tells search engines another URL should receive the ranking signals. That is fine when intentional and risky when accidental.",
+   "fix": "If this URL should rank, make the canonical self-referencing. If another URL is preferred, make internal links and sitemap entries point to that preferred URL.",
+   "from": "iannuttall/seo rules.ts: canonicalized_page"
+  },
+  "client-error": {
+   "title": "Client error",
+   "why": "A 4xx URL is a dead end for anyone who reaches it. A 404 or 410 on a page that was removed on purpose is normal and does not harm the rest of the site in Google; it matters when a link or the sitemap still sends people there, or when the page was removed by mistake.",
+   "fix": "If the page was removed by mistake, restore it. If it moved or has a matching replacement, add one direct 301 to that page. Otherwise leave the 404 or 410, and update the internal links and sitemap entries that point to it. Do not redirect it to the home page or block it in robots.txt.",
+   "from": "iannuttall/seo rules.ts: client_error"
+  },
+  "server-error": {
+   "title": "Server error",
+   "why": "A 5xx means the server failed to deliver the page. Persistent 5xx errors can slow crawling and remove pages from search.",
+   "fix": "Check application logs, hosting health, upstream services, and cache/CDN rules. Return 200 when fixed, or 503 only for planned maintenance.",
+   "from": "iannuttall/seo rules.ts: server_error"
+  },
+  "redirect-chain": {
+   "title": "Redirect chain",
+   "why": "Multiple redirect hops slow users and crawlers, and each hop is another place a migration can break.",
+   "fix": "Point internal links, canonicals, and sitemap URLs directly at the final destination. Keep only one necessary 301 from old URLs.",
+   "from": "iannuttall/seo rules.ts: redirect_chain"
+  },
+  "slow-response": {
+   "title": "Slow response in this crawl",
+   "why": "The crawler observed a slow HTML response. One request is a diagnostic sample, not a field performance verdict, but repeated slow responses are worth investigating.",
+   "fix": "Repeat the check and use the performance report before changing anything. If the delay persists, check server timing, cache headers, database queries, CDN caching, and origin health.",
+   "from": "iannuttall/seo rules.ts: slow_response"
+  },
+  "broken-internal-link": {
+   "title": "Broken internal link",
+   "why": "Internal links that land on broken URLs send users to a dead end and keep pointing search engines at a page that is not there.",
+   "fix": "Update every internal link to the working destination, restore the missing page, or add one direct 301 to the best replacement.",
+   "from": "iannuttall/seo rules.ts: broken_internal_link"
+  },
+  "broken-external-link": {
+   "title": "Broken external link",
+   "why": "External links are part of the page experience and source trail. Broken references make content feel stale and less trustworthy.",
+   "fix": "Replace the link with a working source, update the URL, or remove the reference if it no longer supports the page.",
+   "from": "iannuttall/seo rules.ts: broken_external_link"
+  },
+  "meta-description-missing": {
+   "title": "Meta description missing",
+   "why": "The meta description is often used as search-result copy. Without it, search engines choose their own snippet.",
+   "fix": "Write a concise, unique description that explains the page value and matches the main search intent.",
+   "from": "iannuttall/seo rules.ts: missing_meta_description"
+  },
+  "duplicate-description": {
+   "title": "Duplicate meta description",
+   "why": "Repeated descriptions make different pages look interchangeable and can weaken snippet quality across a section.",
+   "fix": "Write a distinct description for each page that explains what is unique about that URL.",
+   "from": "iannuttall/seo rules.ts: meta_description_duplicate"
+  },
+  "noindex": {
+   "title": "Noindex found",
+   "why": "Noindex tells search engines not to show the page in search results. It is useful when intentional and risky when accidental.",
+   "fix": "Remove the noindex directive if the page should rank. Leave it in place only for intentionally private or low-value pages.",
+   "from": "iannuttall/seo rules.ts: noindex"
+  },
+  "images-missing-alt": {
+   "title": "Images lack alt attributes",
+   "why": "An image with no alt attribute gives screen readers no declared text alternative. A deliberately empty alt attribute is valid for decorative images and is not included here.",
+   "fix": "Add concise alt text to meaningful images that currently have no alt attribute. Keep alt=\"\" on decorative images.",
+   "from": "iannuttall/seo rules.ts: image_missing_alt"
+  },
+  "thin-content": {
+   "title": "Near-empty main content",
+   "why": "The extracted main content contains fewer than ten words. This is a review heuristic, not a search-engine word-count requirement. The page may be intentional, incomplete, or dependent on client-side rendering.",
+   "fix": "Confirm that the intended body content and internal links exist in the server-delivered HTML. If the useful page appears only after client JavaScript, render it on the server or pre-render it. Leave deliberately minimal pages alone when their purpose is clear.",
+   "from": "iannuttall/seo rules.ts: near_empty_content"
+  },
+  "missing-lang": {
+   "title": "Language missing",
+   "why": "The html lang attribute helps browsers, screen readers, search engines, and translators understand the page language.",
+   "fix": "Set the language on the root html element, for example `<html lang=\"en\">`.",
+   "from": "iannuttall/seo rules.ts: lang_missing"
+  },
+  "missing-viewport": {
+   "title": "Viewport missing",
+   "why": "The viewport tag lets mobile browsers render responsive layouts correctly.",
+   "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` to the document head.",
+   "from": "iannuttall/seo rules.ts: viewport_missing"
+  },
+  "http-not-secure": {
+   "title": "Page is not served over HTTPS",
+   "why": "HTTPS is a baseline trust signal. Browsers label HTTP pages as not secure, and users can be intercepted or downgraded.",
+   "fix": "Install TLS, serve the page on HTTPS, and redirect the HTTP URL to the HTTPS version with a permanent redirect.",
+   "from": "iannuttall/seo rules.ts: http_not_secure"
+  },
+  "structured-data-missing": {
+   "title": "No structured data detected",
+   "why": "The crawler detected no JSON-LD, microdata, or RDFa on this page. Structured data is optional and page-type dependent, so this is an observation, not a defect.",
+   "fix": "Add structured data only where a schema type genuinely describes the page, for example an article page describing its article. Validate the markup after adding it, and leave pages without a fitting schema type unmarked.",
+   "from": "iannuttall/seo rules.ts: structured_data_missing"
+  },
+  "not-in-sitemap": {
+   "title": "Not in the sitemap",
+   "why": "An indexable page the sitemap leaves out is found later, or only through links, so new and updated pages wait longer to be crawled.",
+   "fix": "Add the page to the sitemap, or mark it noindex if it should not be in search."
+  },
+  "noindex-in-sitemap": {
+   "title": "Noindex page in the sitemap",
+   "why": "The sitemap asks search engines to index the page while the page asks them not to; the mixed signal wastes crawls and can hide real problems.",
+   "fix": "Take the page out of the sitemap, or remove its noindex if it should be in search."
+  },
+  "no-sitemap": {
+   "title": "No sitemap found",
+   "why": "Without a sitemap, search engines rely on links alone to find pages, which is slower and misses pages with few links.",
+   "fix": "Publish a sitemap at /sitemap.xml (most CMSs make one) and list it in robots.txt."
+  },
+  "title-too-short": {
+   "title": "Title too short",
+   "why": "A very short title leaves out what the page is about, so it matches fewer searches and earns fewer clicks.",
+   "fix": "Write a title of about 30 to 60 characters that names the page topic."
+  },
+  "meta-description-too-long": {
+   "title": "Meta description too long",
+   "why": "Search results cut descriptions at about 155 to 160 characters, so the end of a long one never shows.",
+   "fix": "Keep the description under 160 characters, with the point first."
+  }
+ }
+}

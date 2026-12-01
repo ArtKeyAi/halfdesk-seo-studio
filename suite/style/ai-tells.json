@@ -1,0 +1,221 @@
+{
+ "about": "AI-tell patterns for SEO Studio's reads-human check (scripts/lib/humanlint.mjs). Built by tools/build-ai-tells.mjs from tbhb/vale-ai-tells (MIT, (c) 2025-2026 Tony Burns) and eric-tramel/slop-guard (MIT, (c) 2026 Eric W. Tramel). See THIRD_PARTY.md.",
+ "rules": [
+  {
+   "id": "ai-vocabulary",
+   "label": "AI vocabulary",
+   "weight": 3,
+   "cap": 24,
+   "fix": "Use the plain, specific word you would say out loud.",
+   "patterns": [
+    {
+     "source": "\\b(?:delve|delves|delving|delved|underscores|intricacies|groundbreaking|seamlessly|robust|streamline|streamlines|streamlining|elevate|elevates|elevating|bolster|bolsters|bolstering|underpins|underpin|underpinning|underscoring|pivoting|reimagine|reimagining|reimagines|elucidate|elucidates|elucidating|synergy|synergies|synergistic|holistic|holistically|paradigm|paradigms|unparalleled|cornerstones|catalyst|catalyze|catalyzing|meticulous|meticulously|nuanced|interplay|aforementioned|myriad|plethora|burgeoning|ubiquitous|encompasses|encompassing|endeavor|endeavors|endeavoring|granular|granularity|actionable|impactful|empower|empowers|empowering|empowered|empowerment|proactive|proactively|meaningful|evolving|comprehensive|comprehensively|comprehensiveness|innovative|innovatively|innovation|innovations|notable|notably|sophisticated|sophistication|unprecedented|unprecedentedly|remarkable|remarkably|exceptional|exceptionally|significant|significantly|profound|profoundly|scalable|scalability|versatile|versatility|versatilely|dynamic|dynamically|crucial|crucially|vital|vitally|foundational|state-of-the-art|best-in-class|world-class|next-generation|next-level|salient|saliently|efficacy|paramount|adept|cognizant|camaraderie|palpable|palpably|fleeting|amidst|solace|cacophony|unspoken|ignite|ignites|igniting|grapple|grapples|grappling|bustling|gossamer|enigma|enigmatic|labyrinth|labyrinthine|metropolis|expanse|expanses|indelible|indelibly|kaleidoscopic|kaleidoscope|waft|wafting|beacon|beacons|intertwine|intertwines|intertwined|intertwining|unravel|unravels|unraveling|vibrant|vibrantly|genuinely|genuine|supercharge|supercharges|supercharging|turbocharge|turbocharges|turbocharging|unleash|unleashes|unleashing|unleashed|democratize|democratizes|democratizing|democratized)\\b",
+     "flags": "g",
+     "from": "vale-ai-tells/OverusedVocabulary"
+    },
+    {
+     "source": "\\b(?:pattern: leverage|leveraging|leverages|navigate|navigates|navigating|navigated|showcase|showcases|showcasing|harness|harnessing|harnesses|embark|embarks|embarking|foster|fosters|fostering|spearhead|spearheads|spearheading)\\b",
+     "flags": "g",
+     "from": "vale-ai-tells/OverusedVocabularyVerbs"
+    },
+    {
+     "source": "\\b(?:pivotal|seamless|multifaceted|invaluable|noteworthy|game-changing|revolutionary|pioneering|visionary|formidable|quintessential|stunning|breathtaking|captivating|nestled|cutting-edge|collaborative|societal|impeccable|stylistic|embrace|unlock|orchestrate|transcend|underscore|leverage|ensuring|highlighting|emphasizing|reflecting|reshape|landscape|tapestry|journey|testament|trajectory|nexus|symphony|spectrum|odyssey|pinnacle|realm|ecosystem|authenticity|narrative|perseverance)\\b",
+     "flags": "gi",
+     "from": "slop-guard/rules/word/slop_word.py"
+    }
+   ]
+  },
+  {
+   "id": "stock-phrase",
+   "label": "Stock phrase",
+   "weight": 4,
+   "cap": 20,
+   "fix": "Say the specific thing the phrase stands in for.",
+   "patterns": [
+    {
+     "source": "\\b(?:rich tapestry|rich tapestries|tapestry of|intricate tapestry|complex and multifaceted|multifaceted and complex|intricate interplay|delicate balance|delicate interplay|dynamic interplay|crucial role|played a crucial role|plays a crucial role|vital role|pivotal role|key role|instrumental role|cutting-edge|game-changer|game-changing|paradigm shift|sea change|tipping point|watershed moment|double-edged sword|slippery slope|tip of the iceberg|at the forefront|on the cutting edge|paving the way|laid the groundwork|lays the groundwork|sets the stage|set the stage|a testament to|stands as a testament|serve as a reminder|serves as a reminder|it remains to be seen|only time will tell|the jury is still out|takes center stage|take center stage|took center stage|paints a picture of|paint a picture of|painted a picture of|is not without its challenges|are not without their challenges|is not without challenges|whether we like it or not|whether you like it or not|a cornerstone of|the transformative power of|deeply rooted in|deeply rooted|the hallmark of|a hallmark of|moving the needle|moves the needle|moved the needle|move the needle|nudge the needle|nudges the needle|nudged the needle|unlocks new|unlocked new|unlocking new|unlock new|unlocks the potential|unlock the potential|unlocks the power|unlock the power|unlocks the value|unlock the value|unlocks capabilities|unlock capabilities|unlocks possibilities|unlock possibilities|a real choice|a real option|a real difference|a real test|a real question|a real chance|a real problem|a real shot|a real risk|a real cost|a real benefit|real value|real progress|real flexibility|real benefits|real costs|real impact|real leverage|real ownership|real accountability|real consequences|real tradeoffs|real trade-offs|real choices|real options|real differences|threads to pull on|thread to pull on|threads to pull|thread to pull|loose threads to pull|loose threads to chase|another thread to pull|more threads to pull|(?:before|after) [^.,;:!?]{1,40} hardens|(?:before|after) [^.,;:!?]{1,40} hardened|(?:before|after) [^.,;:!?]{1,40} solidifies|(?:before|after) [^.,;:!?]{1,40} solidified|(?:before|after) [^.,;:!?]{1,40} ossifies|(?:before|after) [^.,;:!?]{1,40} ossified)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/AICompoundPhrases"
+    },
+    {
+     "source": "\\b(?:pattern: multifaceted|intricate|holistic|transformative|groundbreaking|unparalleled|unprecedented|seamless|pivotal|innovative|sophisticated|comprehensive|tag: NN|NNS)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/AIAdjectiveNounPairs"
+    }
+   ]
+  },
+  {
+   "id": "formula-opening",
+   "label": "Formula opening",
+   "weight": 8,
+   "cap": 16,
+   "fix": "Open with the point, a number or a scene.",
+   "patterns": [
+    {
+     "source": "\\b(?:In today's rapidly evolving|In today's fast-paced|In today's digital age|In today's ever-changing|In today's interconnected|In the realm of|In the world of|In the landscape of|In the ever-evolving landscape|In an era where|In an age where|In this day and age|Embarking on a journey|Embark on a journey|Embarking on this journey|As we navigate|As we delve into|As we explore|When it comes to|Picture this|Imagine a world where|Have you ever wondered|In recent years|Throughout history|Since the dawn of|From time immemorial|Before we dive in|Before we dive into|By the end of this article|By the end of this guide|By the end of this post|By the end of this tutorial|By the end of this section|This guide will walk you through|This article will walk you through|This post will walk you through|This guide will help you|This article will help you|This post will help you|Welcome to this guide|Welcome to this overview|Welcome to this exploration|Welcome to this deep dive|Without further ado|Without further ado, let's|Without further ado, here's|Gone are the days|Gone are the days when|Gone are the days of|Whether you're a|Whether you're an|Whether you're just|Whether you're new|Whether you're already|Whether you're looking|Whether you're trying|Whether you're someone|You might be wondering|You may be wondering|You're probably wondering|You might be asking yourself|You may be asking yourself|If you've ever|If you've ever wondered|If you've ever found yourself|Have you ever found yourself|Chances are|Chances are you've|Chances are you're|You're not alone|You're not alone if|We've all been there|Look no further|You've come to the right place|You're in the right place|Ready to dive in|Ready to get started|Ready to learn|Ready to explore|In the dynamic world of|In an increasingly|In a world where|In a world of|As technology continues to evolve|As technology continues to advance|As the world becomes|As the world continues|As we stand at|As we stand on the|We live in an era|We live in a world|We live in a time)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/OpeningCliches"
+    }
+   ]
+  },
+  {
+   "id": "formula-closing",
+   "label": "Formula closing",
+   "weight": 6,
+   "cap": 12,
+   "fix": "End on the last useful thing; no summary label.",
+   "patterns": [
+    {
+     "source": "\\b(?:In conclusion|In summary|To summarize|To sum up|To conclude|In closing|(?:^|(?<=[.!?]\\s))Ultimately(?=,)|All in all|At the end of the day|When all is said and done|The bottom line is|In the final analysis|Taking everything into account|Taking all of this into account|(?:^|(?<=[.!?]\\s))Overall(?=,)|On the whole|By way of conclusion)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/ConclusionMarkers"
+    },
+    {
+     "source": "\\b(?:I hope this helps|I hope this was helpful|I hope this is helpful|I hope this proves helpful|I hope this will be helpful|Hope this helps|Hope this was helpful|I hope this clears things up|I hope this cleared things up|I hope this answers your question|I hope that answers your question|I hope this helps clarify|I hope this gives you a better understanding|I hope you find this helpful|I hope you found this helpful|I hope you find this useful|I hope you found this useful|I hope this is what you were looking for|I hope this pointed you in the right direction|I hope this sheds some light|I hope this makes things clearer|Hopefully this helps|Hopefully this is helpful|Feel free to ask|Feel free to reach out|Feel free to let me know|Feel free to contact|Feel free to ask questions|Feel free to ask if you|Feel free to ask if there|Feel free to drop|Please feel free to ask|Please feel free to reach out|Don't hesitate to ask|Don't hesitate to reach out|Don't hesitate to contact|Don't hesitate to get in touch|Don't hesitate to drop|Please don't hesitate to ask|Please don't hesitate to reach out|Please don't hesitate to contact|Let me know if you have any questions|Let me know if you have further questions|Let me know if you have any other questions|Let me know if you have additional questions|Let me know if you need anything else|Let me know if you need further clarification|Let me know if you need any clarification|Let me know if you'd like more information|Let me know if you'd like me to elaborate|Let me know if you'd like me to clarify|Let me know if you'd like me to expand|Let me know if there's anything else|Let me know if there's anything I can help with|Let me know if anything is unclear|Let me know if that makes sense|Let me know if you want me to|If you have any questions, feel free|If you have any further questions|If you have any additional questions|If you have any more questions|If you need any clarification|If you need more information|If anything is unclear|If you'd like more details|If you'd like me to elaborate|If you want me to expand|Happy to help|Happy to answer|Happy to clarify|Happy to elaborate|Happy to explain|Happy to assist|Happy to walk you through|I'm happy to help|I'd be happy to help|I'm happy to clarify|I'd be happy to clarify|I'm happy to elaborate|I'd be happy to elaborate|I'm happy to answer|I'd be happy to answer|I'm happy to walk you through|I'd be happy to walk you through|I'm here to help|I'm here if you need|I'm here if you have|I'm always here to help|We're here to help|We're always happy to help|Best of luck|Good luck with your|Good luck on your|You've got this|Happy coding|Happy learning|Happy building|Happy exploring|Enjoy the journey)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/ClosingPleasantries"
+    }
+   ]
+  },
+  {
+   "id": "sycophancy",
+   "label": "Flattery",
+   "weight": 6,
+   "cap": 12,
+   "fix": "Drop the compliment, or make it specific and true.",
+   "patterns": [
+    {
+     "source": "\\b(?:Great question|Excellent question|That's a great question|That's an excellent question|What a great question|Fantastic question|Wonderful question|I'm glad you asked|I'm happy to help|I'd be happy to help|I'd be glad to help|Absolutely|Certainly|Of course|Without a doubt|You're absolutely right|You make an excellent point|That's a wonderful idea|That's a fantastic point|I couldn't agree more)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/SycophancyMarkers"
+    }
+   ]
+  },
+  {
+   "id": "hedging",
+   "label": "Hedging",
+   "weight": 2,
+   "cap": 10,
+   "fix": "Commit to the claim, or say what it depends on.",
+   "patterns": [
+    {
+     "source": "\\b(?:It's important to note that|It is important to note that|It is important to understand|It is important to consider|It is important to recognize|It is important to acknowledge|It is important to emphasize|It is important to highlight|It is important to mention|It is essential to note|It is essential to understand|It is essential to recognize|It is essential to acknowledge|It is essential to emphasize|It is crucial to note|It is crucial to understand|It is crucial to recognize|It is critical to note|It is critical to understand|It is critical to recognize|It is necessary to note|It is necessary to understand|It is necessary to recognize|It should be noted that|It should be emphasized that|It should be mentioned that|It bears mentioning|It goes without saying|Needless to say|Generally speaking|Broadly speaking|For the most part|By and large|All things considered|That being said|That said|With that said|Having said that|On the other hand|At the same time|To be sure|To some extent|In some ways|In many ways|In a sense|As such|As it were|One thing is clear|One thing is certain|One thing is for sure|One thing is for certain|This much is clear|This much is certain|raises important questions|raises serious questions|raises questions about|begs the question|forces us to ask|forces us to consider|invites us to consider|invites us to ask|invites us to reflect|prompts us to ask|prompts us to consider|calls into question|calls on us to|reminds us that|reminds us of the importance|as you might expect|as you'd expect|as one might expect)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/HedgingPhrases"
+    },
+    {
+     "source": "\\b(?:could potentially|can potentially|may potentially|might potentially|could possibly|can possibly|may possibly|might possibly|could perhaps|may perhaps|might perhaps|could conceivably|may conceivably|might conceivably)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/StackedHedges"
+    }
+   ]
+  },
+  {
+   "id": "puffery",
+   "label": "Puffery",
+   "weight": 4,
+   "cap": 16,
+   "fix": "Replace the praise with a fact the reader can check.",
+   "patterns": [
+    {
+     "source": "\\b(?:nestled in the|nestled in a|nestled between|nestled among|nestled alongside|nestled within|in the heart of|at the heart of|rich cultural heritage|rich history and|rich and diverse|rich and vibrant|vibrant community|vibrant culture|vibrant ecosystem|vibrant atmosphere|natural beauty|a hub for|a hub of|a dynamic hub|a thriving hub|a cultural hub|a beacon of|a beacon for|a treasure trove of|a treasure trove for|a shining example|a prime example|a masterclass in|a testament to the|a testament to its|renowned for its|renowned for their|renowned for her|renowned for his|widely regarded as|widely recognized as|widely considered|is home to|has emerged as a|has emerged as the|has established itself as|continues to evolve|continues to thrive|continues to grow|continues to inspire|left an indelible mark|left an indelible impact|leaving an indelible mark|left a lasting impact|left a lasting impression|leaving a lasting impact|a lasting legacy|enduring legacy|enduring impact)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/PromotionalPuffery"
+    }
+   ]
+  },
+  {
+   "id": "vague-source",
+   "label": "Vague source",
+   "weight": 5,
+   "cap": 15,
+   "fix": "Name the source, or drop the claim.",
+   "patterns": [
+    {
+     "source": "\\b(?:experts argue|experts suggest|experts believe|experts say|experts agree|experts warn|experts note|experts predict|experts contend|experts recommend|experts have noted|experts have argued|experts have suggested|experts have warned|industry reports suggest|industry reports indicate|industry reports show|industry experts|industry observers|industry analysts|observers have cited|observers have noted|observers note|critics argue|critics suggest|critics contend|critics have noted|critics have argued|some critics argue|some experts argue|some experts suggest|some experts believe|some analysts|some observers|some researchers|many experts|many analysts|many observers|many researchers|studies show that|studies suggest that|studies indicate that|studies have shown that|studies have found that|research shows that|research suggests that|research indicates that|research has shown that|research has found that|several studies|several experts|several analysts|several observers|numerous studies|numerous experts|a growing body of research|a growing body of evidence|a growing number of experts|the evidence suggests|the data suggests|the research suggests)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/VagueAttributions"
+    }
+   ]
+  },
+  {
+   "id": "not-x-but-y",
+   "label": "\"Not X, but Y\"",
+   "weight": 6,
+   "cap": 18,
+   "fix": "State the positive claim directly.",
+   "patterns": [
+    {
+     "source": "\\b(?:[Ii]t'?s not just [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t isn'?t just [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not merely [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not simply [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not only [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not purely [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not solely [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not entirely [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s not about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t isn'?t about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not really about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not just about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not merely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not simply about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not only about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not purely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not solely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not entirely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Ii]t'?s not about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t isn'?t about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not really about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not just about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not merely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not purely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not solely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s not entirely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t just [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t merely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t simply [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t only [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t purely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t solely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t entirely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not just [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not merely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not simply [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not only [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not purely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not solely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is not entirely [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his isn'?t merely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t just about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t simply about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t only about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t purely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t solely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t entirely about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t about [^;,—:]+[;,—:] it'?s about [^.!?]+|[Tt]his isn'?t about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t merely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t just about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t simply about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t only about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t purely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t solely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his isn'?t entirely about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Tt]his is not about [^.!?]+\\. [Ii]t'?s about [^.!?]+|[Ii]t'?s more than [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s more than just [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is more than [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]his is more than just [^;,—:]+[;,—:] it'?s [^.!?]+|[Ii]t'?s less about [^;,—:]+ and more about [^.!?]+|[Ii]t'?s less about [^;,—:]+, more about [^.!?]+|[Tt]his is less about [^;,—:]+ and more about [^.!?]+|[^.!?]+ isn'?t the point[;,—:] [^.!?]+ is|[^.!?]+ is not the point[;,—:] [^.!?]+ is|[Tt]he real [^;,—:]+ isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he true [^;,—:]+ isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Ww]hat matters isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Ww]hat matters is not [^;,—:]+[;,—:] it'?s [^.!?]+|[Ww]hat'?s important isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he question isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he question is not [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he issue isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he problem isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Tt]he challenge isn'?t [^;,—:]+[;,—:] it'?s [^.!?]+|[Yy]es, [^,]+, but the real [^.!?]+|[Ss]ure, [^,]+, but what really [^.!?]+|[Ii]t'?s not whether [^;,—:]+[;,—:] it'?s (?:how|why|when|what) [^.!?]+|[Ii]t'?s not if [^;,—:]+[;,—:] it'?s (?:how|why|when|what) [^.!?]+|[A-Z][a-z]+ isn'?t [^.!?]+\\. [Ii]t'?s [^.!?]+|[A-Z][a-z]+ is not [^.!?]+\\. [Ii]t'?s [^.!?]+|\\b[Aa]n? [^,.;:!?\\n]{2,}, [Nn]ot [Aa]n? [^.!?;:,\\n]+|[A-Z][a-z]+ are [^,]+, not [^.]+|[Nn]ot only [^,;—:]+,? but (?:also )?[^.!?]+|[Nn]ot because [^,;—:]+,? but because [^.!?]+|[Tt]hese aren'?t [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hose aren'?t [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hese are not [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hose are not [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hese are not [^.!?]+\\. [Tt]hey are [^.!?]+|[Tt]hose are not [^.!?]+\\. [Tt]hey are [^.!?]+|[Tt]hese aren'?t just [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hese aren'?t merely [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hese aren'?t simply [^.!?]+\\. [Tt]hey'?re [^.!?]+|[Tt]hese aren'?t [^;,—:]+[;,—:] they'?re [^.!?]+|[Tt]hose aren'?t [^;,—:]+[;,—:] they'?re [^.!?]+|[Tt]hese are not [^;,—:]+[;,—:] they'?re [^.!?]+|[Tt]hose are not [^;,—:]+[;,—:] they'?re [^.!?]+|[A-Z][a-z]+ aren'?t [^.!?]+\\. [Tt]hey'?re [^.!?]+|[A-Z][a-z]+ are not [^.!?]+\\. [Tt]hey'?re [^.!?]+|[A-Z][a-z]+ are not [^.!?]+\\. [Tt]hey are [^.!?]+|[Tt]his doesn'?t mean [^.!?]+\\. [Ii]t means [^.!?]+|[Tt]hat doesn'?t mean [^.!?]+\\. [Ii]t means [^.!?]+|[Tt]his does not mean [^.!?]+\\. [Ii]t means [^.!?]+|[Tt]hat does not mean [^.!?]+\\. [Ii]t means [^.!?]+|[Tt]his doesn'?t mean [^;,—:]+[;,—:] it means [^.!?]+|[Tt]hat doesn'?t mean [^;,—:]+[;,—:] it means [^.!?]+|[A-Z][a-z]+ doesn'?t mean [^.!?]+\\. [Ii]t means [^.!?]+|[A-Z][a-z]+ does not mean [^.!?]+\\. [Ii]t means [^.!?]+|[Tt]he [a-z]+ isn'?t [^.!?]+\\. [Ii]t'?s [^.!?]+|[Tt]he [a-z]+ is not [^.!?]+\\. [Ii]t'?s [^.!?]+|[Tt]he [a-z]+ isn'?t [^.!?]+\\. [Ii]t is [^.!?]+|[Aa]n? [a-z]+ isn'?t [^.!?]+\\. [Ii]t'?s [^.!?]+|[Aa]n? [a-z]+ is not [^.!?]+\\. [Ii]t'?s [^.!?]+|(?:Our|Your|Their|Its) [a-z]+ isn'?t [^.!?]+\\. [Ii]t'?s [^.!?]+|(?:Our|Your|Their|Its) [a-z]+ is not [^.!?]+\\. [Ii]t'?s [^.!?]+|[^.!?]+ isn'?t [^.!?]+\\. [Ii]t'?s [^.!?]+|[^.!?]+ is not [^.!?]+\\. [Ii]t'?s [^.!?]+|[^.!?]+ isn'?t [^.!?]+\\. [Ii]t is [^.!?]+)\\b",
+     "flags": "g",
+     "from": "vale-ai-tells/ContrastiveFormulas"
+    },
+    {
+     "source": "(?:\\bno [^,.;:!?]{2,}, no [^.!?]+|, no [a-z][^.!?,;:]*[.!?])",
+     "flags": "gi",
+     "from": "vale-ai-tells/ContrastiveNegation",
+     "exceptions": [
+      "no longer",
+      "no sooner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filler",
+   "label": "Filler",
+   "weight": 2,
+   "cap": 10,
+   "fix": "Cut it; the sentence stands without it.",
+   "patterns": [
+    {
+     "source": "\\b(?:a wide range of|a broad range of|a variety of|an abundance of|a multitude of|countless|numerous|innumerable|in order to|for the purpose of|with the aim of|with a view to|so as to|serves to|tends to|has the potential to|has the ability to|is capable of|is able to|due to the fact that|owing to the fact that|in light of the fact that|given the fact that|despite the fact that|regardless of the fact that|the fact that|it is clear that|it is evident that|it is apparent that|it is obvious that|it can be seen that|it can be observed that|and honestly|and honestly,|honestly,|honestly?|to be honest,|to be honest?|and frankly|and frankly,|frankly,|frankly?|and truthfully|truthfully,|if i'm being honest|if i'm being frank|to be frank,|to tell you the truth|the truth is,|in all honesty|in all honesty,|quite honestly|quite frankly|i'll be honest|i will be honest|to be perfectly honest|to be completely honest|to be totally honest|to be brutally honest|to be 100% honest|the honest truth|the honest answer|the honest take|honest answer|honest take|my honest take|my honest opinion)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/FillerPhrases"
+    }
+   ]
+  },
+  {
+   "id": "signposting",
+   "label": "Signposting",
+   "weight": 3,
+   "cap": 12,
+   "fix": "Cut the announcement and say the thing.",
+   "patterns": [
+    {
+     "source": "(?:\\bThis \\w+ matters\\.|\\bThis \\w+ \\w+ matters\\.|\\bThis \\w+ \\w+ \\w+ matters\\.|\\bThis matters because\\b|\\bThis is important because\\b|\\bThis distinction matters\\b|\\bThis difference matters\\b|\\bThis framing matters\\b|\\bThis choice matters\\b|\\bThis detail matters\\b|\\bThis nuance matters\\b|\\bThis subtlety matters\\b|\\bThe key here is\\b|\\bThe point here is\\b|\\bThe idea here is\\b|\\bThe insight here is\\b|\\bThe important thing here is\\b|\\*\\*Key insight:?\\*\\*|\\*\\*Key takeaway:?\\*\\*|\\*\\*Key point:?\\*\\*|\\*\\*Important:?\\*\\*|\\*\\*Note:?\\*\\*|\\*\\*Bottom line:?\\*\\*|\\*\\*The point:?\\*\\*|\\bThis is the insight\\b|\\bThis is the key\\b|\\bThis is the takeaway\\b|\\bThis is the crucial\\b|\\bThis is the critical\\b|\\bThis is the important\\b|\\bThis enables [^.]+\\.|\\bThis \\w+ enables [^.]+\\.|\\bThis \\w+ \\w+ enables [^.]+\\.|\\bThis ensures [^.]+\\.|\\bThis \\w+ ensures [^.]+\\.|\\bThis allows [^.]+\\.|\\bThis \\w+ allows [^.]+\\.|\\bThis provides [^.]+\\.|\\bThis \\w+ provides [^.]+\\.|\\bThis gives you [^.]+\\.|\\bThis \\w+ gives you [^.]+\\.|\\bThis means [^.]+\\.|\\bThis \\w+ means [^.]+\\.|\\bUnderstanding [^.]+enables you to [^.]+\\.|\\bUnderstanding [^.]+helps you [^.]+\\.|\\bUnderstanding [^.]+allows you to [^.]+\\.|\\bReal-world [a-z]+|\\bIn the real world\\b|\\bAt its core\\b|\\bAt its heart\\b|\\bAt its most basic\\b|\\bAt its most basic level\\b|\\bAt its most fundamental\\b|\\bAt its most fundamental level\\b|\\bAt its simplest\\b|\\bAt their core\\b|\\bAt their heart\\b|\\bThink of it as\\b|\\bThink of this as\\b|\\bThink of [^.]+as [^.]+\\.|\\bThis is where it gets interesting\\b|\\bThis is where things get interesting\\b|\\bThis is where [^.]+ comes in\\b|\\bThat'?s where [^.]+ comes in\\b)",
+     "flags": "g",
+     "from": "vale-ai-tells/Metacommentary"
+    }
+   ]
+  },
+  {
+   "id": "urgency",
+   "label": "Inflated urgency",
+   "weight": 3,
+   "cap": 12,
+   "fix": "Say why it matters now, with a reason or a date.",
+   "patterns": [
+    {
+     "source": "\\b(?:cannot be overstated|can't be overstated|cannot be understated|can't be understated|cannot be emphasized enough|can't be emphasized enough|more important than ever|more critical than ever|more relevant than ever|more urgent than ever|more necessary than ever|more essential than ever|more vital than ever|more pressing than ever|more significant than ever|has never been more important|has never been more critical|has never been more urgent|has never been more relevant|has never been more necessary|has never been more essential|has never been more vital|has never been more pressing|has never been more significant|have never been more important|have never been more critical|have never been more urgent|have never been more relevant|the stakes have never been higher|the stakes are higher than ever|the stakes couldn't be higher|the stakes are enormous|the stakes are immense|at a crossroads|at an inflection point|at a pivotal moment|at a critical juncture|at a defining moment|at a turning point in history|at a critical moment in history|at a pivotal moment in history|in an increasingly complex world|in an increasingly digital world|in an increasingly connected world|in an increasingly competitive world|in an increasingly polarized world|in an increasingly uncertain world|in an increasingly fast-paced world|in an increasingly globalized world|in an increasingly data-driven world|in an increasingly automated world|in an ever more complex world|in an ever more connected world)\\b",
+     "flags": "gi",
+     "from": "vale-ai-tells/UrgencyInflation"
+    }
+   ]
+  },
+  {
+   "id": "triad",
+   "label": "Rule of three",
+   "weight": 3,
+   "cap": 12,
+   "fix": "Use the number of items you actually have.",
+   "patterns": [
+    {
+     "source": "(?:\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, and (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, or (?:\\w+ly )?\\w+ing [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, and (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, or (?:\\w+ly )?\\w+ed [^.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, and (?:\\w+ly )?\\w+s [^.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, or (?:\\w+ly )?\\w+s [^.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, to (?:\\w+ly )?\\w+ [^,.!?]+, and to (?:\\w+ly )?\\w+ [^.!?]+|\\bto (?:\\w+ly )?\\w+ [^,.!?]+, to (?:\\w+ly )?\\w+ [^,.!?]+, or to (?:\\w+ly )?\\w+ [^.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, and (?:\\w+ly )?\\w+ [^.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, or (?:\\w+ly )?\\w+ [^.!?]+|\\b(?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+, (?:\\w+ly )?\\w+ing [^,.!?]+|\\b(?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+, (?:\\w+ly )?\\w+ed [^,.!?]+|\\b(?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+, (?:\\w+ly )?\\w+s [^,.!?]+|\\b(?:can|could|will|would|should|shall|may|might|must) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|\\b(?:[Tt]hey|[Ww]e|[Yy]ou) (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|(?<!^(?:feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\\([^)]{1,30}\\))?!?): (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+, (?:\\w+ly )?\\w+ [^,.!?]+|\\b[Tt]he (?:\\w+ ){1,3}\\w+s [^,.!?]+, the (?:\\w+ ){1,3}\\w+s [^,.!?]+, and the (?:\\w+ ){1,3}\\w+s [^.!?]+|\\b[Tt]he (?:\\w+ ){1,3}\\w+s [^,.!?]+, the (?:\\w+ ){1,3}\\w+s [^,.!?]+, or the (?:\\w+ ){1,3}\\w+s [^.!?]+)",
+     "flags": "g",
+     "from": "vale-ai-tells/VerbTricolon"
+    }
+   ]
+  }
+ ]
+}

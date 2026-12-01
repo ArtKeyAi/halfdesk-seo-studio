@@ -1,7 +1,7 @@
 // The app's records contract for script actions: rows in from DASHAGENT_RECORDS_IN (JSON, `{ collection: [ { id,
 // ...fields } ] }`), changes out to DASHAGENT_RECORDS_OUT (JSONL, one `{ collection, op, id, fields }` per line), and
 // the result as a `RESULT:` line. Every script in SEO Studio goes through here.
-import { appendFileSync, readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 /** Stops the script with a plain reason. Nothing it queued is written. */
 export function fail(message) {
@@ -79,4 +79,11 @@ export function slugify(text, max = 60) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   return slug.length <= max ? slug : slug.slice(0, max).replace(/-[^-]*$/, '') || slug.slice(0, max);
+}
+
+/** The action's structured output: DASHAGENT_OUTPUT's file in the app (the dashboard reads it), else printed. */
+export function output(value) {
+  const file = process.env.DASHAGENT_OUTPUT;
+  if (file) writeFileSync(file, JSON.stringify(value));
+  else console.log(JSON.stringify(value, null, 2));
 }
