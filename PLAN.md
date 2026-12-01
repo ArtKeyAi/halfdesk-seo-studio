@@ -205,7 +205,27 @@ out of scope), AGPL (illien-dev/quiron, peakoss/anti-slop, alexgreensh/attention
 
 ### SEO skills and scripts
 
-*Filled in from the second research report.*
+| Source | Licence, commit | What we copy | Into | Care |
+|---|---|---|---|---|
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (37.5k ★) | Apache-2.0 (no copyright line; `marketing/LICENSE` is the clean copy), `0f94653` | `marketing/skills/seo-audit/SKILL.md`, `marketing/skills/content-creation/SKILL.md`, `small-business/skills/seo-ai-visibility/` (with `reference/`) | `skills/seo-audit/`, `skills/blog-writing/` (parts), `skills/ai-visibility/` | Not `partner-built/` |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (63.8k ★) | MIT, © 2025 Corey Haines, `68882ca` | `skills/link-building/` (with `references/prospecting-and-outreach.md`, `tactics.md`, `risk-policy.md`), `skills/schema/` (with `schema-examples.md`), `skills/content-strategy/`, `skills/site-architecture/`, `skills/public-relations/`, `skills/seo-audit/references/title-tags.md` | `skills/link-prospecting/`, `skills/outreach/`, `skills/schema/`, `skills/topic-clusters/`, `skills/internal-linking/` | Vendor recommendations and `partners.json` stripped; `copywriting/references/ai-tells.md` not copied (cites tropes.fyi) |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (33.9k ★) | MIT, © 2026 agricidaniel, `b209a09` | Agents `seo-technical`, `seo-backlinks`, `seo-cluster`, `seo-content`, `seo-schema` (as starting text); skills `seo-content-brief` (with `page-type-templates.md`), `seo-cluster`, `seo-backlinks`, `skills/seo/references/backlink-quality.md`, `free-backlink-sources.md`; the logic of `crawl_site.py`, `parse_html.py`, `page_checks.py` (thresholds), `verify_backlinks.py`, `sitemap_discovery.py`, `keyword_discover.py` (autocomplete endpoints and caps), `url_safety.py`, ported to Node | `agents/`, `skills/content-brief/`, `skills/topic-clusters/`, `skills/link-prospecting/references/`, `scripts/lib/{crawl,html,sitemap,urlsafety}.mjs`, `scripts/check-links.mjs`, `scripts/keyword-ideas.mjs` | Not `seo-flow` (CC BY), not `content_quality.py` or `content_humanize.py` (Wikipedia, CC BY-SA) |
+| [iannuttall/seo](https://github.com/iannuttall/seo) (659 ★) | Apache-2.0, © 2026 Ian Nuttall, `75ae215` | `packages/core/src/rules.ts` (73 audit rules: why, fix, verify: the text of every Site health issue), `analyze/title-width.ts`, `lint/rules-seo.ts` (draft scoring), `robots-directives.ts`, the attribution in `commands/domain-rating.ts` | `rules/audit-rules.json`, `scripts/lib/seo.mjs`, `scripts/lib/robots.mjs` | Its trademark: never the name "seo", its tagline or logo as our identity. Not `rules-contrast.ts` or `rules-rhythm.ts` (tropes.fyi, CC BY) |
+| [JustinBeckwith/linkinator](https://github.com/JustinBeckwith/linkinator) (1.3k ★) | MIT, © Justin Beckwith, `14f3c10` | `src/queue.ts` (concurrency queue), the crawl loop's retry and `Retry-After` handling, the `linksAttribute` map | `scripts/lib/queue.mjs`, `scripts/lib/crawl.mjs` | Its parsers (htmlparser2, undici, saxes) not used: our own small HTML scanner instead |
+| [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog) (2.9k ★) | MIT, © 2025-2026 AgriciDaniel, `4f9c2cb` | Agents `blog-researcher`, `blog-writer`, `blog-seo`, `blog-reviewer` (as starting text); skills `blog-brief`, `blog-outline`, `blog-cluster`, `blog-seo-check`, `blog-schema`, `blog-write`; `references/internal-linking.md`, `schema-stack.md`, `content-templates.md`, `quality-scoring.md` | `agents/writer.md`, `agents/seo-editor.md`, `skills/blog-writing/`, `skills/on-page-seo/` | Not `blog-flow` (CC BY), not `ai-slop-detection.md`; files it adapted from impeccable or last30days-skill carry its `NOTICE` |
+| [nodemailer/nodemailer](https://github.com/nodemailer/nodemailer) (17.7k ★) | MIT-0 (`package.json` at the tag), © 2011-2023 Andris Reinman, v9.1.1 `ad4513f` | `lib/` (plain JS, 36 files, 608 KB, no dependencies) | `scripts/vendor/nodemailer/` | v10 ships TypeScript built to `dist/`, so v9.1.1, the last plain-JS release, is vendored |
+| [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | Apache-2.0, © 2017-2018 Google LLC, `1eec615` | Logic only of `core/audits/seo/{robots-txt,link-text,canonical,meta-description,is-crawlable,http-status-code}.js`, and its generic link-text lists | `scripts/lib/seo.mjs`, `rules/link-text.json` | Read from the GitHub web view; not cloned |
+
+**Write ourselves** (no permissive source exists): contact discovery from public pages (mailto, plain and obfuscated
+addresses, contact forms, authors), the Openverse client, WordPress REST and Ghost Admin (JWT) publishing, the DR
+client and the dashboard.
+
+**The Ahrefs key is needed.** The docs say to send `Authorization: Bearer <key>`, and calls without one get a 403
+(`["Error","Forbidden"]`). The free endpoint spends no units with a key.
+
+Rejected (licence): `irinabuht12-oss/marketing-skills`, `danpoletaev/backlink-outreach-js`,
+`LARIkoz/ahrefs-api-knowledge-base`, `Bomx/god-mode-seo` (no licence); `GateNLP/ultimate-sitemap-parser`,
+`AmirMoghtader/onwebs-seo-geo` (GPL-3.0); `sethblack/black-seo-analyzer` (proprietary); unverified "Other" licences.
 
 ## Tasks
 
