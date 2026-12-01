@@ -79,12 +79,12 @@ keys:
     required: false
 
 domains:
-  - { host: api.ahrefs.com, why: Domain Rating, from Ahrefs' free API. }
-  - { host: suggestqueries.google.com, why: Free keyword ideas from Google's autocomplete. }
-  - { host: duckduckgo.com, why: Free keyword ideas from DuckDuckGo's autocomplete. }
-  - { host: api.openverse.org, why: Free images (CC0, public domain and CC BY) for posts. }
-  - { host: api.resend.com, why: Outreach email, when you use Resend instead of a mail server. }
-  - { host: api.dataforseo.com, why: Optional paid rankings and search volumes. }
+  - { host: api.ahrefs.com, why: "Domain Rating, from Ahrefs' free API." }
+  - { host: suggestqueries.google.com, why: "Free keyword ideas from Google's autocomplete." }
+  - { host: duckduckgo.com, why: "Free keyword ideas from DuckDuckGo's autocomplete." }
+  - { host: api.openverse.org, why: "Free images (CC0, public domain and CC BY) for posts." }
+  - { host: api.resend.com, why: "Outreach email, when you use Resend instead of a mail server." }
+  - { host: api.dataforseo.com, why: "Optional paid rankings and search volumes." }
 
 mcp:
   gsc:
