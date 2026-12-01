@@ -19,7 +19,7 @@ import {
   Input,
   type RecordHistoryEntry,
 } from '@dashagent/dashboard';
-import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState } from 'react';
 import { Attribution } from '../components/Attribution';
 import { DASH, domainOf, formatDay, num, sentence, signed, str, today } from '../components/util';
 
@@ -198,8 +198,8 @@ function AddCompetitor() {
   const [value, setValue] = useState('');
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  // No <form>: the app's dashboard frame is sandboxed without allow-forms, so a submit never fires there.
+  const submit = async () => {
     const domain = domainOf(value);
     if (!domain) {
       setProblem('Type a domain, such as example.com.');
@@ -218,15 +218,15 @@ function AddCompetitor() {
     }
   };
   return (
-    <form onSubmit={submit} className="flex items-start gap-2">
+    <div className="flex items-start gap-2" onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); void submit(); } }}>
       <div className="flex flex-col gap-1">
         <Input aria-label="Competitor's domain" value={value} onChange={(event) => setValue(event.target.value)} placeholder="competitor.com" className="h-7 w-44" />
         {problem && <span className="text-caption text-fg-secondary">{problem}</span>}
       </div>
-      <Button type="submit" size="sm" disabled={busy || !value.trim()}>
+      <Button size="sm" onClick={() => void submit()} disabled={busy || !value.trim()}>
         Add competitor
       </Button>
-    </form>
+    </div>
   );
 }
 

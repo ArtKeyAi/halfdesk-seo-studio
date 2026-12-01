@@ -18,7 +18,7 @@ import {
   WorkflowButton,
   type RecordRow,
 } from '@dashagent/dashboard';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
 import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../components/util';
 
@@ -124,8 +124,8 @@ function TrackKeyword() {
   const [value, setValue] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
+  // No <form>: the app's dashboard frame is sandboxed without allow-forms, so a submit never fires there.
+  const submit = async () => {
     const keyword = value.trim().toLowerCase();
     if (!keyword) return;
     setBusy(true);
@@ -140,14 +140,14 @@ function TrackKeyword() {
     }
   };
   return (
-    <form onSubmit={submit} className="flex items-start gap-2">
+    <div className="flex items-start gap-2" onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); void submit(); } }}>
       <div className="flex flex-col gap-1">
         <Input aria-label="Keyword to track" value={value} onChange={(event) => setValue(event.target.value)} placeholder="cold brew ratio" className="h-7 w-48" />
         {problem && <span className="text-caption text-fg-secondary">{problem}</span>}
       </div>
-      <Button type="submit" size="sm" disabled={busy || !value.trim()}>
+      <Button size="sm" onClick={() => void submit()} disabled={busy || !value.trim()}>
         Track keyword
       </Button>
-    </form>
+    </div>
   );
 }

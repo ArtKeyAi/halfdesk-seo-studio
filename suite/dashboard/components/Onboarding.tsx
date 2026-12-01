@@ -132,13 +132,8 @@ function SiteStep({ state, onDone }: { state: OnboardingState | null; onDone: (d
     }
   };
   return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        void submit();
-      }}
-      className="flex flex-col gap-4"
-    >
+    // No <form>: the app's dashboard frame is sandboxed without allow-forms, so a submit never fires there.
+    <div className="flex flex-col gap-4" onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); void submit(); } }}>
       <div className="flex flex-col gap-1">
         <h2 className="text-title-sm">Your site</h2>
         <p className="text-body text-fg-secondary">Only the address is needed. The rest helps the writers sound like you; you can change it later on Voice.</p>
@@ -166,11 +161,11 @@ function SiteStep({ state, onDone }: { state: OnboardingState | null; onDone: (d
         </Field>
       </div>
       <Footer>
-        <LoadingButton type="submit" variant="primary" loading={busy} disabled={!site.trim()}>
+        <LoadingButton variant="primary" loading={busy} disabled={!site.trim()} onClick={() => void submit()}>
           Continue
         </LoadingButton>
       </Footer>
-    </form>
+    </div>
   );
 }
 
