@@ -1,4 +1,4 @@
-<!-- Updated: 2026-04-17 -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel; skill LICENSE.txt: Copyright (c) 2026 puneetindersingh), skills/seo-content-brief/references/excluded-domains.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: nothing but this comment. Source dated 2026-04-17. -->
 # Excluded Competitor Domains
 
 When analysing SERPs for competitor scoring, filter out these domains. They are not real business competitors even when they rank for the target keyword.

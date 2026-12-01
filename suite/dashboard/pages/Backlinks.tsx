@@ -106,7 +106,7 @@ export function Backlinks() {
               </span>
             ),
             anchor: (row) => (str(row.fields.anchor) ? <span title={str(row.fields.anchor)}>“{str(row.fields.anchor)}”</span> : <span className="text-fg-tertiary">{DASH}</span>),
-            rel: (row) => sentence(row.fields.rel),
+            rel: (row) => (row.fields.rel === 'ugc' ? 'UGC' : sentence(row.fields.rel)),
             dr: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))),
             status: (row) => <Status value={row.fields.status} />,
             checkedAt: (row) => formatDay(row.fields.checkedAt, true),

@@ -58,7 +58,7 @@ export function Settings() {
           <ul className="flex flex-col divide-y divide-border rounded-md border border-border">
             {connections.map((connection) => (
               <li key={connection.id} className="flex items-start gap-3 px-3 py-2.5">
-                <span className="mt-1.5">{connection.ready ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
+                <span className="mt-1.5 inline-flex">{connection.ready ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
                 <span className="flex min-w-0 flex-col">
                   <span className="text-body text-fg">{connection.title}</span>
                   <span className="text-caption text-fg-secondary">{connection.detail}</span>

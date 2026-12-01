@@ -38,7 +38,9 @@ export function Home() {
       </Page>
     );
   }
-  if (!mine.row || (onboarding.data && !onboarding.data.done)) return <Onboarding state={onboarding.data ?? null} />;
+  // Without the site there's nothing to show yet: start (or restart) the onboarding at its first step.
+  if (!mine.row) return <Onboarding state={onboarding.data && !onboarding.data.done ? onboarding.data : null} />;
+  if (onboarding.data && !onboarding.data.done) return <Onboarding state={onboarding.data} />;
   return <Studio domain={str(mine.row.fields.domain) || mine.row.id} name={str(mine.row.fields.name)} />;
 }
 

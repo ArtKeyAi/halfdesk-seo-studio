@@ -1,3 +1,5 @@
+<!-- Adapted from https://github.com/hardikpandya/stop-slop (MIT, Copyright (c) 2025 Hardik Pandya), references/structures.md at 8da1f030185bdfe8471220585162991eaeb970e9. Changed: absolutes softened (passive voice preferred-against instead of banned, Wh- openers and three-item lists limited instead of banned, em dashes "rarely, never as a habit", only empty adverbs cut). -->
+
 # Structures to Avoid
 
 ## Binary Contrasts
@@ -94,7 +96,7 @@ Floating above the scene instead of putting the reader in it.
 
 ## Passive Voice
 
-Every sentence needs a subject doing something. Passive voice hides the actor and drains energy.
+Prefer active voice: most sentences should have a subject doing something. Passive voice that hides the actor drains energy; keep it only when the actor is unknown or doesn't matter ("the beans were roasted on Tuesday").
 
 | Pattern | Fix |
 |---------|-----|
@@ -109,7 +111,7 @@ Every sentence needs a subject doing something. Passive voice hides the actor an
 
 | Pattern | Fix |
 |---------|-----|
-| Sentences starting with What, When, Where, Which, Who, Why, How | Restructure. Lead with the subject or the verb. |
+| Several sentences starting with What, When, Where, Which, Who, Why, How | Restructure some. Lead with the subject or the verb. |
 | Paragraphs starting with "So" | Start with content |
 | Sentences starting with "Look," | Remove |
 
@@ -119,10 +121,10 @@ Wh- openers become a crutch. "What makes this hard is..." becomes "The constrain
 
 | Pattern | Fix |
 |---------|-----|
-| Three-item lists | Use two items or one |
+| Three-item lists by reflex | Use the number of items the meaning has; often two or one |
 | Questions answered immediately | Let questions breathe or cut them |
 | Every paragraph ends punchily | Vary endings |
-| Em-dashes | Remove. Use commas or periods. No em dashes at all. |
+| Em-dashes | Rarely, and never as a habit. Most become commas, colons or periods. |
 | Staccato fragmentation | Don't stack short punchy sentences |
 | "Not always. Not perfectly." | Hedging disguised as reassurance |
 
@@ -131,4 +133,4 @@ Wh- openers become a crutch. "What makes this hard is..." becomes "The constrain
 | Pattern | Problem |
 |---------|---------|
 | Lazy extremes (every, always, never, everyone, everybody, nobody) | False authority. Use specifics instead of sweeping claims. |
-| All adverbs (-ly words, "really," "just," "literally," "genuinely," "honestly," "simply," "actually") | Empty emphasis. See phrases.md for full list. |
+| Empty adverbs ("really," "just," "literally," "genuinely," "honestly," "simply," "actually") | Empty emphasis; cut them. Adverbs that carry meaning stay. See phrases.md for the full list. |

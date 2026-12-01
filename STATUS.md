@@ -9,4 +9,8 @@ THIRD_PARTY, pack. Blockers: none.
 
 ## App issues
 
-None yet.
+- **`proposeSchedule` drops action targets** (reported to the orchestrator 2026-12-01). `packages/dashboard/src/react/
+  actions.ts:84` destructures `target: { workflow, inputs, record }`, so an action target as AUTHORING.md documents it
+  is sent as a workflow target with no workflow; `ScheduleTarget` itself accepts actions, and `ProposeScheduleButton`
+  takes only `workflow`. Worked around with one-step workflows (`track-links`, `track-authority`, `weekly-audit`),
+  which cost an agent turn per scheduled run.

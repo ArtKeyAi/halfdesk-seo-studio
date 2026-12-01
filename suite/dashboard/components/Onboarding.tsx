@@ -373,7 +373,7 @@ function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingSta
           <ul className="flex flex-col gap-1.5">
             {connections.map((connection) => (
               <li key={connection.id} className="flex items-start gap-2 text-body">
-                <span className="mt-1.5">{connection.ready ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
+                <span className="mt-1.5 inline-flex">{connection.ready ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
                 <span className="min-w-0">
                   <span className="text-fg">{connection.title}</span>
                   <span className="text-fg-secondary"> · {connection.detail}</span>

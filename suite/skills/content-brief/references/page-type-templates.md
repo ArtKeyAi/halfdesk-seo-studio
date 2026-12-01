@@ -1,7 +1,9 @@
-<!-- Updated: 2026-04-17 -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel; skill LICENSE.txt: Copyright (c) 2026 puneetindersingh), skills/seo-content-brief/references/page-type-templates.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: a never-invent rule for testimonials, reviews, case-study figures, credentials and media mentions; the seo-schema pointer now names the on-page-seo skill. Source dated 2026-04-17. -->
 # Content Brief Templates by Page Type
 
 Select the template that matches the page type. Adapt sections based on the specific business and competitive landscape. Not every section applies to every page.
+
+**Never invent the proof.** Every testimonial, review, case-study figure, client logo, credential, award, media mention or statistic a template below asks for must be real: from `brand/experience.md`, `brand/profile.md`, a cited source, or what the user supplied (reviews and testimonials verbatim, with the customer's permission). When you don't have it, drop the section or list it in the brief under "Ask the user". In SEO Studio most briefs use the Blog Post template; the others are for the rare page the user asks about.
 
 ## Service Page
 
@@ -97,7 +99,7 @@ Select the template that matches the page type. Adapt sections based on the spec
 | 8-15 questions | Grouped by subtopic | Each answered in 40-60 words, FS target for each |
 | CTA after last question | Convert | Contextual next step |
 
-**Schema:** WebPage. Google retired FAQ rich results for all sites on May 7, 2026, and no AI or ranking benefit is confirmed. Use QAPage only when users can submit answers to a single question. See the seo-schema skill for the canonical position.
+**Schema:** WebPage. Google retired FAQ rich results for all sites on May 7, 2026, and no AI or ranking benefit is confirmed. Use QAPage only when users can submit answers to a single question. See the on-page-seo skill for the canonical position.
 **Primary keyword:** In H1 as "[Topic]: Frequently Asked Questions", in first answer
 
 ## Location Page

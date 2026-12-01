@@ -1,4 +1,4 @@
-<!-- Updated: 2026-04-17 -->
+<!-- Adapted from https://github.com/AgriciDaniel/claude-seo (MIT, Copyright (c) 2026 agricidaniel; skill LICENSE.txt: Copyright (c) 2026 puneetindersingh), skills/seo-content-brief/references/keyword-density.md at b209a0976b2bf5b1363c537c2505a53c2680316f. Changed: a line on check-post's 3% stuffing warning. Source dated 2026-04-17. -->
 # Keyword Placement Rules
 
 Internal readability and stuffing heuristic. Google publishes no target density; its spam policies treat repeating words "so often that it sounds unnatural" as keyword stuffing (developers.google.com/search/docs/essentials/spam-policies).
@@ -58,4 +58,4 @@ Image alt text is not on this list. Write it to describe the image; the topic ap
 2. **Heading stuffing:** Putting the primary keyword in every H2 and H3. One H1 mention plus 1-2 H2 mentions is sufficient.
 3. **Ignoring first 100 words:** The opening paragraph is the highest-value placement after the title and H1.
 4. **Forgetting image alt text:** Every meaningful image needs descriptive alt text that names its subject. It helps accessibility and image search; it is not a keyword slot.
-5. **Counting density at all:** "Web design", "website design", and "site design" all describe the same topic. Judge whether the page covers the topic clearly, not how often one exact string appears.
+5. **Counting density at all** (SEO Studio's check-post only warns when the exact keyword passes 3% of the words, a stuffing signal, not a target): "Web design", "website design", and "site design" all describe the same topic. Judge whether the page covers the topic clearly, not how often one exact string appears.

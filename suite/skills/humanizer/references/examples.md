@@ -1,3 +1,5 @@
+<!-- Adapted from https://github.com/hardikpandya/stop-slop (MIT, Copyright (c) 2025 Hardik Pandya), references/examples.md at 8da1f030185bdfe8471220585162991eaeb970e9. Changed: Example 2 keeps "most" (cutting it changed the claim); Example 4 uses a colon instead of an em dash. -->
+
 # Before/After Examples
 
 ## Example 1: Throat-Clearing + Binary Contrast
@@ -18,9 +20,9 @@
 > "It turns out that most teams struggle with alignment. The uncomfortable truth is that nobody wants to admit they're confused. And that's okay."
 
 **After:**
-> "Teams struggle with alignment. Nobody admits confusion."
+> "Most teams struggle with alignment. Nobody wants to admit they're confused."
 
-**Changes:** Cut hedging ("most"), removed throat-clearing phrases, deleted permission-granting ending.
+**Changes:** Removed throat-clearing phrases and the permission-granting ending. Kept "most": cutting it would turn a claim about most teams into one about all of them.
 
 ---
 
@@ -42,7 +44,7 @@
 > "Speed. Quality. Cost. You can only pick two. That's it. That's the tradeoff."
 
 **After:**
-> "Speed, quality, cost—pick two."
+> "Speed, quality, cost: pick two."
 
 **Changes:** Single sentence. No performative emphasis.
 
