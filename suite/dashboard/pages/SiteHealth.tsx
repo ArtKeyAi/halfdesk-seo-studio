@@ -23,6 +23,9 @@ import { useState } from 'react';
 import { ScheduleButton } from '../components/ScheduleButton';
 import { DASH, formatDay, num, shortUrl, str } from '../components/util';
 
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
+const CELL = { maxWidth: 320 } as const;
+
 interface AuditRule {
   title: string;
   why: string;
@@ -121,7 +124,7 @@ export function SiteHealth() {
             render={{
               check: (row) => <span title={rules[str(row.fields.check)]?.why ?? ''}>{rules[str(row.fields.check)]?.title ?? str(row.fields.check)}</span>,
               url: (row) => (
-                <span className="truncate" title={str(row.fields.url)}>
+                <span className="block truncate" style={CELL} title={str(row.fields.url)}>
                   {shortUrl(row.fields.url).replace(/^[^/]+/, '') || '/'}
                 </span>
               ),

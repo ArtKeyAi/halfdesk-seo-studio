@@ -22,6 +22,9 @@ import { ScheduleButton } from '../components/ScheduleButton';
 import { Status } from '../components/Status';
 import { DASH, formatDay, hostOf, num, sentence, shortUrl, str, timeOf, today } from '../components/util';
 
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
+const CELL = { maxWidth: 320 } as const;
+
 const DAY = 86_400_000;
 
 /** Live links week by week, from each link's status history. */
@@ -101,7 +104,7 @@ export function Backlinks() {
           fields={['url', 'anchor', 'rel', 'dr', 'status', 'checkedAt']}
           render={{
             url: (row) => (
-              <span className="truncate" title={str(row.fields.url) || row.id}>
+              <span className="block truncate" style={CELL} title={str(row.fields.url) || row.id}>
                 {shortUrl(row.fields.url || row.id)}
               </span>
             ),

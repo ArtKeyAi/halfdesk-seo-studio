@@ -1,6 +1,13 @@
+<!-- Adapted from https://github.com/coreyhaines31/marketingskills (MIT, Copyright (c) 2025 Corey Haines), skills/schema/references/schema-examples.md at 68882ca594fc09dccb6385118df4b06ded66a26e. Changed: an SEO Studio note (schema.json, placeholders, never invent ratings or reviews); the Next.js implementation example removed (publish-post embeds schema.json). -->
+
 # Schema Markup Examples
 
 Complete JSON-LD examples for common schema types.
+
+**In SEO Studio:** a post's graph goes in `posts/<slug>/schema.json` (see `schema.md`); these examples are for the
+rarer pages the user asks about. Every name, address, price and rating below is a placeholder. Never add
+`aggregateRating`, `review`, prices or opening hours the business hasn't supplied: invented ratings and reviews are
+fake reviews.
 
 ## Contents
 - Organization
@@ -14,7 +21,6 @@ Complete JSON-LD examples for common schema types.
 - LocalBusiness
 - Event
 - Multiple Schema Types
-- Implementation Example (Next.js)
 
 ## Organization
 
@@ -361,32 +367,3 @@ Combine multiple schema types using @graph.
   ]
 }
 ```
-
----
-
-## Implementation Example (Next.js)
-
-```jsx
-export default function ProductPage({ product }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    // ... other properties
-  };
-
-  return (
-    <>
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
-        />
-      </Head>
-      {/* Page content */}
-    </>
-  );
-}
-```
-
-When JSON-LD is inserted as raw HTML, JSON escaping alone does not stop a product string containing a script-closing tag from terminating the element. Escape every `<` in the serialized JSON as `\u003c`, as in the example above; parsing the JSON recovers the original product text. Do this at the HTML embedding boundary, without deleting legitimate characters from the source data. See the [Next.js JSON-LD guide](https://nextjs.org/docs/app/guides/json-ld).

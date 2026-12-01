@@ -22,6 +22,9 @@ import { useState, type FormEvent } from 'react';
 import { Waiting } from '../components/Waiting';
 import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../components/util';
 
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
+const CELL = { maxWidth: 320 } as const;
+
 const SOURCE = { 'search-console': 'Search Console', dataforseo: 'DataForSEO', manual: 'Typed in' } as Record<string, string>;
 
 export function Rankings() {
@@ -90,7 +93,7 @@ export function Rankings() {
               },
             },
             { key: 'best', title: 'Best', numeric: true, width: '80px', value: (row) => num(row.fields.best), render: (row) => (num(row.fields.best) === null ? DASH : String(num(row.fields.best))) },
-            { key: 'url', title: 'Ranking page', value: (row) => str(row.fields.url), render: (row) => <span className="truncate" title={str(row.fields.url)}>{shortUrl(row.fields.url) || DASH}</span> },
+            { key: 'url', title: 'Ranking page', value: (row) => str(row.fields.url), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.url)}>{shortUrl(row.fields.url) || DASH}</span> },
             { key: 'clicks', title: 'Clicks', numeric: true, width: '88px', value: (row) => num(row.fields.clicks), render: (row) => (num(row.fields.clicks) === null ? DASH : formatCount(num(row.fields.clicks) as number)) },
             { key: 'source', title: 'Source', width: '136px', value: (row) => str(row.fields.source), render: (row) => SOURCE[str(row.fields.source)] ?? sentence(row.fields.source) },
           ]}

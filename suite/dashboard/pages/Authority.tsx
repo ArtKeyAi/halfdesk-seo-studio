@@ -23,6 +23,9 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Attribution } from '../components/Attribution';
 import { DASH, domainOf, formatDay, num, sentence, signed, str, today } from '../components/util';
 
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
+const CELL = { maxWidth: 320 } as const;
+
 const DAY = 86_400_000;
 const dayOf = (at: number) => today(new Date(at));
 
@@ -147,7 +150,7 @@ export function Authority() {
             setOpen(true);
           }}
           columns={[
-            { key: 'domain', title: 'Domain', render: (row) => <span className="truncate" title={row.domain}>{row.domain}{row.role === 'mine' && <span className="text-fg-tertiary"> · you</span>}</span> },
+            { key: 'domain', title: 'Domain', render: (row) => <span className="block truncate" style={CELL} title={row.domain}>{row.domain}{row.role === 'mine' && <span className="text-fg-tertiary"> · you</span>}</span> },
             { key: 'dr', title: 'DR', numeric: true, width: '96px', value: (row) => row.dr, render: (row) => (row.dr === null ? DASH : String(row.dr)) },
             { key: 'change', title: '30 days', numeric: true, width: '104px', value: (row) => row.change, render: (row) => (row.change === null ? DASH : signed(row.change)) },
             { key: 'checkedAt', title: 'Checked', width: '136px', value: (row) => row.checkedAt, render: (row) => formatDay(row.checkedAt) },

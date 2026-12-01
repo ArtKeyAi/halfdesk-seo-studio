@@ -1,4 +1,11 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-blog (MIT, Copyright (c) 2025-2026 AgriciDaniel), skills/blog/references/internal-linking.md at 4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987. Changed: the vendor case-study figure and crawler product names removed; the link minimum applies only to pages that exist; orphan and cannibalization checks use SEO Studio's posts collection, audit-site and (when linked) Search Console; the [INTERNAL-LINK] marker convention added. -->
+
 # Internal Link Architecture
+
+**In SEO Studio:** the writer marks link spots in `draft.md` as `[INTERNAL-LINK: anchor text → target description]`;
+the seo-editor turns each into a real Markdown link to a page that exists (a published post's `url` in the `posts`
+collection, or a page in the site's sitemap) or removes the marker and keeps the text. Never link to a page that
+doesn't exist yet; when a planned post in the cluster is published, the seo-editor adds the links to it then.
 
 ## Contents
 
@@ -23,12 +30,6 @@ content relates, and what the site's topical structure looks like.
 John Mueller (Google): Internal linking is "supercritical for SEO": it helps
 Google understand site structure and page importance.
 
-seoClarity's internal-linking case-study roundup lists one retail-site result of
-+23% traffic to top sales pages after internal link changes
-(https://seoclarity.net/blog/internal-linking-case-study, search result seen
-2026-10-11; baseline, window, and controls not verified). Vendor-reported, one
-client: do not present it as a general expectation.
-
 ---
 
 ## Link Density Targets
@@ -44,11 +45,14 @@ The number of internal links per post should scale with content length.
 
 ### Hard Rules
 
-- **Minimum**: 3 contextual internal links per post (no exceptions)
+- **Minimum**: 3 contextual internal links per post, to pages that exist. A young
+  site may not have three relevant pages yet: then link what exists (check-post
+  warns at zero links and notes a single one) and add links as the cluster grows.
+  Never link to a page that doesn't exist or isn't relevant just to reach a count.
 - **Maximum**: 10 links per post for standard content, 12 for pillar pages
 - **No orphan posts**: Every published post must be linked from at least one
   other page on the site
-- **No dead ends**: Every post must link out to at least 3 other pages
+- **No dead ends**: Every post should link out to other pages of the site (at least 3 once they exist)
 
 ---
 
@@ -213,18 +217,14 @@ through sitemap.xml (which carries less authority signal).
 
 ### How to Find Orphan Pages
 
-1. **Site crawl**: Use a crawler (Screaming Frog, Sitebulb) to map all internal
-   links and identify pages with zero inbound internal links.
+1. **Site crawl**: Run the `audit-site` action; its report in `audits/` and the
+   `issues` collection show how the site's pages link together.
 
-2. **Manual check**: For each published blog post URL, search the rest of the
-   site for links pointing to it:
-   ```bash
-   # Check if any page links to a specific URL
-   grep -r "/blog/your-post-slug" ./content/ --include="*.md"
-   ```
+2. **Post check**: For each published post, search the other posts in `posts/`
+   (their `post.md`) for a link to its slug or URL.
 
-3. **CMS/database query**: Query your content database for pages not referenced
-   in any other page's body content.
+3. **Sitemap check**: Pages that appear in the sitemap but in no other page's
+   body content are orphans.
 
 ### Fixing Orphan Pages
 
@@ -254,8 +254,10 @@ authority and often results in neither page ranking well.
 
 ### Detection Method
 
-1. In Google Search Console, filter by query and check which pages receive
-   impressions
+1. When the `gsc` MCP server is linked, filter Search Console by query and check
+   which pages receive impressions; otherwise compare the `keywords` and `posts`
+   collections (two posts with the same keyword) and the `rankings` collection
+   (the ranking page changing between checks)
 2. If 2+ pages appear for the same query, cannibalization exists
 3. Review both pages' title tags, H1s, and meta descriptions for overlap
 

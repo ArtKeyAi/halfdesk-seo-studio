@@ -1,4 +1,12 @@
+<!-- Adapted from https://github.com/AgriciDaniel/claude-blog (MIT, Copyright (c) 2025-2026 AgriciDaniel), skills/blog/references/schema-stack.md at 4f9c2cb8fd17f594e868d6c2ce0e8fb2c971f987. Changed: an SEO Studio note (schema.json, placeholders, never invent an author or profile, the Organization as author by default); the hero-size remark points at find-images. Otherwise as published. -->
+
 # Complete Blog Schema Reference
+
+**In SEO Studio:** the graph goes in `posts/<slug>/schema.json` as plain JSON (see `schema.md`). The names, URLs and
+numbers in the examples below (Sarah Chen, Example Corp, example.com, word counts, view counts) are placeholders that
+show the shape. Use only values from the post, `brand/profile.md` and what the user supplied: never invent an author,
+job title, credential, `sameAs` profile, logo or date, and leave out a property you don't have even where a table below
+calls it "Yes". Without a named author, the Organization is the author.
 
 ## Contents
 
@@ -59,7 +67,7 @@ and `@type` are required by the JSON-LD spec itself.
 | `dateModified` | Recommended | ISO 8601 | Last content update date |
 | `author` | Recommended | Person | Author entity (use @id reference) |
 | `publisher` | Recommended | Organization | Site/company entity (use @id reference) |
-| `image` | Recommended | ImageObject or URL | Google recommends high-resolution images of at least 50K pixels (width x height) in 16x9, 4x3 and 1x1 ratios; this project's hero is 1200x630 |
+| `image` | Recommended | ImageObject or URL | Google recommends high-resolution images of at least 50K pixels (width x height) in 16x9, 4x3 and 1x1 ratios; find-images saves images at least 800 px wide, so prefer a cover of 1200 px or more |
 | `mainEntityOfPage` | Recommended | WebPage | The page URL |
 | `wordCount` | Recommended | Integer | Total word count of article body |
 | `articleSection` | Recommended | String | Category/topic (e.g., "SEO") |

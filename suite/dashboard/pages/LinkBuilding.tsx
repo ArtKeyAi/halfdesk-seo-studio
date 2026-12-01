@@ -22,6 +22,9 @@ import { Status } from '../components/Status';
 import { Waiting } from '../components/Waiting';
 import { DASH, formatDay, hostOf, num, score, sentence, shortUrl, str, today } from '../components/util';
 
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
+const CELL = { maxWidth: 320 } as const;
+
 const STAGES = [
   { id: 'found', label: 'Found' },
   { id: 'qualified', label: 'Qualified' },
@@ -145,10 +148,10 @@ export function LinkBuilding() {
               setOpen(true);
             }}
             columns={[
-              { key: 'page', title: 'Page', value: (row) => shortUrl(row.fields.url || row.id), render: (row) => <span className="truncate" title={str(row.fields.url) || row.id}>{shortUrl(row.fields.url || row.id)}</span> },
+              { key: 'page', title: 'Page', value: (row) => shortUrl(row.fields.url || row.id), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.url) || row.id}>{shortUrl(row.fields.url || row.id)}</span> },
               { key: 'kind', title: 'Kind', width: '144px', value: (row) => str(row.fields.kind), render: (row) => kindLabel(row.fields.kind) },
               { key: 'dr', title: 'DR', numeric: true, width: '72px', value: (row) => num(row.fields.dr), render: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))) },
-              { key: 'contact', title: 'Contact', value: (row) => str(row.fields.contact), render: (row) => (str(row.fields.contact) ? <span className="truncate" title={str(row.fields.contact)}>{str(row.fields.contactName) || str(row.fields.contact)}</span> : <span className="text-fg-tertiary">{DASH}</span>) },
+              { key: 'contact', title: 'Contact', value: (row) => str(row.fields.contact), render: (row) => (str(row.fields.contact) ? <span className="block truncate" style={CELL} title={str(row.fields.contact)}>{str(row.fields.contactName) || str(row.fields.contact)}</span> : <span className="text-fg-tertiary">{DASH}</span>) },
               { key: 'status', title: 'Status', width: '120px', value: (row) => STAGES.findIndex((entry) => entry.id === row.fields.status), render: (row) => <Status value={row.fields.status} /> },
               { key: 'next', title: 'Follow-up', width: '112px', value: (row) => str(row.fields.nextFollowUp), render: (row) => (str(row.fields.nextFollowUp) ? <span className={str(row.fields.nextFollowUp) <= today() ? 'text-fg' : 'text-fg-secondary'}>{formatDay(row.fields.nextFollowUp, true)}</span> : DASH) },
               { key: 'actions', title: '', sortable: false, sticky: true, width: '176px', render: (row) => <ProspectVerb row={row} /> },
@@ -169,7 +172,7 @@ export function LinkBuilding() {
           onRowClick={openEmail}
           columns={[
             { key: 'subject', title: 'Subject', value: (row) => str(row.fields.subject), render: (row) => <span title={str(row.fields.subject)}>{str(row.fields.subject) || row.id}</span> },
-            { key: 'to', title: 'To', value: (row) => str(row.fields.to), render: (row) => <span className="truncate" title={str(row.fields.to)}>{str(row.fields.to) || DASH}</span> },
+            { key: 'to', title: 'To', value: (row) => str(row.fields.to), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.to)}>{str(row.fields.to) || DASH}</span> },
             { key: 'step', title: 'Step', numeric: true, width: '72px', value: (row) => num(row.fields.step), render: (row) => String(num(row.fields.step) ?? 1) },
             { key: 'status', title: 'Status', width: '112px', value: (row) => str(row.fields.status), render: (row) => <Status value={row.fields.status} /> },
             { key: 'humanScore', title: 'Reads human', numeric: true, width: '120px', value: (row) => num(row.fields.humanScore), render: (row) => score(row.fields.humanScore) },
