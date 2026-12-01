@@ -5,7 +5,8 @@
   "scripts": {
     "validate": "dashagent validate",
     "dev": "dashagent dev",
-    "pack": "dashagent pack"
+    "pack": "dashagent pack",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "dashagent": "C:/Users/Yossuf/Desktop/dashagent/app/packages/cli/out/dashagent-0.1.0.tgz"

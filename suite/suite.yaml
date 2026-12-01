@@ -1,51 +1,532 @@
-# The AI Suite: what Dashagent imports, runs and shows. "npx dashagent docs reference" describes every key.
-# Synthetic: the sample leads in data/ are made up, and nothing here reaches a real service (the send action writes
-# its message to outbox/ instead of sending it).
-name: Seo tpl
-description: Keeps a small sales pipeline. Qualifies new leads, scores them, and drafts follow-ups that wait for your approval.
-version: 0.1.0
+# SEO Studio: the whole organic-growth stack for one site. Keywords and a content calendar, blog posts written end to
+# end, link building with outreach, backlink and Domain Rating tracking, rankings and site health.
+# Every connection is optional: it runs on free sources (autocomplete, Openverse, public pages, a local crawl) and on
+# its own data. What publishes, sends or spends waits at a gate, and its passwords reach only that action.
+name: SEO Studio
+description: Your whole organic growth in one place. Keywords, blog posts that read human, link building, backlink and Domain Rating tracking, rankings and site health.
+version: 1.0.0
+author: Dashagent
+license: Apache-2.0
+
+keys:
+  AHREFS_API_KEY:
+    title: Ahrefs API key
+    description: Free. Unlocks Domain Rating for your site, competitors and prospects. In Ahrefs (a free account works), Account settings, API keys, then Generate. It uses no API units.
+    required: false
+  WORDPRESS_URL:
+    title: WordPress address
+    description: Your WordPress site, such as https://example.com, for publishing posts.
+    required: false
+    secret: false
+  WORDPRESS_USER:
+    title: WordPress user
+    description: The WordPress user that publishes the posts.
+    required: false
+    secret: false
+  WORDPRESS_APP_PASSWORD:
+    title: WordPress application password
+    description: In WordPress, Users, Profile, Application passwords. Only Publish post gets it, after you approve the post.
+    required: false
+  GHOST_URL:
+    title: Ghost address
+    description: Your Ghost site, such as https://example.ghost.io, for publishing posts.
+    required: false
+    secret: false
+  GHOST_ADMIN_API_KEY:
+    title: Ghost Admin API key
+    description: In Ghost, Settings, Integrations, Add custom integration, Admin API key. Only Publish post gets it, after you approve the post.
+    required: false
+  PUBLISH_DIR:
+    title: Publish folder
+    description: A folder on this computer (a static site's content folder or a git repository) where published posts are written as Markdown, when you don't use WordPress or Ghost.
+    required: false
+    secret: false
+  SMTP_HOST:
+    title: Mail server
+    description: Your outgoing mail server, such as smtp.gmail.com, for outreach emails.
+    required: false
+    secret: false
+  SMTP_PORT:
+    title: Mail server port
+    description: Usually 465 (TLS) or 587 (STARTTLS).
+    required: false
+    secret: false
+  SMTP_USER:
+    title: Mail user
+    description: The account you sign in to the mail server with.
+    required: false
+    secret: false
+  SMTP_PASSWORD:
+    title: Mail password
+    description: The mail account's password or app password. Only Send email gets it, after you approve the email.
+    required: false
+  RESEND_API_KEY:
+    title: Resend API key
+    description: Instead of a mail server, Resend's API key. Only Send email gets it, after you approve the email.
+    required: false
+  EMAIL_FROM:
+    title: Send outreach as
+    description: The sender, such as "Sam Lee <sam@example.com>".
+    required: false
+    secret: false
+  DATAFORSEO_LOGIN:
+    title: DataForSEO login
+    description: Optional and paid. For rankings and search volumes. Only Buy SEO data gets it, after you approve the cost.
+    required: false
+  DATAFORSEO_PASSWORD:
+    title: DataForSEO password
+    description: Optional and paid. Only Buy SEO data gets it, after you approve the cost.
+    required: false
+
+domains:
+  - { host: api.ahrefs.com, why: Domain Rating, from Ahrefs' free API. }
+  - { host: suggestqueries.google.com, why: Free keyword ideas from Google's autocomplete. }
+  - { host: duckduckgo.com, why: Free keyword ideas from DuckDuckGo's autocomplete. }
+  - { host: api.openverse.org, why: Free images (CC0, public domain and CC BY) for posts. }
+  - { host: api.resend.com, why: Outreach email, when you use Resend instead of a mail server. }
+  - { host: api.dataforseo.com, why: Optional paid rankings and search volumes. }
+
+mcp:
+  gsc:
+    title: Google Search Console
+    why: Optional. Free rankings, clicks and queries for your own site. Link any Search Console MCP server.
+    required: false
+
+requirements:
+  notes: Runs on free sources and its own data. Connect Ahrefs (free) for Domain Rating, and WordPress, Ghost or a folder to publish.
+
+parameters:
+  tone:
+    type: choice
+    title: Tone
+    description: How the posts and emails sound.
+    options: [plain-spoken, expert, friendly, playful]
+    default: plain-spoken
+  postLength:
+    type: choice
+    title: Post length
+    description: Short is about 900 words, standard about 1,500, long about 2,500.
+    options: [short, standard, long]
+    default: standard
+  postsPerWeek:
+    type: number
+    title: Posts a week
+    description: How many posts Plan calendar schedules each week.
+    default: 2
+  humanBar:
+    type: number
+    title: Reads-human bar
+    description: The lowest reads-human score (0 to 100) a post or email needs before it can be published or sent.
+    default: 75
+  senderName:
+    type: text
+    title: Your name on outreach
+    description: The first name outreach emails are signed with.
 
 collections:
-  leads:
-    title: Leads
-    description: One row per company you're talking to.
-    key: company
+  domains:
+    title: Domains
+    description: Your site, your competitors and the sites you want links from, with their Domain Rating.
+    key: domain
     fields:
-      company: { type: text, title: Company, required: true }
-      contact: { type: text, title: Contact }
-      stage: { type: choice, title: Stage, options: [new, qualified, contacted, won, lost], default: new }
-      value: { type: number, title: Deal value (USD) }
-      score: { type: number, title: Score }
-      notes: { type: longText, title: Notes }
+      domain: { type: text, title: Domain, required: true }
+      role: { type: choice, title: Role, options: [mine, competitor, prospect], default: competitor }
+      name: { type: text, title: Name }
+      dr: { type: number, title: Domain Rating }
+      checkedAt: { type: text, title: Checked }
+      note: { type: text, title: Note }
+  keywords:
+    title: Keywords
+    description: Searches worth ranking for, grouped into topic clusters.
+    key: term
+    fields:
+      term: { type: text, title: Keyword, required: true }
+      cluster: { type: text, title: Cluster }
+      intent: { type: choice, title: Intent, options: [informational, commercial, transactional, navigational], default: informational }
+      volume: { type: number, title: Searches a month }
+      difficulty: { type: number, title: Difficulty }
+      source: { type: choice, title: Source, options: [autocomplete, questions, competitor, search-console, dataforseo, manual], default: manual }
+      status: { type: choice, title: Status, options: [new, planned, brief, writing, published, skipped], default: new }
+      post: { type: text, title: Post }
+      priority: { type: choice, title: Priority, options: [high, medium, low], default: medium }
+  posts:
+    title: Posts
+    description: Every blog post, from planned to published.
+    key: slug
+    fields:
+      slug: { type: text, title: Slug, required: true }
+      title: { type: text, title: Title }
+      keyword: { type: text, title: Keyword }
+      cluster: { type: text, title: Cluster }
+      status: { type: choice, title: Status, options: [planned, brief, drafting, editing, review, published], default: planned }
+      planned: { type: text, title: Planned for }
+      publishedAt: { type: text, title: Published }
+      url: { type: text, title: Address }
+      words: { type: number, title: Words }
+      seoScore: { type: number, title: SEO score }
+      humanScore: { type: number, title: Reads human }
+      target: { type: choice, title: Publish to, options: [wordpress, ghost, folder], default: folder }
+  prospects:
+    title: Link prospects
+    description: Pages that could link to you, from found to won.
+    key: url
+    fields:
+      url: { type: text, title: Page, required: true }
+      domain: { type: text, title: Site }
+      kind: { type: choice, title: Kind, options: [guest post, resource page, broken link, unlinked mention, competitor gap, digital pr], default: resource page }
+      dr: { type: number, title: Domain Rating }
+      contact: { type: text, title: Email }
+      contactName: { type: text, title: Contact }
+      contactPage: { type: text, title: Contact page }
+      status: { type: choice, title: Status, options: [found, qualified, contacted, replied, won, lost], default: found }
+      step: { type: number, title: Emails sent }
+      nextFollowUp: { type: text, title: Next follow-up }
+      target: { type: text, title: Your page }
+      note: { type: longText, title: Note }
+  outreach:
+    title: Outreach emails
+    description: Each email of each sequence, drafted, approved and sent.
+    key: id
+    fields:
+      id: { type: text, title: Email, required: true }
+      prospect: { type: text, title: Prospect page }
+      to: { type: text, title: To }
+      subject: { type: text, title: Subject }
+      step: { type: number, title: Step }
+      status: { type: choice, title: Status, options: [draft, sent, replied, bounced, stopped], default: draft }
+      humanScore: { type: number, title: Reads human }
+      sendAfter: { type: text, title: Send after }
+      sentAt: { type: text, title: Sent }
+      file: { type: text, title: File }
+  backlinks:
+    title: Backlinks
+    description: Links you won, checked live or lost on a schedule.
+    key: url
+    fields:
+      url: { type: text, title: Linking page, required: true }
+      domain: { type: text, title: Site }
+      target: { type: text, title: Links to }
+      anchor: { type: text, title: Anchor text }
+      rel: { type: choice, title: Link type, options: [follow, nofollow, ugc, sponsored], default: follow }
+      status: { type: choice, title: Status, options: [pending, live, changed, lost], default: pending }
+      dr: { type: number, title: Domain Rating }
+      firstSeen: { type: text, title: First seen }
+      checkedAt: { type: text, title: Checked }
+      source: { type: choice, title: Source, options: [outreach, found, manual], default: manual }
+      note: { type: text, title: Note }
+  rankings:
+    title: Rankings
+    description: Where your pages rank for the keywords you track.
+    key: keyword
+    fields:
+      keyword: { type: text, title: Keyword, required: true }
+      position: { type: number, title: Position }
+      previous: { type: number, title: Previous }
+      best: { type: number, title: Best }
+      url: { type: text, title: Ranking page }
+      clicks: { type: number, title: Clicks (28 days) }
+      source: { type: choice, title: Source, options: [search-console, dataforseo, manual], default: manual }
+      checkedAt: { type: text, title: Checked }
+  audits:
+    title: Site audits
+    description: One row per audit of your site.
+    key: id
+    fields:
+      id: { type: text, title: Audit, required: true }
+      pages: { type: number, title: Pages }
+      errors: { type: number, title: Errors }
+      warnings: { type: number, title: Warnings }
+      notices: { type: number, title: Notices }
+      score: { type: number, title: Health score }
+      finishedAt: { type: text, title: Finished }
+      report: { type: text, title: Report }
+  issues:
+    title: Site issues
+    description: What the audits found, by check and page.
+    key: id
+    fields:
+      id: { type: text, title: Issue, required: true }
+      check: { type: text, title: Check }
+      severity: { type: choice, title: Severity, options: [error, warning, notice], default: warning }
+      url: { type: text, title: Page }
+      detail: { type: text, title: Detail }
+      status: { type: choice, title: Status, options: [open, fixed, ignored], default: open }
+      firstSeen: { type: text, title: First seen }
+      lastSeen: { type: text, title: Last seen }
+
+bundles:
+  posts:
+    title: Posts
+    description: One folder per post, from its brief to the published text.
+    path: posts/{slug}
+    primary: post.md
+    collection: posts
+    parts:
+      - { file: brief.md, title: Brief, by: strategist }
+      - { file: outline.md, title: Outline, by: writer }
+      - { file: draft.md, title: Draft, by: writer }
+      - { file: post.md, title: Post, by: humanizer }
+      - { file: checks/seo.json, title: SEO check }
+      - { file: checks/human.json, title: Reads-human check }
+      - { file: images/*, title: Images, optional: true }
+
+outputs: [brand/**, pitches/**, reports/**, audits/**]
 
 actions:
-  # Quick: runs at once, inline, and shows its result under the button. A quick action can't be gated.
-  score-leads:
-    title: Score leads
-    description: Scores every open lead from its stage and deal value, and saves the score on the lead.
-    run: scripts/score-leads.mjs
+  check-dr:
+    title: Check DR
+    description: Domain Rating from Ahrefs' free API for your site, competitors and link prospects (or one domain). Free, no API units.
+    run: scripts/check-dr.mjs
+    args: ['{{inputs.domain}}']
+    inputs:
+      domain: { type: text, title: Domain, description: One domain only. Leave empty for every tracked domain. }
+    timeout: 600
+  check-links:
+    title: Check links
+    description: Opens every page that links to you and records whether the link is live, changed or lost, with its anchor text and link type.
+    run: scripts/check-links.mjs
+    timeout: 900
+  audit-site:
+    title: Audit site
+    description: Crawls your site and checks status codes, redirects, titles, descriptions, headings, canonicals, broken links, images and the sitemap.
+    run: scripts/audit-site.mjs
+    args: ['{{inputs.pages}}']
+    inputs:
+      pages: { type: number, title: Pages to crawl, default: 200 }
+    timeout: 1800
+  keyword-ideas:
+    title: Find keyword ideas
+    description: Free keyword ideas for a seed from Google's and DuckDuckGo's autocomplete, with questions. Adds each new one to Keywords.
+    run: scripts/keyword-ideas.mjs
+    args: ['{{inputs.seed}}']
+    inputs:
+      seed: { type: text, title: Seed keyword, required: true }
+    timeout: 300
+  competitor-pages:
+    title: Read competitor's pages
+    description: Lists a competitor's pages and titles from its sitemap, for a gap analysis.
+    run: scripts/competitor-pages.mjs
+    args: ['{{inputs.domain}}']
+    inputs:
+      domain: { type: text, title: Competitor, required: true }
+    timeout: 600
+  check-post:
+    title: Check post
+    description: Scores a post's on-page SEO and how human it reads, and saves both checks with every finding.
+    run: scripts/check-post.mjs
+    args: ['{{inputs.slug}}']
+    inputs:
+      slug: { type: text, title: Post, required: true }
+    timeout: 120
+  check-text:
+    title: Check text
+    description: How human a text reads, from 0 to 100, with each AI tell it found.
+    run: scripts/check-text.mjs
+    args: ['{{inputs.file}}']
+    inputs:
+      file: { type: text, title: File, required: true }
     quick: true
     timeout: 60
-  # Gated: waits for your approval before it runs, every time.
-  send-follow-up:
-    title: Send follow-up
-    description: Writes a follow-up to the lead and marks the lead contacted.
-    run: scripts/send-follow-up.mjs
-    args: ['{{inputs.company}}']
+  find-contacts:
+    title: Find contact
+    description: Reads a prospect's page and its contact, about and write-for-us pages for an email, a contact form and the author.
+    run: scripts/find-contacts.mjs
+    args: ['{{inputs.url}}']
     inputs:
-      company: { type: text, title: Company, required: true }
-    gate: { kind: send, label: Send the follow-up to the lead }
-    timeout: 60
+      url: { type: text, title: Page, required: true }
+    timeout: 120
+  find-broken-links:
+    title: Find broken links
+    description: Checks every outbound link on a resource page and lists the dead ones you could offer to replace.
+    run: scripts/find-broken-links.mjs
+    args: ['{{inputs.url}}']
+    inputs:
+      url: { type: text, title: Resource page, required: true }
+    timeout: 600
+  find-images:
+    title: Find images
+    description: Free images for a post from Openverse (CC0, public domain or CC BY), saved with their credit.
+    run: scripts/find-images.mjs
+    args: ['{{inputs.slug}}', '{{inputs.query}}']
+    inputs:
+      slug: { type: text, title: Post, required: true }
+      query: { type: text, title: Search for, required: true }
+    timeout: 300
+  check-connections:
+    title: Check connections
+    description: Which connections are set up. It sees names and addresses, never a password.
+    run: scripts/check-connections.mjs
+    quick: true
+    timeout: 30
+  publish-post:
+    title: Publish post
+    description: Publishes a post to WordPress, Ghost or your publish folder. It refuses a post under the reads-human bar or with SEO errors.
+    run: scripts/publish-post.mjs
+    args: ['{{inputs.slug}}']
+    inputs:
+      slug: { type: text, title: Post, required: true }
+    gate: { kind: publish, label: Publish the post on your site }
+    keys: [WORDPRESS_APP_PASSWORD, GHOST_ADMIN_API_KEY]
+    timeout: 120
+  send-email:
+    title: Send email
+    description: Sends one outreach email by your mail server or Resend. It refuses an email under the reads-human bar.
+    run: scripts/send-email.mjs
+    args: ['{{inputs.id}}']
+    inputs:
+      id: { type: text, title: Email, required: true }
+    gate: { kind: send, label: Send the outreach email }
+    keys: [SMTP_PASSWORD, RESEND_API_KEY]
+    timeout: 120
+  buy-data:
+    title: Buy SEO data
+    description: Rankings (up to 25 keywords) or search volumes (up to 1,000 keywords) from DataForSEO. At most $0.15 a run.
+    run: scripts/buy-data.mjs
+    args: ['{{inputs.task}}']
+    inputs:
+      task: { type: choice, title: Data, options: [rankings, volumes], default: rankings, required: true }
+    gate: { kind: money, label: Buy rankings or search volumes from DataForSEO, cost: { amount: 0.15, currency: USD, per: run at most } }
+    keys: [DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD]
+    timeout: 300
 
 workflows:
-  # A saved task: the orchestrator follows these instructions. The default run is AGENTS.md, the SOP.
-  qualify:
-    title: Qualify new leads
-    description: Reads each new lead, notes whether it fits, and moves it to qualified or lost. Then scores them.
+  onboard:
+    title: Set up my site
+    description: Reads your homepage, completes your profile, and runs the first checks.
+    inputs:
+      domain: { type: text, title: Your site, required: true }
     instructions: >-
-      For each lead in the leads collection whose stage is new, write one line in its notes on whether it fits (a
-      named contact and a deal value of at least 5,000 USD), and set its stage to qualified or lost. Then run the
-      score-leads action.
+      Have the strategist read the homepage of the domain and complete brand/profile.md (keep everything the user
+      wrote; add only what the site itself says, and mark nothing as fact that the site doesn't state). Then run the
+      check-dr action, the audit-site action with pages 50, and the keyword-ideas action with the profile's main
+      product or service as the seed. Finish with one line on what the first checks found.
+    agents: [strategist]
+    tier: fast
+  find-keywords:
+    title: Find keywords
+    description: Free keyword ideas for a seed, clustered, with intent and difficulty, added to Keywords.
+    inputs:
+      seed: { type: text, title: Seed keyword, required: true }
+    instructions: >-
+      Run the keyword-ideas action with the seed. Then have the strategist use the keyword-research and topic-clusters
+      skills on the new keywords: drop the irrelevant ones (status skipped), set each one's cluster, intent, priority
+      and a difficulty estimate, and add any question keywords worth a post. Keep the keywords collection current.
+    agents: [strategist]
+  plan-calendar:
+    title: Plan calendar
+    description: Picks the next keywords to write about and schedules posts by your posts-a-week setting.
+    inputs:
+      weeks: { type: number, title: Weeks to plan, default: 4 }
+    instructions: >-
+      Have the strategist plan posts for the number of weeks in the inputs, at the posts-a-week preference. Pick
+      keywords with status new by priority, one post per keyword, covering each cluster's pillar first. Add each one
+      to the posts collection with status planned, its title, keyword, cluster and planned date (YYYY-MM-DD, weekdays
+      only), and set the keyword's status to planned and its post to the slug.
+    agents: [strategist]
+  write-brief:
+    title: Write brief
+    description: Studies what ranks for a keyword and writes the post's brief.
+    inputs:
+      keyword: { type: text, title: Keyword, required: true }
+      slug: { type: text, title: Slug, description: The post's slug. Made from the keyword when empty. }
+    instructions: >-
+      Have the strategist use the content-brief skill for the keyword: study the current search results with web
+      search, then write posts/<slug>/brief.md. Make sure the posts collection has the post (status brief) and set the
+      keyword's status to brief.
+    agents: [strategist]
+  write-post:
+    title: Write post
+    description: Brief, outline, draft, the reads-human pass, the SEO check and images, then it waits for you to publish.
+    inputs:
+      slug: { type: text, title: Slug, required: true }
+      keyword: { type: text, title: Keyword }
+    instructions: >-
+      Write the post in posts/<slug>/, skipping parts that already exist. 1. If brief.md is missing, the strategist
+      writes it (content-brief skill). 2. The writer writes outline.md, then draft.md (blog-writing skill). 3. The
+      humanizer turns the draft into post.md (humanizer skill). 4. The seo-editor finishes post.md's front matter,
+      headings, internal links, schema and alt text (on-page-seo skill), runs find-images when the post has no images,
+      and runs check-post. 5. While check-post reports SEO errors or a reads-human score under the bar, hand post.md
+      back to the humanizer or the seo-editor with the findings, at most three rounds. Keep the post's row current
+      (status drafting, editing, review). 6. Run publish-post for the slug: it waits for the user's approval.
+    agents: [strategist, writer, humanizer, seo-editor]
+    maxTurns: 30
+  refresh-post:
+    title: Refresh post
+    description: Brings an older post up to date against today's search results, then the same checks and approval.
+    inputs:
+      slug: { type: text, title: Slug, required: true }
+    instructions: >-
+      Have the strategist compare posts/<slug>/post.md with what ranks today and list what is missing or out of date.
+      Have the writer update post.md (keeping what still works), the humanizer re-check it, and the seo-editor run
+      check-post until it passes. Then run publish-post for the slug, which waits for the user's approval.
+    agents: [strategist, writer, humanizer, seo-editor]
+  find-prospects:
+    title: Find prospects
+    description: Finds pages that could link to you, of one kind, with contacts and Domain Rating.
+    inputs:
+      kind: { type: choice, title: Kind, options: [guest post, resource page, broken link, unlinked mention, competitor gap, digital pr], default: resource page, required: true }
+      topic: { type: text, title: Topic, description: What the pages should be about. Your profile's main topic when empty. }
+    instructions: >-
+      Have the prospector use the link-prospecting skill to find up to ten new pages of the kind in the inputs about
+      the topic, and add each to the prospects collection (status found) with the page of ours it should link to.
+      For each, run find-contacts, and find-broken-links for resource pages and broken-link prospects. Then run
+      check-dr, and set prospects with a contact and a Domain Rating of at least 20 to qualified.
+    agents: [prospector]
+  pitch:
+    title: Write pitch
+    description: A personal three-email sequence for a prospect, checked to read human. The first email waits for you to send it.
+    inputs:
+      url: { type: text, title: Prospect page, required: true }
+    instructions: >-
+      Have the outreach-writer use the outreach skill to write a three-step sequence for the prospect in
+      pitches/<id>-<step>.md (id: the prospect's domain and page, as a short slug), with to, subject, step and
+      sendAfter (step 1 today, step 2 four days later, step 3 ten days later) in each file's front matter, and add each
+      one to the outreach collection with status draft. Have the humanizer check each email with check-text and revise
+      until it passes the bar. Then run send-email for step 1: it waits for the user's approval.
+    agents: [outreach-writer, humanizer]
+  follow-ups:
+    title: Send follow-ups
+    description: Sends the follow-up emails that are due, each after your approval. A reply stops a sequence.
+    instructions: >-
+      For each outreach row with status draft and step above 1 whose sendAfter is today or earlier: if its prospect's
+      status is replied, won or lost, set the email's status to stopped. Otherwise run send-email for it, which waits
+      for the user's approval.
+  competitor-gap:
+    title: Find content gaps
+    description: Compares a competitor's pages with your keywords and posts, and adds the gaps to Keywords.
+    inputs:
+      competitor: { type: text, title: Competitor, required: true }
+    instructions: >-
+      Run competitor-pages for the competitor. Have the strategist compare its pages with the keywords and posts
+      collections and add each topic we don't cover yet to keywords (source competitor, status new), with a cluster.
+      Write the comparison to reports/gaps/<competitor>.md.
+    agents: [strategist]
+  import-search-console:
+    title: Import from Search Console
+    description: Your queries, clicks and positions from Search Console, into Rankings and Keywords.
+    instructions: >-
+      With the gsc MCP server, read the last 28 days of queries for the site in brand/profile.md. Update the rankings
+      collection (source search-console) with each tracked keyword's position, clicks and page, keeping previous and
+      best. Add queries with at least 10 impressions that aren't keywords yet to keywords (source search-console).
+      If the gsc server isn't linked, say so in one line and stop.
+    agents: [analyst]
+  fix-plan:
+    title: Plan fixes
+    description: Turns the open site issues into a fix list, most important first.
+    instructions: >-
+      Have the analyst read the open rows of the issues collection and write reports/fix-plan-<date>.md: the fixes in
+      order of impact, each with the pages it affects and how to fix it in plain words.
+    agents: [analyst]
+  monthly-report:
+    title: Write monthly report
+    description: Domain Rating, links won and lost, posts, rankings and site health for a month.
+    inputs:
+      month: { type: text, title: Month, description: YYYY-MM. The last full month when empty. }
+    instructions: >-
+      Have the analyst use the seo-reporting skill to write reports/<month>.md from the collections and their history.
+      Every Domain Rating in it carries "Domain Rating by Ahrefs" with a link to https://ahrefs.com/.
+    agents: [analyst]
 
-# Files the actions write: not part of the package, like data/.
-outputs: [outbox/**]
+outcomes:
+  replied: { type: toggle, title: Got a reply }
+  won: { type: toggle, title: Won the link }

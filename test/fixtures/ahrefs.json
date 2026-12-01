@@ -1,0 +1,9 @@
+[
+  { "_note": "Built from Ahrefs' docs (docs.ahrefs.com, Domain rating free) and a shared lesson's live 200, not recorded with a real key.", "match": "__never__", "status": 0 },
+  { "match": "target=northwind-coffee.com&", "status": 200, "headers": { "content-type": "application/json" }, "body": { "domain_rating": { "domain_rating": 34.0, "license": "http://ahrefs.com/legal/domain-rating-license" } } },
+  { "match": "target=beanbox.com&", "status": 200, "headers": { "content-type": "application/json" }, "body": { "domain_rating": { "domain_rating": 61.5, "license": "http://ahrefs.com/legal/domain-rating-license" } } },
+  { "match": "target=newcafe.example&", "status": 200, "headers": { "content-type": "application/json" }, "body": { "domain_rating": { "domain_rating": null, "license": "http://ahrefs.com/legal/domain-rating-license" } } },
+  { "match": "target=flatform.com&", "status": 200, "headers": { "content-type": "application/json" }, "body": { "domain_rating": 12.3, "license": "http://ahrefs.com/legal/domain-rating-license" } },
+  { "match": "target=homebarista.com&", "status": 500, "body": "Internal Server Error" },
+  { "match": "target=badkey.com&", "status": 403, "headers": { "content-type": "application/json" }, "body": { "error": "Invalid API key" } }
+]
