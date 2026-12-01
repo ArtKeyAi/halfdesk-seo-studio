@@ -183,7 +183,29 @@ secret), `SMTP_PASSWORD`, `RESEND_API_KEY`; `DATAFORSEO_LOGIN`, `DATAFORSEO_PASS
 
 ## Sources (licences checked)
 
-*Filled in from the GitHub research; every copy is in `THIRD_PARTY.md`.*
+*From the GitHub research of 2026-12-01. Licences verified with `gh api …/license` and the LICENSE text; clones in
+`..\_sources\seo-studio\` (shallow, never run). Every copy goes into `THIRD_PARTY.md` with its notice in
+`third_party/<repo>/LICENSE`.*
+
+### "Reads human"
+
+| Source | Licence, commit | What we copy | Into | Care |
+|---|---|---|---|---|
+| [blader/humanizer](https://github.com/blader/humanizer) (75.8k ★) | MIT, © 2025 Siqi Chen, `a32f244` | `SKILL.md` v4: 26 patterns in 6 groups, the 4-step method (mark, draft, check no fact changed, final), voice matching, "when not to act" | `skills/humanizer/SKILL.md` | It paraphrases Wikipedia's CC BY-SA "Signs of AI writing": the example sentences at lines 258, 270, 276, 306, 318, 330, 348 are Wikipedia's words and are replaced with our own. Its "add a specific detail you know to be true" is replaced with "only from `brand/experience.md` or the brief's sources". README not copied |
+| [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) (19.4k ★) | MIT, © 2025 Hardik Pandya, `8da1f03` | `SKILL.md` (8 rules, quick checks, 5-part score), `references/{phrases,structures,examples}.md` | `skills/humanizer/references/` (the short form for emails and pitches) | Softened: em dashes, adverbs and passive voice are limited, not banned |
+| [tbhb/vale-ai-tells](https://github.com/tbhb/vale-ai-tells) (149 ★) | MIT, © 2025-2026 Tony Burns, `51f646e` | Tokens and patterns of 17 rules (OverusedVocabulary, OverusedVocabularyVerbs, OpeningCliches, ConclusionMarkers, ClosingPleasantries, SycophancyMarkers, HedgingPhrases, StackedHedges, PromotionalPuffery, VagueAttributions, ContrastiveFormulas, ContrastiveNegation, FillerPhrases, Metacommentary, UrgencyInflation, VerbTricolon, EmDashUsage) | `rules/ai-tells.json` | Regexes ported to JS (inline `(?i)` and lookaheads); en dashes in number ranges not flagged; developer-doc rules skipped |
+| [eric-tramel/slop-guard](https://github.com/eric-tramel/slop-guard) (172 ★) | MIT, © 2026 Eric W. Tramel, `7ef2113` | Word lists (`rules/word/slop_word.py`), phrase, contrast-pair, tone, weasel and AI-disclosure rules, rhythm (std/mean < 0.3 over ≥ 5 sentences), em-dash density (> 1 per 150 words), penalty weights (`rules/assets/default.jsonl`) | `rules/ai-tells.json`, `scripts/lib/humanlint.mjs` (ported from Python) | Lists merged and de-duplicated with vale-ai-tells' |
+| [cgiffard/TextStatistics.js](https://github.com/cgiffard/TextStatistics.js) (194 ★) | MIT, © 2013 Christopher Giffard (a port of DaveChild/Text-Statistics, BSD-2-Clause, © 2014 Dave Child), `0a7e31c` | `index.js`: Flesch reading ease, Flesch-Kincaid, Gunning Fog, SMOG, syllables | `scripts/lib/readability.mjs` (ESM) | Both notices kept |
+
+Not copied: detector-evasion rewriters (numen-tech/slopornot, johnakande/AI-Humanizer-Skill, lynote-ai/humanize-text:
+out of scope), AGPL (illien-dev/quiron, peakoss/anti-slop, alexgreensh/attention-span), CC BY-SA
+(badmuriss/unslop, jobieri/menschlich-skill), CC BY (gencharitaci/humanize-skills), no licence
+(sam-paech/auto-antislop, realrossmanngroup/no_ai_slop_writing_rules, crabin/paper-humanizer-skill), custom
+(Turnitout-Humanizer).
+
+### SEO skills and scripts
+
+*Filled in from the second research report.*
 
 ## Tasks
 
