@@ -43,3 +43,15 @@
 15. **`check-connections` sees only unreserved keys.** Reserved passwords and tokens reach only their gated action, so
     the check reports each connection by its unreserved partner (address, user, sender) and says the secret is checked
     when it's used.
+16. **The reads-human bar is 86**, from calibration on 12 human texts (pre-2021 posts, essays and outreach emails) and
+    8 unedited model texts (`test/calibration.md`). Pattern deductions are counted per 600 words, and four noisy
+    pattern groups (pronoun tricolons, bare "of course"/"absolutely"/"certainly", spaced en dashes, ", no …") were
+    dropped after they fired on human prose.
+17. **Library and vendored code live in `lib/` and `vendor/`, not `scripts/`.** The importer lists every file under
+    `scripts/` as a script; keeping only the 14 actions there makes the import review show 14 scripts, not 61.
+18. **No `<form>` in the dashboard.** The app's frame blocks form submissions (no `allow-forms`); inputs use a button
+    and an Enter handler. Recorded in `SUITE-RULES.md` for every suite.
+19. **Schedules target actions directly** since the kit fix (`5566454`); the one-step workflows are gone. Only
+    `follow-ups` is a scheduled workflow, because it needs judgement.
+20. **The licence notices travel inside the `.dsuite`.** `tools/pack.mjs` copies `THIRD_PARTY.md` and `third_party/`
+    into `suite/` before `dashagent pack`; the masters stay at the top, as the rules say.
