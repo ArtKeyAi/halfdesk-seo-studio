@@ -1,5 +1,6 @@
 import {
   Button,
+  deleteFile,
   DocumentView,
   LoadingButton,
   Notice,
@@ -68,6 +69,7 @@ function BrandDoc({ path, empty }: { path: string; empty: string }) {
             loading={busy}
             onClick={() => {
               setBusy(true);
+              setProblem(null);
               writeFile({ path, text: draft })
                 .then(() => setDraft(null))
                 .catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)))
@@ -76,7 +78,13 @@ function BrandDoc({ path, empty }: { path: string; empty: string }) {
           >
             Save
           </LoadingButton>
-          <Button variant="ghost" onClick={() => setDraft(null)}>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setDraft(null);
+              setProblem(null);
+            }}
+          >
             Cancel
           </Button>
         </div>
@@ -102,10 +110,17 @@ function CheckText() {
     setBusy(true);
     setProblem(null);
     try {
-      // The check runs on a file: actions get their inputs as arguments, and a whole post is too long for one.
-      const path = kind === 'email' ? 'pitches/.check-text.md' : 'data/check-text.md';
+      // The check runs on a file: actions get their inputs as arguments, and a whole post is too long for one. The file
+      // is gone again before the app records the dashboard's writes (a minute after the last one), so a check leaves
+      // nothing in History.
+      const path = kind === 'email' ? 'pitches/.check-text.md' : 'data/.check-text.md';
       await writeFile({ path, text });
-      const answer = await runAction('check-text', { file: path });
+      let answer: Awaited<ReturnType<typeof runAction>>;
+      try {
+        answer = await runAction('check-text', { file: path });
+      } finally {
+        await deleteFile({ path }).catch(() => undefined);
+      }
       if (answer.kind === 'quick' && answer.ok && answer.output && typeof answer.output === 'object') setResult(answer.output as HumanCheck);
       else setProblem(answer.kind === 'quick' ? (answer.error ?? answer.summary ?? "The check didn't answer.") : "The check didn't answer.");
     } catch (error) {
@@ -117,7 +132,7 @@ function CheckText() {
   return (
     <Section title="Check text" description="Paste any text to see how human it reads and what gives it away, line by line. Posts and emails are checked the same way before they go out.">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="flex flex-col gap-3">
+        <div className="sticky flex flex-col gap-3 self-start" style={{ top: 16 }}>
           <Textarea value={text} onChange={(event) => setText(event.target.value)} rows={12} placeholder="Paste a draft, an email or a pitch." aria-label="Text to check" />
           <div className="flex items-center gap-2">
             <Button variant={kind === 'email' ? 'secondary' : 'ghost'} size="sm" onClick={() => setKind('email')} aria-pressed={kind === 'email'}>

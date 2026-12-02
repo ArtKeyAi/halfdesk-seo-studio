@@ -13,13 +13,14 @@ import {
   startRun,
   upsertRecord,
   useActiveRuns,
+  useRuns,
   usePages,
   writeFile,
   writeJsonFile,
   type RunInfo,
 } from '@halfdesk/dashboard';
 import { useEffect, useState, type ReactNode } from 'react';
-import { domainOf } from './util';
+import { domainOf, onEnter } from './util';
 
 export interface OnboardingState {
   step: number;
@@ -121,7 +122,8 @@ function SiteStep({ state, onDone }: { state: OnboardingState | null; onDone: (d
       const lines = [`domain: ${domain}`, name.trim() && `name: ${yamlText(name)}`, offer.trim() && `offer: ${yamlText(offer)}`, audience.trim() && `audience: ${yamlText(audience)}`, location.trim() && `location: ${yamlText(location)}`, seed.trim() && `topic: ${yamlText(seed)}`].filter(Boolean);
       await writeFile({
         path: 'brand/profile.md',
-        text: `---\n${lines.join('\n')}\n---\n\n# ${name.trim() || domain}\n\n${offer.trim() ? `${offer.trim()}\n\n` : ''}${audience.trim() ? `## Who we write for\n\n${audience.trim()}\n` : ''}`,
+        // The fields hold what was typed; the body is left for the strategist, so Voice doesn't show it twice.
+        text: `---\n${lines.join('\n')}\n---\n\n# ${name.trim() || domain}\n`,
       });
       await upsertRecord({ collection: 'domains', id: domain, fields: { domain, role: 'mine', ...(name.trim() ? { name: name.trim() } : {}) } });
       onDone(domain, seed.trim());
@@ -132,15 +134,19 @@ function SiteStep({ state, onDone }: { state: OnboardingState | null; onDone: (d
     }
   };
   return (
-    // No <form>: the app's dashboard frame is sandboxed without allow-forms, so a submit never fires there.
-    <div className="flex flex-col gap-4" onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); void submit(); } }}>
+    <div className="flex flex-col gap-4" onKeyDown={onEnter(() => void submit())}>
       <div className="flex flex-col gap-1">
         <h2 className="text-title-sm">Your site</h2>
         <p className="text-body text-fg-secondary">Only the address is needed. The rest helps the writers sound like you; you can change it later on Voice.</p>
       </div>
       <Field id="site" label="Site address" error={problem}>
-        <Input id="site" value={site} onChange={(event) => setSite(event.target.value)} placeholder="example.com" autoFocus />
+        <Input id="site" value={site} onChange={(event) => setSite(event.target.value)} placeholder="example.com" autoFocus invalid={Boolean(problem)} aria-required />
       </Field>
+      {problem && (
+        <span role="alert" className="sr-only">
+          {problem}
+        </span>
+      )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field id="name" label="Business name">
           <Input id="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Northwind Coffee Roasters" />
@@ -180,6 +186,7 @@ function CompetitorsStep({ onBack, onDone }: { onBack: () => void; onDone: () =>
       return;
     }
     setBusy(true);
+    setProblem(null);
     try {
       for (const domain of domains) await upsertRecord({ collection: 'domains', id: domain, fields: { domain, role: 'competitor' } });
       onDone();
@@ -190,14 +197,14 @@ function CompetitorsStep({ onBack, onDone }: { onBack: () => void; onDone: () =>
     }
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4" onKeyDown={onEnter(() => void submit())}>
       <div className="flex flex-col gap-1">
         <h2 className="text-title-sm">Competitors</h2>
         <p className="text-body text-fg-secondary">Sites that rank for what you sell. Their Domain Rating is tracked beside yours, and their pages show your content gaps.</p>
       </div>
       {values.map((value, index) => (
         <Field key={index} id={`competitor-${index}`} label={`Competitor ${index + 1}`}>
-          <Input id={`competitor-${index}`} value={value} onChange={(event) => setValues(values.map((old, at) => (at === index ? event.target.value : old)))} placeholder="competitor.com" />
+          <Input id={`competitor-${index}`} invalid={Boolean(value.trim()) && !domainOf(value)} value={value} onChange={(event) => setValues(values.map((old, at) => (at === index ? event.target.value : old)))} placeholder="competitor.com" />
         </Field>
       ))}
       {values.length < 5 && (
@@ -227,6 +234,7 @@ function VoiceStep({ onBack, onDone }: { onBack: () => void; onDone: () => void 
   const [problem, setProblem] = useState<string | null>(null);
   const submit = async () => {
     setBusy(true);
+    setProblem(null);
     try {
       const words = never.split(/[,\n]/).map((word) => word.trim()).filter(Boolean);
       await writeFile({
@@ -252,7 +260,7 @@ function VoiceStep({ onBack, onDone }: { onBack: () => void; onDone: () => void 
     }
   };
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3" onKeyDown={onEnter(() => void submit())}>
       <div className="flex flex-col gap-1">
         <h2 className="text-title-sm">Your voice</h2>
         <p className="text-body text-fg-secondary">
@@ -263,13 +271,13 @@ function VoiceStep({ onBack, onDone }: { onBack: () => void; onDone: () => void 
         <Segmented value={tone} onValueChange={setTone} options={TONES.map((option) => ({ value: option.value, label: option.label }))} aria-label="Tone" />
       </Field>
       <Field id="friend" label="How you'd describe the business to a friend">
-        <Textarea id="friend" value={friend} onChange={(event) => setFriend(event.target.value)} rows={3} placeholder="A two-person roastery in an old mill. We roast three days a week, mostly light roasts for filter." />
+        <Textarea id="friend" value={friend} onChange={(event) => setFriend(event.target.value)} rows={2} placeholder="A two-person roastery in an old mill. We roast three days a week, mostly light roasts for filter." />
       </Field>
       <Field id="never" label="Words you never use" hint="Separate them with commas.">
         <Input id="never" value={never} onChange={(event) => setNever(event.target.value)} placeholder="elevate, game-changer, artisanal" />
       </Field>
       <Field id="known" label="Things only you know" hint="Your own tests, numbers, stories and opinions, one per line. The strongest posts are built on these.">
-        <Textarea id="known" value={known} onChange={(event) => setKnown(event.target.value)} rows={4} placeholder="We tested three cold brew ratios at the market for a month; 1:8 won 31 of 52 votes." />
+        <Textarea id="known" value={known} onChange={(event) => setKnown(event.target.value)} rows={2} placeholder="We tested three cold brew ratios at the market for a month; 1:8 won 31 of 52 votes." />
       </Field>
       {problem && <Notice tone="failed">{problem}</Notice>}
       <Footer onBack={onBack}>
@@ -299,7 +307,8 @@ const FIRST_CHECKS = [
 
 function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingState | null; onBack: () => void; onStarted: (started: string[]) => void; onDone: () => void }) {
   const { go } = usePages();
-  const runs = useActiveRuns().data ?? [];
+  const active = useActiveRuns().data ?? [];
+  const recent = useRuns({ limit: 20 }).data ?? [];
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [connections, setConnections] = useState<Connection[] | null>(null);
@@ -334,7 +343,8 @@ function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingSta
     setBusy(false);
   };
 
-  const stateOf = (id: string): RunInfo | undefined => runs.find((run) => run.action?.name === id || run.workflow === id);
+  // The newest run of each check, finished ones included, so a failure stays visible after the run panel lets it go.
+  const stateOf = (id: string): RunInfo | undefined => [...active, ...recent].filter((run) => run.action?.name === id || run.workflow === id).sort((a, b) => b.startedAt - a.startedAt)[0];
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
@@ -351,8 +361,15 @@ function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingSta
               <span className="inline-flex w-4 justify-center">
                 {run && (run.status === 'running' || run.status === 'waiting') ? <Spinner /> : isStarted ? <StatusDot tone={run?.status === 'failed' ? 'failed' : 'running'} /> : <StatusDot tone="idle" />}
               </span>
-              <span className="min-w-0 flex-1 text-body">{check.label}</span>
-              <span className="text-caption text-fg-tertiary">{skipped ? 'Needs a main topic' : isStarted ? (run?.status === 'failed' ? 'Failed: see the run' : run?.status === 'completed' ? 'Done' : run ? 'Running' : 'Started') : 'Not started'}</span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-body">{check.label}</span>
+                {isStarted && run?.status === 'failed' && run.error && (
+                  <span className="line-clamp-2 text-caption text-fg-secondary" title={run.error}>
+                    {run.error}
+                  </span>
+                )}
+              </span>
+              <span className="shrink-0 text-caption text-fg-tertiary">{skipped ? 'Needs a main topic' : isStarted ? (run?.status === 'failed' ? "Didn't finish" : run?.status === 'completed' ? 'Done' : run ? 'Running' : 'Started') : 'Not started'}</span>
             </li>
           );
         })}

@@ -11,10 +11,12 @@ import {
   RecordTable,
   runAction,
   Section,
+  StatusDot,
   upsertRecord,
   useCollection,
   useRecordHistory,
   type RecordHistoryEntry,
+  type RecordRow,
 } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Attribution } from '../components/Attribution';
@@ -111,7 +113,7 @@ export function Backlinks() {
             anchor: (row) => (str(row.fields.anchor) ? <span title={str(row.fields.anchor)}>“{str(row.fields.anchor)}”</span> : <span className="text-fg-tertiary">{DASH}</span>),
             rel: (row) => (row.fields.rel === 'ugc' ? 'UGC' : sentence(row.fields.rel)),
             dr: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))),
-            status: (row) => <Status value={row.fields.status} />,
+            status: (row) => <LinkStatus row={row} />,
             checkedAt: (row) => formatDay(row.fields.checkedAt, true),
           }}
           search={{ fields: ['url', 'anchor', 'domain', 'target'], placeholder: 'Search linking pages or anchors' }}
@@ -124,6 +126,34 @@ export function Backlinks() {
         </div>
       </Section>
     </Page>
+  );
+}
+
+/**
+ * A link's status with what the last check said under it: what changed, or why the page couldn't be reached. A link
+ * never confirmed whose page didn't answer reads "Couldn't reach", not "Pending"; a live one keeps its status (a
+ * slow server never marks a link lost) with the reason below.
+ */
+function LinkStatus({ row }: { row: RecordRow }) {
+  const note = str(row.fields.note);
+  const unreachable = note.startsWith("Couldn't check");
+  const pending = str(row.fields.status) === 'pending' || !str(row.fields.status);
+  return (
+    <span className="flex min-w-0 flex-col">
+      {pending && unreachable ? (
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+          <StatusDot tone="failed" />
+          <span className="text-fg">Couldn't reach</span>
+        </span>
+      ) : (
+        <Status value={row.fields.status} />
+      )}
+      {note && (
+        <span className="truncate text-caption text-fg-tertiary" style={{ maxWidth: 220 }} title={note}>
+          {note.replace(/^Couldn't check: /, '')}
+        </span>
+      )}
+    </span>
   );
 }
 

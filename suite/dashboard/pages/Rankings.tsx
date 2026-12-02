@@ -25,6 +25,9 @@ import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../compone
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
 const CELL = { maxWidth: 320 } as const;
 
+/** Whether a row's position comes from a check: one typed in has none until Buy rankings or the import runs. */
+const checked = (row: RecordRow) => Boolean(str(row.fields.checkedAt)) || (str(row.fields.source) !== '' && str(row.fields.source) !== 'manual');
+
 const SOURCE = { 'search-console': 'Search Console', dataforseo: 'DataForSEO', manual: 'Typed in' } as Record<string, string>;
 
 export function Rankings() {
@@ -62,7 +65,7 @@ export function Rankings() {
         <Metric label="Top 3" value={formatCount(top3)} hint="Positions 1 to 3" />
         <Metric label="Top 10" value={formatCount(top10)} hint={`${improved} moved up at the last check`} />
         <Metric label="Average position" value={average === null ? DASH : average.toFixed(1)} hint="Of the ranking keywords" />
-        <Metric label="Clicks" value={clicks ? formatCount(clicks) : DASH} hint="Last 28 days, from Search Console" />
+        <Metric label="Clicks" value={clicks ? formatCount(clicks) : DASH} hint="28 days · Search Console" />
       </Metrics>
       <Section title="Tracked keywords" description="Open one for its position over time." actions={<TrackKeyword />}>
         <Table<RecordRow>
@@ -77,7 +80,7 @@ export function Rankings() {
           }}
           columns={[
             { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) || row.id, render: (row) => str(row.fields.keyword) || row.id },
-            { key: 'position', title: 'Position', numeric: true, width: '96px', value: (row) => num(row.fields.position) ?? 999, render: (row) => (num(row.fields.position) === null ? <span className="text-fg-tertiary">Not in top 100</span> : String(num(row.fields.position))) },
+            { key: 'position', title: 'Position', numeric: true, width: '120px', value: (row) => num(row.fields.position) ?? 999, render: (row) => (num(row.fields.position) === null ? <span className="whitespace-nowrap text-fg-tertiary">{checked(row) ? 'Not in top 100' : 'Not checked'}</span> : String(num(row.fields.position))) },
             {
               key: 'change',
               title: 'Change',
@@ -100,7 +103,7 @@ export function Rankings() {
           empty="No keywords tracked yet. Import from Search Console, or track a keyword and buy its ranking."
         />
       </Section>
-      <Sheet open={open && shown !== null} onOpenChange={setOpen} title={shown ? str(shown.fields.keyword) || shown.id : ''} description={shown ? `Checked ${formatDay(shown.fields.checkedAt)} · ${SOURCE[str(shown.fields.source)] ?? ''}` : undefined} size="lg">
+      <Sheet open={open && shown !== null} onOpenChange={setOpen} title={shown ? str(shown.fields.keyword) || shown.id : ''} description={shown ? (checked(shown) ? `Checked ${formatDay(shown.fields.checkedAt)} · ${SOURCE[str(shown.fields.source)] ?? ''}` : 'Not checked yet: Buy rankings or Import from Search Console checks it.') : undefined} size="lg">
         {shown && <PositionHistory id={shown.id} />}
       </Sheet>
     </Page>

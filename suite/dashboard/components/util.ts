@@ -85,3 +85,21 @@ export const sentence = (value: unknown): string => {
   const text = str(value);
   return text ? text[0]!.toUpperCase() + text.slice(1) : DASH;
 };
+
+/**
+ * Enter in a one-line field submits, as a form would. No <form>: the app's dashboard frame is sandboxed without
+ * allow-forms, so a submit never fires there. Textareas, buttons and selects keep their own Enter.
+ */
+export function onEnter(submit: () => void) {
+  return (event: { key: string; target: EventTarget | null; nativeEvent: { isComposing: boolean }; preventDefault: () => void }) => {
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing || !(event.target instanceof HTMLInputElement)) return;
+    event.preventDefault();
+    submit();
+  };
+}
+
+/** A keyword as the collection keys it (what Find keywords writes): lowercase, single spaces. */
+export const keywordId = (value: string): string => value.trim().toLowerCase().replace(/\s+/g, ' ');
+
+/** A failure's reason, for a Notice. */
+export const reason = (error: unknown): string => (error instanceof Error ? error.message : String(error));

@@ -1,7 +1,14 @@
 import {
   ActionButton,
   Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
   DocumentView,
+  Field,
+  Input,
+  LoadingButton,
   Notice,
   Page,
   SearchInput,
@@ -17,10 +24,11 @@ import {
 } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Attribution } from '../components/Attribution';
+import { Choice } from '../components/Choice';
 import { Pipeline } from '../components/Pipeline';
 import { Status } from '../components/Status';
 import { Waiting } from '../components/Waiting';
-import { DASH, formatDay, hostOf, num, score, sentence, shortUrl, str, today } from '../components/util';
+import { DASH, formatDay, hostOf, num, onEnter, reason, score, sentence, shortUrl, str, today } from '../components/util';
 
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
 const CELL = { maxWidth: 320 } as const;
@@ -33,6 +41,8 @@ const STAGES = [
   { id: 'won', label: 'Won', tone: 'running' as const },
   { id: 'lost', label: 'Lost' },
 ];
+
+const KINDS = ['resource page', 'guest post', 'broken link', 'unlinked mention', 'competitor gap', 'digital pr'] as const;
 
 /** A prospect's kind in sentence case, with PR as people write it. */
 const kindLabel = (value: unknown) => (str(value) === 'digital pr' ? 'Digital PR' : sentence(value));
@@ -92,6 +102,7 @@ export function LinkBuilding() {
   const [emailId, setEmailId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [emailOpen, setEmailOpen] = useState(false);
+  const [adding, setAdding] = useState(false);
   const rows = prospects.data ?? [];
   const emails = outreach.data ?? [];
   const shown = rows.find((row) => row.id === shownId) ?? null;
@@ -109,9 +120,12 @@ export function LinkBuilding() {
       title="Link building"
       description="Pages that could link to you, from found to won, and the emails that ask them. Every email reads human and waits for you to send it."
       actions={
-        <WorkflowButton workflow="find-prospects" variant="primary">
-          Find prospects
-        </WorkflowButton>
+        <div className="flex items-center gap-2">
+          <Button onClick={() => setAdding(true)}>Add prospect</Button>
+          <WorkflowButton workflow="find-prospects" variant="primary">
+            Find prospects
+          </WorkflowButton>
+        </div>
       }
     >
       <Waiting kinds={['send']} title="Emails to send" description="Approve to send from your mailbox, or reject to keep it as a draft." />
@@ -213,6 +227,14 @@ export function LinkBuilding() {
       >
         {email && <DocumentView path={str(email.fields.file) || `pitches/${email.id}.md`} />}
       </Sheet>
+      <AddProspect
+        open={adding}
+        onOpenChange={setAdding}
+        onAdded={(id) => {
+          setShownId(id);
+          setOpen(true);
+        }}
+      />
     </Page>
   );
 }
@@ -278,5 +300,79 @@ function ProspectDetail({ row, emails, onOpenEmail }: { row: RecordRow; emails: 
         </ActionButton>
       </div>
     </div>
+  );
+}
+
+const EMPTY_PROSPECT = { url: '', kind: 'resource page', target: '', contact: '' };
+
+/** Adds one page you already know could link to you, as Find prospects would (status found). Empties itself on close and on add. */
+function AddProspect({ open, onOpenChange, onAdded }: { open: boolean; onOpenChange: (open: boolean) => void; onAdded: (id: string) => void }) {
+  const [form, setForm] = useState(EMPTY_PROSPECT);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const close = (next: boolean) => {
+    if (!next) {
+      setForm(EMPTY_PROSPECT);
+      setProblem(null);
+    }
+    onOpenChange(next);
+  };
+  const add = async () => {
+    const url = form.url.trim();
+    const target = form.target.trim();
+    const contact = form.contact.trim();
+    if (!/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(url)) {
+      setProblem('Paste the full address of the page, starting with https://.');
+      return;
+    }
+    if (target && !/^https?:\/\/\S+\.\S+$/i.test(target)) {
+      setProblem('Your page is a full address too, such as https://yoursite.com/blog/post.');
+      return;
+    }
+    if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+      setProblem("The email doesn't look right; leave it empty and Find contact looks for one.");
+      return;
+    }
+    setBusy(true);
+    setProblem(null);
+    try {
+      await upsertRecord({ collection: 'prospects', id: url, fields: { url, domain: hostOf(url), kind: form.kind, status: 'found', ...(target ? { target } : {}), ...(contact ? { contact } : {}) } });
+      onAdded(url);
+      close(false);
+    } catch (error) {
+      setProblem(reason(error));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog open={open} onOpenChange={close}>
+      <DialogContent className="max-w-[480px] overflow-y-auto" style={{ maxHeight: '85vh' }}>
+        <DialogTitle>Add prospect</DialogTitle>
+        <DialogDescription>A page you already know could link to you. Find contact, Check DR and Write pitch work on it as on any other.</DialogDescription>
+        <div className="mt-4 flex flex-col gap-4" onKeyDown={onEnter(() => void add())}>
+          <Field id="add-url" label="Page" error={problem}>
+            <Input id="add-url" value={form.url} onChange={(event) => setForm({ ...form, url: event.target.value })} placeholder="https://coffeeblog.example/best-roasters" autoFocus invalid={Boolean(problem)} />
+          </Field>
+          <Field id="add-kind" label="Kind">
+            <Choice id="add-kind" label="Kind" value={form.kind} onChange={(kind) => setForm({ ...form, kind })} options={KINDS.map((value) => ({ value, label: kindLabel(value) }))} className="w-full" />
+          </Field>
+          <Field id="add-target" label="Your page" aside="Optional" hint="The page of yours it should link to.">
+            <Input id="add-target" value={form.target} onChange={(event) => setForm({ ...form, target: event.target.value })} placeholder="https://yoursite.com/blog/cold-brew-ratio" />
+          </Field>
+          <Field id="add-contact" label="Email" aside="Optional">
+            <Input id="add-contact" type="email" value={form.contact} onChange={(event) => setForm({ ...form, contact: event.target.value })} placeholder="editor@coffeeblog.example" />
+          </Field>
+        </div>
+        <div className="mt-6 flex justify-end gap-2">
+          <Button variant="ghost" onClick={() => close(false)}>
+            Cancel
+          </Button>
+          <LoadingButton variant="primary" loading={busy} disabled={!form.url.trim()} onClick={() => void add()}>
+            Add prospect
+          </LoadingButton>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

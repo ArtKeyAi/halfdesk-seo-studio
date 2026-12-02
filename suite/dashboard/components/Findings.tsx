@@ -57,7 +57,7 @@ export function HumanFindings({ check }: { check: HumanCheck }) {
     <div className="flex flex-col gap-4">
       <ScoreLine label="Reads human" score={check.score} bar={check.bar} passed={check.passed} />
       <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-body md:grid-cols-4">
-        <Stat label="Words" value={check.stats.words.toLocaleString('en-US')} />
+        <Stat label="Words of prose" value={check.stats.words.toLocaleString('en-US')} />
         <Stat label="Sentence variety" value={check.stats.sentenceVariation === null ? DASH : check.stats.sentenceVariation.toFixed(2)} />
         <Stat label="Em dashes per 1,000 words" value={String(check.stats.emDashesPer1000)} />
         <Stat label="Reading ease" value={check.stats.readingEase === null ? DASH : String(Math.round(check.stats.readingEase))} />

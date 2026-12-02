@@ -1,7 +1,28 @@
-import { ActionButton, BundleView, DocumentView, Notice, Sheet, Skeleton, Tabs, TabsContent, TabsList, TabsTrigger, useFiles, useJsonFile, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
+import {
+  ActionButton,
+  BundleView,
+  Button,
+  DocumentView,
+  LoadingButton,
+  Notice,
+  Sheet,
+  Skeleton,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+  useFile,
+  useFiles,
+  useJsonFile,
+  WorkflowButton,
+  writeFile,
+  type RecordRow,
+} from '@halfdesk/dashboard';
+import { useState } from 'react';
 import { HumanFindings, SeoFindings, type HumanCheck, type SeoCheck } from './Findings';
 import { Status } from './Status';
-import { formatDay, str } from './util';
+import { formatDay, reason, str } from './util';
 
 /** One post: the text as it reads, its checks, its brief and its files, with the verb for where it stands. */
 export function PostSheet({ row, open, onOpenChange }: { row: RecordRow | null; open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -24,7 +45,7 @@ export function PostSheet({ row, open, onOpenChange }: { row: RecordRow | null; 
       size="lg"
       actions={row ? <PostVerb row={row} /> : undefined}
     >
-      {row && <PostTabs slug={slug} status={status} url={str(row.fields.url)} />}
+      {row && <PostTabs key={slug} slug={slug} status={status} url={str(row.fields.url)} />}
     </Sheet>
   );
 }
@@ -43,7 +64,7 @@ function PostVerb({ row }: { row: RecordRow }) {
       </div>
     );
   return (
-    <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug, keyword: str(row.fields.keyword) }} variant="primary">
+    <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug, keyword: str(row.fields.keyword) || str(row.fields.title) || slug }} variant="primary">
       {status === 'planned' || status === 'brief' ? 'Write post' : 'Continue writing'}
     </WorkflowButton>
   );
@@ -51,10 +72,12 @@ function PostVerb({ row }: { row: RecordRow }) {
 
 function PostTabs({ slug, status, url }: { slug: string; status: string; url: string }) {
   const files = useFiles(`posts/${slug}/*.md`);
+  const [tab, setTab] = useState('post');
+  const [editing, setEditing] = useState(false);
   const names = new Set((files.data ?? []).map((file) => file.path.split('/').pop()));
   const text = names.has('post.md') ? `posts/${slug}/post.md` : names.has('draft.md') ? `posts/${slug}/draft.md` : null;
   return (
-    <Tabs defaultValue="post" className="flex flex-col gap-4">
+    <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-4">
       <TabsList>
         <TabsTrigger value="post">{names.has('post.md') ? 'Post' : 'Draft'}</TabsTrigger>
         <TabsTrigger value="checks">Checks</TabsTrigger>
@@ -64,13 +87,20 @@ function PostTabs({ slug, status, url }: { slug: string; status: string; url: st
       <TabsContent value="post">
         {files.loading && files.data === undefined ? (
           <Skeleton className="h-40 w-full" />
+        ) : text && editing ? (
+          <PostEditor path={text} slug={slug} onDone={() => setEditing(false)} />
         ) : text ? (
           <div className="flex flex-col gap-3">
-            {status === 'published' && url && (
-              <a href={url} target="_blank" rel="noreferrer" className="truncate text-caption text-fg-secondary underline" title={url}>
-                {url}
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <Button size="sm" onClick={() => setEditing(true)}>
+                Edit
+              </Button>
+              {status === 'published' && url && (
+                <a href={url} target="_blank" rel="noreferrer" className="min-w-0 truncate text-caption text-fg-secondary underline" title={url}>
+                  {url}
+                </a>
+              )}
+            </div>
             <DocumentView path={text} />
           </div>
         ) : (
@@ -87,6 +117,74 @@ function PostTabs({ slug, status, url }: { slug: string; status: string; url: st
         <BundleView bundle="posts" item={slug} />
       </TabsContent>
     </Tabs>
+  );
+}
+
+/**
+ * The post's Markdown, front matter included, edited in place: add an internal link or fix a line without a run.
+ * Saved, it offers Check post, which scores the new text and keeps the post's row current.
+ */
+function PostEditor({ path, slug, onDone }: { path: string; slug: string; onDone: () => void }) {
+  const file = useFile(path);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  if (file.loading && file.data === undefined) return <Skeleton className="h-40 w-full" />;
+  const original = typeof file.data === 'string' ? file.data : '';
+  const value = draft ?? original;
+  const save = async () => {
+    setBusy(true);
+    setProblem(null);
+    try {
+      await writeFile({ path, text: value });
+      setDraft(null);
+      setSaved(true);
+    } catch (error) {
+      setProblem(reason(error));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      {file.truncated && <Notice tone="failed">This file is too long to edit here. Open it from Files instead.</Notice>}
+      <Textarea
+        value={value}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setSaved(false);
+        }}
+        rows={18}
+        className="font-mono text-caption"
+        aria-label={`Edit ${path.split('/').pop()}`}
+        disabled={Boolean(file.truncated)}
+      />
+      {problem && <Notice tone="failed">{problem}</Notice>}
+      <div className="flex flex-wrap items-center gap-2">
+        <LoadingButton variant="primary" loading={busy} disabled={draft === null || draft === original || Boolean(file.truncated)} onClick={() => void save()}>
+          Save
+        </LoadingButton>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setDraft(null);
+            setProblem(null);
+            onDone();
+          }}
+        >
+          {saved ? 'Done' : 'Cancel'}
+        </Button>
+        {saved && (
+          <>
+            <span className="text-caption text-fg-secondary">Saved. Check post scores the new text; its findings show under Checks.</span>
+            <ActionButton name="check-post" inputs={{ slug }} size="sm">
+              Check post
+            </ActionButton>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

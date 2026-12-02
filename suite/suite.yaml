@@ -438,10 +438,12 @@ workflows:
     title: Write post
     description: Brief, outline, draft, the reads-human pass, the SEO check and images, then it waits for you to publish.
     inputs:
-      slug: { type: text, title: Slug, required: true }
-      keyword: { type: text, title: Keyword }
+      keyword: { type: text, title: Keyword or topic, required: true, description: "What the post should rank for, such as pour over grind size." }
+      slug: { type: text, title: Slug, description: The post's address. Made from the keyword when empty. }
     instructions: >-
-      Write the post in posts/<slug>/, skipping parts that already exist. 1. If brief.md is missing, the strategist
+      The slug is the input's, or else the keyword in lowercase words joined by hyphens (at most 60 characters); use an
+      existing post's slug when the posts collection already has one for the keyword. Write the post in posts/<slug>/,
+      skipping parts that already exist. 1. If brief.md is missing, the strategist
       writes it (content-brief skill). 2. The writer writes outline.md, then draft.md (blog-writing skill). 3. The
       humanizer turns the draft into post.md (humanizer skill). 4. The seo-editor finishes post.md's front matter,
       headings, internal links, schema and alt text (on-page-seo skill), runs find-images when the post has no images,

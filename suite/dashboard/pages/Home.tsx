@@ -158,7 +158,7 @@ function NextToWrite() {
             sticky: true,
             width: '136px',
             render: (row) => (
-              <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug: str(row.fields.slug) || row.id, keyword: str(row.fields.keyword) }} size="sm">
+              <WorkflowButton workflow="write-post" collection="posts" record={row} inputs={{ slug: str(row.fields.slug) || row.id, keyword: str(row.fields.keyword) || str(row.fields.title) || str(row.fields.slug) || row.id }} size="sm">
                 Write post
               </WorkflowButton>
             ),
