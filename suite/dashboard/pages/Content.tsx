@@ -8,6 +8,9 @@ import { DASH, formatDay, num, score, str, timeOf } from '../components/util';
 
 const STATUSES = ['all', 'planned', 'brief', 'drafting', 'editing', 'review', 'published'] as const;
 type Filter = (typeof STATUSES)[number];
+/** A long title or keyword may break anywhere, so one long word never pushes Words and Date out of view. */
+const WRAP = { overflowWrap: 'anywhere' } as const;
+
 const ORDER = { planned: 0, brief: 1, drafting: 2, editing: 3, review: 4, published: 5 } as Record<string, number>;
 
 export function Content() {
@@ -82,13 +85,13 @@ export function Content() {
             selectedKey={open ? shownId : null}
             onRowClick={openRow}
             columns={[
-              { key: 'title', title: 'Post', value: (row) => str(row.fields.title) || row.id, render: (row) => <span title={str(row.fields.title) || row.id}>{str(row.fields.title) || row.id}</span> },
-              { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword), render: (row) => str(row.fields.keyword) || DASH },
+              { key: 'title', title: 'Post', value: (row) => str(row.fields.title) || row.id, render: (row) => <span title={str(row.fields.title) || row.id} style={WRAP}>{str(row.fields.title) || row.id}</span> },
+              { key: 'keyword', title: 'Keyword', width: '20%', value: (row) => str(row.fields.keyword), render: (row) => <span style={WRAP}>{str(row.fields.keyword) || DASH}</span> },
               { key: 'status', title: 'Status', width: '120px', value: (row) => ORDER[str(row.fields.status)] ?? 0, render: (row) => <Status value={row.fields.status} /> },
-              { key: 'seoScore', title: 'SEO', numeric: true, width: '80px', value: (row) => num(row.fields.seoScore), render: (row) => score(row.fields.seoScore) },
+              { key: 'seoScore', title: 'SEO', numeric: true, width: '72px', value: (row) => num(row.fields.seoScore), render: (row) => score(row.fields.seoScore) },
               { key: 'humanScore', title: 'Reads human', numeric: true, width: '120px', value: (row) => num(row.fields.humanScore), render: (row) => score(row.fields.humanScore) },
               { key: 'words', title: 'Words', numeric: true, width: '88px', value: (row) => num(row.fields.words), render: (row) => (num(row.fields.words) === null ? DASH : formatCount(num(row.fields.words) as number)) },
-              { key: 'date', title: 'Date', width: '128px', value: (row) => str(row.fields.status === 'published' ? row.fields.publishedAt : row.fields.planned), render: (row) => formatDay(row.fields.status === 'published' ? row.fields.publishedAt : row.fields.planned) },
+              { key: 'date', title: 'Date', width: '120px', value: (row) => str(row.fields.status === 'published' ? row.fields.publishedAt : row.fields.planned), render: (row) => formatDay(row.fields.status === 'published' ? row.fields.publishedAt : row.fields.planned) },
             ]}
             empty={rows.length === 0 ? 'No posts yet. Plan calendar schedules posts from your keywords, or Write a post starts one now.' : 'No posts match.'}
           />

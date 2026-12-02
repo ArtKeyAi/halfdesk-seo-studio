@@ -47,4 +47,6 @@ test("the person's banned words are flagged, and a word on two lists counts once
   const elevate = checkText(SAMPLE, { banned: ['elevate'] }).findings.filter((finding) => finding.text.toLowerCase() === 'elevate');
   assert.deepEqual(elevate.map((finding) => finding.rule), ['banned-word']);
   assert.ok(!checkText('Our craftsmanship shows.', { banned: ['craft'] }).findings.some((finding) => finding.rule === 'banned-word'), 'whole words only');
+  const inflected = checkText('Unlocking flavour, elevating mornings, unlocked crafts.', { banned: ['unlock', 'elevate', 'craft'] }).findings.filter((finding) => finding.rule === 'banned-word');
+  assert.deepEqual(inflected.map((finding) => finding.text.toLowerCase()), ['unlocking', 'elevating', 'unlocked', 'crafts']);
 });

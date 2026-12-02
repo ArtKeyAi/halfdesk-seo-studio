@@ -78,7 +78,13 @@ const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** The rule for the person's own banned words: the most specific label, so it runs before the general lists. */
 function bannedRule(words) {
   if (!words.length) return null;
-  const alternation = [...words].sort((a, b) => b.length - a.length).map((word) => escapeRegex(word).replace(/ /g, '\\s+')).join('|');
+  // A single word also matches its plain inflections: unlock, unlocks, unlocked, unlocking; elevate, elevating.
+  const form = (word) => {
+    const text = escapeRegex(word).replace(/ /g, '\\s+');
+    if (word.includes(' ')) return text;
+    return word.endsWith('e') ? `(?:${text}(?:s|d)?|${escapeRegex(word.slice(0, -1))}ing)` : `${text}(?:s|es|ed|ing)?`;
+  };
+  const alternation = [...words].sort((a, b) => b.length - a.length).map(form).join('|');
   return {
     id: 'banned-word',
     label: 'Word you never use',

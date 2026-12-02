@@ -24,7 +24,7 @@ import { ScheduleButton } from '../components/ScheduleButton';
 import { DASH, formatDay, num, shortUrl, str } from '../components/util';
 
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
-const CELL = { maxWidth: 320 } as const;
+const CELL = { maxWidth: 300 } as const;
 
 interface AuditRule {
   title: string;
@@ -120,12 +120,19 @@ export function SiteHealth() {
             key={severity}
             collection="issues"
             where={severity === 'done' ? undefined : { severity, status: 'open' }}
-            fields={severity === 'done' ? ['check', 'url', 'status', 'lastSeen'] : ['check', 'url', 'detail', 'lastSeen']}
+            fields={severity === 'done' ? ['check', 'url', 'status', 'lastSeen'] : ['check', 'url', 'lastSeen']}
             render={{
               check: (row) => <span title={rules[str(row.fields.check)]?.why ?? ''}>{rules[str(row.fields.check)]?.title ?? str(row.fields.check)}</span>,
               url: (row) => (
-                <span className="block truncate" style={CELL} title={str(row.fields.url)}>
-                  {shortUrl(row.fields.url).replace(/^[^/]+/, '') || '/'}
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate" style={CELL} title={str(row.fields.url)}>
+                    {shortUrl(row.fields.url).replace(/^[^/]+/, '') || '/'}
+                  </span>
+                  {severity !== 'done' && str(row.fields.detail) && (
+                    <span className="line-clamp-2 text-caption text-fg-secondary" style={CELL} title={str(row.fields.detail)}>
+                      {str(row.fields.detail)}
+                    </span>
+                  )}
                 </span>
               ),
               lastSeen: (row) => formatDay(row.fields.lastSeen, true),

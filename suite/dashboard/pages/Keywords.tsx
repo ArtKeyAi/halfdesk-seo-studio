@@ -299,7 +299,7 @@ function AddKeyword({ open, onOpenChange, clusters, onAdded }: { open: boolean; 
   };
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="max-w-[480px] overflow-y-auto" style={{ maxHeight: '85vh' }}>
+      <DialogContent className="max-w-[480px] overflow-y-auto p-6" style={{ maxHeight: '85vh' }}>
         <DialogTitle>Add keyword</DialogTitle>
         <DialogDescription>A search you want to rank for. It joins the list as new, ready to brief.</DialogDescription>
         <div className="mt-4 flex flex-col gap-4" onKeyDown={onEnter(() => void add())}>

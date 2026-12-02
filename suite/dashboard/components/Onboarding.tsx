@@ -267,14 +267,17 @@ function VoiceStep({ onBack, onDone }: { onBack: () => void; onDone: () => void 
           Posts and emails are written in this voice and checked to read human before anything goes out. Writers only use first-hand details you give here: nothing is invented.
         </p>
       </div>
-      <Field id="tone" label="Tone">
-        <Segmented value={tone} onValueChange={setTone} options={TONES.map((option) => ({ value: option.value, label: option.label }))} aria-label="Tone" />
-      </Field>
+      {/* Tone and the banned words side by side, so the step's buttons stay above the fold at 1280 x 800. */}
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <Field id="tone" label="Tone">
+          <Segmented value={tone} onValueChange={setTone} options={TONES.map((option) => ({ value: option.value, label: option.label }))} aria-label="Tone" />
+        </Field>
+        <Field id="never" label="Words you never use" hint="Separate them with commas.">
+          <Input id="never" value={never} onChange={(event) => setNever(event.target.value)} placeholder="elevate, game-changer, artisanal" />
+        </Field>
+      </div>
       <Field id="friend" label="How you'd describe the business to a friend">
         <Textarea id="friend" value={friend} onChange={(event) => setFriend(event.target.value)} rows={2} placeholder="A two-person roastery in an old mill. We roast three days a week, mostly light roasts for filter." />
-      </Field>
-      <Field id="never" label="Words you never use" hint="Separate them with commas.">
-        <Input id="never" value={never} onChange={(event) => setNever(event.target.value)} placeholder="elevate, game-changer, artisanal" />
       </Field>
       <Field id="known" label="Things only you know" hint="Your own tests, numbers, stories and opinions, one per line. The strongest posts are built on these.">
         <Textarea id="known" value={known} onChange={(event) => setKnown(event.target.value)} rows={2} placeholder="We tested three cold brew ratios at the market for a month; 1:8 won 31 of 52 votes." />

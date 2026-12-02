@@ -32,6 +32,9 @@ import { DASH, formatDay, hostOf, num, onEnter, reason, score, sentence, shortUr
 
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
 const CELL = { maxWidth: 320 } as const;
+/** Narrower cells for the prospects table, so its status and buttons stay in view at 1024 px. */
+const PAGE = { maxWidth: 220 } as const;
+const CONTACT = { maxWidth: 160 } as const;
 
 const STAGES = [
   { id: 'found', label: 'Found' },
@@ -162,13 +165,23 @@ export function LinkBuilding() {
               setOpen(true);
             }}
             columns={[
-              { key: 'page', title: 'Page', value: (row) => shortUrl(row.fields.url || row.id), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.url) || row.id}>{shortUrl(row.fields.url || row.id)}</span> },
-              { key: 'kind', title: 'Kind', width: '144px', value: (row) => str(row.fields.kind), render: (row) => kindLabel(row.fields.kind) },
+              { key: 'page', title: 'Page', value: (row) => shortUrl(row.fields.url || row.id), render: (row) => <span className="block truncate" style={PAGE} title={str(row.fields.url) || row.id}>{shortUrl(row.fields.url || row.id)}</span> },
+              { key: 'kind', title: 'Kind', width: '128px', value: (row) => str(row.fields.kind), render: (row) => kindLabel(row.fields.kind) },
               { key: 'dr', title: 'DR', numeric: true, width: '72px', value: (row) => num(row.fields.dr), render: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))) },
-              { key: 'contact', title: 'Contact', value: (row) => str(row.fields.contact), render: (row) => (str(row.fields.contact) ? <span className="block truncate" style={CELL} title={str(row.fields.contact)}>{str(row.fields.contactName) || str(row.fields.contact)}</span> : <span className="text-fg-tertiary">{DASH}</span>) },
-              { key: 'status', title: 'Status', width: '120px', value: (row) => STAGES.findIndex((entry) => entry.id === row.fields.status), render: (row) => <Status value={row.fields.status} /> },
-              { key: 'next', title: 'Follow-up', width: '112px', value: (row) => str(row.fields.nextFollowUp), render: (row) => (str(row.fields.nextFollowUp) ? <span className={str(row.fields.nextFollowUp) <= today() ? 'text-fg' : 'text-fg-secondary'}>{formatDay(row.fields.nextFollowUp, true)}</span> : DASH) },
-              { key: 'actions', title: '', sortable: false, sticky: true, width: '176px', render: (row) => <ProspectVerb row={row} /> },
+              { key: 'contact', title: 'Contact', value: (row) => str(row.fields.contact), render: (row) => (str(row.fields.contact) ? <span className="block truncate" style={CONTACT} title={str(row.fields.contact)}>{str(row.fields.contactName) || str(row.fields.contact)}</span> : <span className="text-fg-tertiary">{DASH}</span>) },
+              {
+                key: 'status',
+                title: 'Status',
+                width: '136px',
+                value: (row) => STAGES.findIndex((entry) => entry.id === row.fields.status),
+                render: (row) => (
+                  <span className="flex flex-col">
+                    <Status value={row.fields.status} />
+                    {str(row.fields.nextFollowUp) && <span className={`text-caption ${str(row.fields.nextFollowUp) <= today() ? 'text-fg' : 'text-fg-tertiary'}`}>Follow up {formatDay(row.fields.nextFollowUp, true)}</span>}
+                  </span>
+                ),
+              },
+              { key: 'actions', title: '', sortable: false, sticky: true, width: '144px', render: (row) => <ProspectVerb row={row} /> },
             ]}
             empty={rows.length === 0 ? 'No prospects yet. Find prospects searches for resource pages, guest posts, broken links and mentions that fit your site.' : 'No prospects match.'}
           />
@@ -347,7 +360,7 @@ function AddProspect({ open, onOpenChange, onAdded }: { open: boolean; onOpenCha
   };
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="max-w-[480px] overflow-y-auto" style={{ maxHeight: '85vh' }}>
+      <DialogContent className="max-w-[480px] overflow-y-auto p-6" style={{ maxHeight: '85vh' }}>
         <DialogTitle>Add prospect</DialogTitle>
         <DialogDescription>A page you already know could link to you. Find contact, Check DR and Write pitch work on it as on any other.</DialogDescription>
         <div className="mt-4 flex flex-col gap-4" onKeyDown={onEnter(() => void add())}>

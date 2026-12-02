@@ -25,7 +25,7 @@ import { Status } from '../components/Status';
 import { DASH, formatDay, hostOf, num, sentence, shortUrl, str, timeOf, today } from '../components/util';
 
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
-const CELL = { maxWidth: 320 } as const;
+const CELL = { maxWidth: 240 } as const;
 
 const DAY = 86_400_000;
 
@@ -103,21 +103,27 @@ export function Backlinks() {
       <Section title="All links" actions={<AddLink />}>
         <RecordTable
           collection="backlinks"
-          fields={['url', 'anchor', 'rel', 'dr', 'status', 'checkedAt']}
+          fields={['url', 'rel', 'dr', 'status']}
           render={{
+            // The anchor text under its page, and when it was checked under its status: five columns fit at 1024 px.
             url: (row) => (
-              <span className="block truncate" style={CELL} title={str(row.fields.url) || row.id}>
-                {shortUrl(row.fields.url || row.id)}
+              <span className="flex min-w-0 flex-col">
+                <span className="truncate" style={CELL} title={str(row.fields.url) || row.id}>
+                  {shortUrl(row.fields.url || row.id)}
+                </span>
+                {str(row.fields.anchor) && (
+                  <span className="truncate text-caption text-fg-tertiary" style={CELL} title={str(row.fields.anchor)}>
+                    “{str(row.fields.anchor)}”
+                  </span>
+                )}
               </span>
             ),
-            anchor: (row) => (str(row.fields.anchor) ? <span title={str(row.fields.anchor)}>“{str(row.fields.anchor)}”</span> : <span className="text-fg-tertiary">{DASH}</span>),
             rel: (row) => (row.fields.rel === 'ugc' ? 'UGC' : sentence(row.fields.rel)),
             dr: (row) => (num(row.fields.dr) === null ? DASH : String(num(row.fields.dr))),
             status: (row) => <LinkStatus row={row} />,
-            checkedAt: (row) => formatDay(row.fields.checkedAt, true),
           }}
           search={{ fields: ['url', 'anchor', 'domain', 'target'], placeholder: 'Search linking pages or anchors' }}
-          filters={[{ field: 'status' }, { field: 'rel' }]}
+          filters={[{ field: 'status', label: 'Status' }, { field: 'rel', label: 'Link type' }]}
           details="sheet"
           empty="No links yet. Mark a prospect won on Link building, or add a link you already have."
         />
@@ -148,9 +154,9 @@ function LinkStatus({ row }: { row: RecordRow }) {
       ) : (
         <Status value={row.fields.status} />
       )}
-      {note && (
-        <span className="truncate text-caption text-fg-tertiary" style={{ maxWidth: 220 }} title={note}>
-          {note.replace(/^Couldn't check: /, '')}
+      {(note || str(row.fields.checkedAt)) && (
+        <span className="truncate text-caption text-fg-tertiary" style={{ maxWidth: 220 }} title={note || undefined}>
+          {[str(row.fields.checkedAt) ? `Checked ${formatDay(row.fields.checkedAt, true)}` : '', note.replace(/^Couldn't check: /, '')].filter(Boolean).join(' · ')}
         </span>
       )}
     </span>

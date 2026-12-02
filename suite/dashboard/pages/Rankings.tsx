@@ -20,10 +20,10 @@ import {
 } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
-import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../components/util';
+import { DASH, formatDay, num, shortUrl, str, today } from '../components/util';
 
-/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
-const CELL = { maxWidth: 320 } as const;
+/** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. Narrow, so Clicks stays in view at 1024 px. */
+const CELL = { maxWidth: 220 } as const;
 
 /** Whether a row's position comes from a check: one typed in has none until Buy rankings or the import runs. */
 const checked = (row: RecordRow) => Boolean(str(row.fields.checkedAt)) || (str(row.fields.source) !== '' && str(row.fields.source) !== 'manual');
@@ -63,7 +63,7 @@ export function Rankings() {
       <Metrics>
         <Metric label="Tracked" value={formatCount(rows.length)} hint={`${positions.length} ranking in the results`} />
         <Metric label="Top 3" value={formatCount(top3)} hint="Positions 1 to 3" />
-        <Metric label="Top 10" value={formatCount(top10)} hint={`${improved} moved up at the last check`} />
+        <Metric label="Top 10" value={formatCount(top10)} hint={`${improved} moved up last check`} />
         <Metric label="Average position" value={average === null ? DASH : average.toFixed(1)} hint="Of the ranking keywords" />
         <Metric label="Clicks" value={clicks ? formatCount(clicks) : DASH} hint="28 days · Search Console" />
       </Metrics>
@@ -96,9 +96,8 @@ export function Rankings() {
               },
             },
             { key: 'best', title: 'Best', numeric: true, width: '80px', value: (row) => num(row.fields.best), render: (row) => (num(row.fields.best) === null ? DASH : String(num(row.fields.best))) },
-            { key: 'url', title: 'Ranking page', value: (row) => str(row.fields.url), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.url)}>{shortUrl(row.fields.url) || DASH}</span> },
             { key: 'clicks', title: 'Clicks', numeric: true, width: '88px', value: (row) => num(row.fields.clicks), render: (row) => (num(row.fields.clicks) === null ? DASH : formatCount(num(row.fields.clicks) as number)) },
-            { key: 'source', title: 'Source', width: '136px', value: (row) => str(row.fields.source), render: (row) => SOURCE[str(row.fields.source)] ?? sentence(row.fields.source) },
+            { key: 'url', title: 'Ranking page', value: (row) => str(row.fields.url), render: (row) => <span className="block truncate" style={CELL} title={str(row.fields.url)}>{shortUrl(row.fields.url) || DASH}</span> },
           ]}
           empty="No keywords tracked yet. Import from Search Console, or track a keyword and buy its ranking."
         />
