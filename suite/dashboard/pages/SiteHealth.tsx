@@ -63,7 +63,7 @@ export function SiteHealth() {
       description="A crawl of your own site: broken links, redirects, titles, descriptions, headings, canonicals, images and the sitemap, with the fix for each."
       actions={
         <div className="flex items-center gap-2">
-          <ScheduleButton workflow="weekly-audit" cron="0 6 * * 1" title="Audit the site every Monday">
+          <ScheduleButton action="audit-site" inputs={{ pages: 200 }} cron="0 6 * * 1" title="Audit the site every Monday">
             Audit every week
           </ScheduleButton>
           <ActionButton name="audit-site" inputs={{ pages: 200 }} variant="primary">

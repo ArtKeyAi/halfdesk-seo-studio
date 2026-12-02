@@ -19,5 +19,5 @@ App issues), rerun `bash tools/screenshots.sh` and review, one real end-to-end r
 - **`proposeSchedule` drops action targets** (reported to the orchestrator 2026-12-01). `packages/dashboard/src/react/
   actions.ts:84` destructures `target: { workflow, inputs, record }`, so an action target as AUTHORING.md documents it
   is sent as a workflow target with no workflow; `ScheduleTarget` itself accepts actions, and `ProposeScheduleButton`
-  takes only `workflow`. Worked around with one-step workflows (`track-links`, `track-authority`, `weekly-audit`),
+  takes only `workflow`. Worked around with one-step workflows, now removed: fixed on `main` (`5566454`), schedules target actions directly,
   which cost an agent turn per scheduled run.

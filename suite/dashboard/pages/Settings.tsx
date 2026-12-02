@@ -70,13 +70,13 @@ export function Settings() {
       </Section>
       <Section title="On a schedule" description="Proposed schedules run only once you turn them on in the app.">
         <div className="mb-3 flex flex-wrap gap-2">
-          <ScheduleButton workflow="track-links" cron="0 7 * * *" title="Check backlinks every day">
+          <ScheduleButton action="check-links" cron="0 7 * * *" title="Check backlinks every day">
             Check links every day
           </ScheduleButton>
-          <ScheduleButton workflow="track-authority" cron="0 8 * * 1" title="Check Domain Rating every Monday">
+          <ScheduleButton action="check-dr" inputs={{ domain: "" }} cron="0 8 * * 1" title="Check Domain Rating every Monday">
             Check DR every week
           </ScheduleButton>
-          <ScheduleButton workflow="weekly-audit" cron="0 6 * * 1" title="Audit the site every Monday">
+          <ScheduleButton action="audit-site" inputs={{ pages: 200 }} cron="0 6 * * 1" title="Audit the site every Monday">
             Audit every week
           </ScheduleButton>
           <ScheduleButton workflow="follow-ups" cron="0 9 * * 1-5" title="Send due follow-ups on weekdays">

@@ -68,7 +68,7 @@ export function Backlinks() {
       description="The links you've won, each checked on its page: live, changed (link type, anchor or target) or lost."
       actions={
         <div className="flex items-center gap-2">
-          <ScheduleButton workflow="track-links" cron="0 7 * * *" title="Check backlinks every day">
+          <ScheduleButton action="check-links" cron="0 7 * * *" title="Check backlinks every day">
             Check every day
           </ScheduleButton>
           <ActionButton name="check-links" variant="primary">

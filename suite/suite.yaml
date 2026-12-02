@@ -402,28 +402,6 @@ workflows:
       product or service as the seed. Finish with one line on what the first checks found.
     agents: [strategist]
     tier: fast
-  # Schedules run workflows, so each tracking action has a one-step workflow a schedule can run.
-  track-links:
-    title: Track backlinks
-    description: Checks every backlink you've won. Made for a daily schedule.
-    instructions: Run the check-links action. Reply with its result in one line.
-    agents: []
-    tier: fast
-    maxTurns: 2
-  track-authority:
-    title: Track Domain Rating
-    description: Checks the Domain Rating of your site, competitors and prospects. Made for a weekly schedule.
-    instructions: Run the check-dr action with an empty domain. Reply with its result in one line.
-    agents: []
-    tier: fast
-    maxTurns: 2
-  weekly-audit:
-    title: Audit site
-    description: Crawls your site and updates Site health. Made for a weekly schedule.
-    instructions: Run the audit-site action with pages 200. Reply with its result in one line.
-    agents: []
-    tier: fast
-    maxTurns: 2
   find-keywords:
     title: Find keywords
     description: Free keyword ideas for a seed, clustered, with intent and difficulty, added to Keywords.
