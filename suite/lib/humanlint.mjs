@@ -6,7 +6,7 @@
 //
 // It scores writing quality and voice. It doesn't detect or fight AI detectors, and it never changes a text.
 // Thresholds for the rhythm and em-dash measures follow eric-tramel/slop-guard (MIT): see THIRD_PARTY.md.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { frontMatter, plainText } from './markdown.mjs';
 import { readability } from './readability.mjs';
@@ -42,6 +42,53 @@ const EMAIL_PHRASES = {
   ].map((regex) => ({ regex, exceptions: [] })),
 };
 
+/**
+ * The words and phrases a voice document says never to use: the list under a heading such as "Words we never use".
+ * Each list item gives its quoted words (`"Elevate", "unlock" (we don't say it)`), or else its comma-separated ones
+ * (`elevate, artisanal`); a line that reads like a sentence is skipped. Lowercase, without duplicates.
+ */
+export function bannedWords(markdown) {
+  const { body } = frontMatter(String(markdown ?? ''));
+  const words = new Set();
+  let inside = false;
+  for (const line of body.split('\n')) {
+    if (/^\s{0,3}#{1,6}\s/.test(line)) {
+      inside = /\bnever\s+(?:use|say|write)\b|\bbanned\b|\bwords?\s+(?:we|to)\s+avoid\b/i.test(line);
+      continue;
+    }
+    if (!inside || !line.trim()) continue;
+    const item = line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '');
+    const quoted = [...item.matchAll(/["“]([^"“”]+)["”]/g)].map((match) => match[1]);
+    const parts = quoted.length ? quoted : item.replace(/\([^)]*\)/g, '').split(/[,;]/);
+    for (const part of parts) {
+      const word = part.replace(/[`*_]/g, '').replace(/^[\s'‘]+|[\s.!?:'’]+$/g, '').toLowerCase().replace(/\s+/g, ' ');
+      if (word && word.split(' ').length <= 4) words.add(word);
+    }
+  }
+  return [...words];
+}
+
+/** The banned words of the suite's `brand/voice.md`, read from the working folder (the suite's); none without it. */
+export function readBannedWords(path = 'brand/voice.md') {
+  return existsSync(path) ? bannedWords(readFileSync(path, 'utf8')) : [];
+}
+
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The rule for the person's own banned words: the most specific label, so it runs before the general lists. */
+function bannedRule(words) {
+  if (!words.length) return null;
+  const alternation = [...words].sort((a, b) => b.length - a.length).map((word) => escapeRegex(word).replace(/ /g, '\\s+')).join('|');
+  return {
+    id: 'banned-word',
+    label: 'Word you never use',
+    weight: 6,
+    cap: 30,
+    fix: 'Your voice (Voice, Words we never use) rules this word out; say it the way you would.',
+    patterns: [{ regex: new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternation})(?![\\p{L}\\p{N}])`, 'giu'), exceptions: [] }],
+  };
+}
+
 const mean = (values) => values.reduce((sum, value) => sum + value, 0) / (values.length || 1);
 function variation(values) {
   if (values.length < 2) return null;
@@ -76,10 +123,11 @@ function sentenceLengths(lines) {
 }
 
 /**
- * Checks a text (Markdown, front matter allowed). `kind` is 'post' or 'email'; `bar` the score it must reach.
- * Returns `{ score, bar, passed, kind, stats, findings, summary }`.
+ * Checks a text (Markdown, front matter allowed). `kind` is 'post' or 'email'; `bar` the score it must reach;
+ * `banned` the person's own words never to use (`readBannedWords()`). Returns
+ * `{ score, bar, passed, kind, stats, findings, summary }`.
  */
-export function checkText(source, { kind = 'post', bar = 75 } = {}) {
+export function checkText(source, { kind = 'post', bar = 75, banned = [] } = {}) {
   const { body } = frontMatter(source);
   const offset = String(source).replace(/\r\n/g, '\n').split('\n').length - body.split('\n').length;
   const lines = proseLines(body, offset);
@@ -89,9 +137,14 @@ export function checkText(source, { kind = 'post', bar = 75 } = {}) {
   const deductions = [];
 
   // Pattern rules, per line, so each finding has its line.
-  const ruleSet = kind === 'email' ? [...rules(), EMAIL_PHRASES] : rules();
+  // The person's own banned words first: a word they ruled out reads as theirs, not as a general AI tell.
+  const ruleSet = [bannedRule(banned), ...rules(), ...(kind === 'email' ? [EMAIL_PHRASES] : [])].filter(Boolean);
   // Per 600 words: a long human essay has more tells in total, not more per page (calibration, test/calibration.md).
   const scale = words > 600 ? 600 / words : 1;
+  // One finding per stretch of text: a word two lists share ("seamless") counts once, under the first rule. Only the
+  // same stretch: a formula opening that contains a vocabulary word is still its own tell.
+  const taken = new Map();
+  const overlaps = (line, start, end) => (taken.get(line) ?? []).some(([from, to]) => from === start && to === end);
   for (const rule of ruleSet) {
     let hits = 0;
     for (const line of lines) {
@@ -100,6 +153,8 @@ export function checkText(source, { kind = 'post', bar = 75 } = {}) {
         for (const match of line.text.matchAll(pattern.regex)) {
           const found = match[0].trim();
           if (!found || pattern.exceptions.some((exception) => found.toLowerCase().includes(exception))) continue;
+          if (overlaps(line.line, match.index, match.index + match[0].length)) continue;
+          taken.set(line.line, [...(taken.get(line.line) ?? []), [match.index, match.index + match[0].length]]);
           hits += 1;
           findings.push({ rule: rule.id, label: rule.label, line: line.line, text: found.length > 120 ? `${found.slice(0, 117)}…` : found, fix: rule.fix });
         }

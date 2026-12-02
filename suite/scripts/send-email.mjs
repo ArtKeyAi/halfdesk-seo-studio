@@ -5,7 +5,7 @@
 // sent, the prospect contacted, and its next follow-up date set.
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { checkText } from '../lib/humanlint.mjs';
+import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { request } from '../lib/http.mjs';
 import { frontMatter } from '../lib/markdown.mjs';
 import { humanBar } from '../lib/prefs.mjs';
@@ -33,7 +33,7 @@ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) fail(`"${to || 'no address'}" isn't 
 if (!subject) fail('The email has no subject. Nothing was sent.');
 
 const bar = humanBar();
-const human = checkText(source, { kind: 'email', bar });
+const human = checkText(source, { kind: 'email', bar, banned: readBannedWords() });
 if (!human.passed) {
   upsert('outreach', id, { humanScore: human.score });
   fail(`Not sent: it reads human ${human.score}, under your bar of ${bar}. ${human.summary} Revise it and check it again.`);

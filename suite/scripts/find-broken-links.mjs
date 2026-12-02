@@ -14,7 +14,7 @@ let response;
 try {
   response = await request(url, { timeout: 20_000 });
 } catch (error) {
-  fail(`Couldn't read ${url}: ${error.message}`);
+  fail(`Couldn't read ${url}: ${error.message}.`);
 }
 if (response.status !== 200) fail(`${url} answered HTTP ${response.status}.`);
 const page = parsePage(response.text, response.url);

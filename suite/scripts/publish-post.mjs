@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, isAbsolute, join } from 'node:path';
-import { checkText } from '../lib/humanlint.mjs';
+import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { request } from '../lib/http.mjs';
 import { firstHeading, frontMatter, toHtml, withFrontMatter } from '../lib/markdown.mjs';
 import { humanBar, preferences } from '../lib/prefs.mjs';
@@ -30,7 +30,7 @@ const { fields, body } = frontMatter(source);
 
 // The last check: nothing under the bar, no SEO errors.
 const bar = humanBar();
-const human = checkText(source, { kind: 'post', bar });
+const human = checkText(source, { kind: 'post', bar, banned: readBannedWords() });
 const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: preferences().postLength, siteDomain: domainOf(mine?.domain ?? mine?.id), folder });
 if (!human.passed) fail(`Not published: it reads human ${human.score}, under your bar of ${bar}. ${human.summary} Run Check post and revise it first.`);
 if (!seo.passed) fail(`Not published: ${seo.summary} ${seo.checks.filter((check) => check.severity === 'error').map((check) => check.message).join(' ')}`);

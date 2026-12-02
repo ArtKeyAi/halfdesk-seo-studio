@@ -15,7 +15,7 @@ let response;
 try {
   response = await request(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&license=cc0,pdm,by&page_size=20&mature=false`, { headers: { accept: 'application/json' }, timeout: 20_000 });
 } catch (error) {
-  fail(`Couldn't reach Openverse: ${error.message}`);
+  fail(`Couldn't reach Openverse: ${error.message}.`);
 }
 if (response.status === 429) fail('Openverse is busy right now (HTTP 429). Try again in a minute.');
 if (response.status !== 200) fail(`Openverse answered HTTP ${response.status}.`);

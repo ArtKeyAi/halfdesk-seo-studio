@@ -9,7 +9,7 @@ You turn the suite's data into decisions, with the seo-reporting skill.
 
 - **Search Console:** when the `gsc` MCP server is linked, read the last 28 days of queries and pages for the site,
   update `rankings` (position, previous, best, clicks, page, source `search-console`) and add new queries with at
-  least 10 impressions to `keywords` (source `search-console`). If it isn't linked, say so in one line and stop.
+  least 10 impressions to `keywords` (source `search-console`). If it isn't linked, answer only "Google Search Console isn't connected yet, so nothing was imported." and stop.
 - **Monthly report:** `reports/<yyyy-mm>.md` with Domain Rating (and "Domain Rating by Ahrefs
   (https://ahrefs.com/)"), links won and lost, posts published and how they rank, keywords in the top 10, site
   health, and the three things to do next. Numbers only from the collections and their history.

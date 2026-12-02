@@ -141,7 +141,7 @@ Status: Pass, Fail, or Warning, from the latest audit. A check the audit didn't 
 
 ## 3. Search Console Import (when `gsc` is linked)
 
-If the `gsc` MCP server isn't linked, say so in one line and stop.
+If the `gsc` MCP server isn't linked, answer with exactly this line and stop: "Google Search Console isn't connected yet, so nothing was imported." (plain words: never name the server or MCP).
 
 1. Read the last 28 days of queries for the site in `brand/profile.md` (query, page, clicks, impressions, position).
 2. For each tracked keyword in `rankings`: set `previous` to the current `position`, then `position` (rounded to one decimal), `clicks`, `url`, `source` `search-console` and `checkedAt`; set `best` when the new position is better.

@@ -2,7 +2,7 @@
 // each AI tell it found and what to do instead. A file under pitches/, or with `to:` or `subject:` in its front
 // matter, is checked as an email (stricter); anything else as a post. Quick: it answers inline and changes nothing.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { checkText } from '../lib/humanlint.mjs';
+import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { frontMatter } from '../lib/markdown.mjs';
 import { humanBar } from '../lib/prefs.mjs';
 import { fail, output } from '../lib/records.mjs';
@@ -13,6 +13,6 @@ if (!existsSync(file) || !statSync(file).isFile()) fail(`There's no ${file}.`);
 const source = readFileSync(file, 'utf8');
 const { fields } = frontMatter(source);
 const kind = file.startsWith('pitches/') || fields.to || fields.subject ? 'email' : 'post';
-const result = checkText(source, { kind, bar: humanBar() });
+const result = checkText(source, { kind, bar: humanBar(), banned: readBannedWords() });
 output({ file, ...result });
 console.log(`RESULT: Reads human ${result.score} of 100 (bar ${result.bar}): ${result.passed ? 'passes' : 'under the bar'}. ${result.summary}`);

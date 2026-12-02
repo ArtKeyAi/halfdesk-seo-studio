@@ -208,3 +208,27 @@ function runAsync(cwd, name, args, options) {
 }
 
 mkdirSync(join(tmpdir(), 'seo-studio-tests'), { recursive: true });
+
+test('check-text applies the words in brand/voice.md', () => {
+  const voice = '# How we write\n\n## Words we never use\n\n- artisanal\n- craft\n';
+  const dir = scratchSuite({ 'brand/voice.md': voice, 'pitches/.check-text.md': 'Hi Sam,\n\nWe roast artisanal coffee in Leeds and wrote up our grind tests last week.\n\nMaya\n' });
+  const run = runScript(dir, 'check-text', ['pitches/.check-text.md']);
+  assert.equal(run.code, 0, run.stderr);
+  const output = JSON.parse(run.stdout.slice(0, run.stdout.indexOf('\nRESULT:')));
+  assert.ok(output.findings.some((finding) => finding.rule === 'banned-word' && /artisanal/i.test(finding.text)), run.stdout);
+  assert.match(run.result, /word you never use/);
+});
+
+test('unreachable pages: check-links keeps the status and says why, audit-site says it once (no "..")', () => {
+  const dir = scratchSuite();
+  const backlinks = [{ id: 'https://down.example-blog.com/x', url: 'https://down.example-blog.com/x', status: 'pending' }];
+  const links = runScript(dir, 'check-links', [], { records: { backlinks, domains }, fixtures: [{ match: 'nothing-matches', status: 200, body: '' }] });
+  assert.equal(links.code, 0, links.stderr);
+  const note = links.changes[0].fields.note;
+  assert.match(note, /^Couldn't check: /);
+  assert.doesNotMatch(note, /\.\.$/);
+  assert.equal(links.changes[0].fields.status, undefined);
+  const audit = runScript(dir, 'audit-site', ['5'], { records: { domains: [{ id: 'gone.example', domain: 'gone.example', role: 'mine' }] }, fixtures: [{ match: 'nothing-matches', status: 200, body: '' }] });
+  assert.equal(audit.code, 1);
+  assert.match(audit.stderr, /Couldn't reach gone\.example: .+[^.]\. Check the address in your profile\./);
+});

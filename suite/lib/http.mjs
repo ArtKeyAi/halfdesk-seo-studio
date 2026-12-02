@@ -22,8 +22,9 @@ function fixtureFor(url, method) {
 }
 
 export class HttpError extends Error {
+  /** `message` never ends with a full stop: callers end the sentence ("Couldn't reach x: x doesn't resolve."). */
   constructor(message, code) {
-    super(message);
+    super(String(message).replace(/[.\s]+$/, ''));
     this.code = code;
   }
 }

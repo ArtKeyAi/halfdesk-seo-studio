@@ -3,7 +3,7 @@
 // in your settings). Writes both checks, with every finding, to posts/<slug>/checks/seo.json and human.json, and the
 // scores and word count on the post's row.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { checkText } from '../lib/humanlint.mjs';
+import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { frontMatter } from '../lib/markdown.mjs';
 import { humanBar, preferences } from '../lib/prefs.mjs';
 import { domainOf, fail, finish, now, readRecords, upsert } from '../lib/records.mjs';
@@ -22,7 +22,7 @@ const source = readFileSync(file, 'utf8');
 const prefs = preferences();
 const bar = humanBar();
 const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: prefs.postLength, siteDomain: domainOf(mine?.domain ?? mine?.id), folder });
-const human = checkText(source, { kind: 'post', bar });
+const human = checkText(source, { kind: 'post', bar, banned: readBannedWords() });
 const at = now();
 
 mkdirSync(`${folder}/checks`, { recursive: true });

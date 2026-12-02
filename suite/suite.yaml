@@ -508,7 +508,7 @@ workflows:
       With the gsc MCP server, read the last 28 days of queries for the site in brand/profile.md. Update the rankings
       collection (source search-console) with each tracked keyword's position, clicks and page, keeping previous and
       best. Add queries with at least 10 impressions that aren't keywords yet to keywords (source search-console).
-      If the gsc server isn't linked, say so in one line and stop.
+      If the gsc server isn't linked, answer only "Google Search Console isn't connected yet, so nothing was imported." and stop.
     agents: [analyst]
   fix-plan:
     title: Plan fixes
