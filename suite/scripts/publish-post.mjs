@@ -48,7 +48,7 @@ const ready = {
   folder: Boolean(env('PUBLISH_DIR')),
 };
 const target = ready[wanted] ? wanted : ['wordpress', 'ghost', 'folder'].find((name) => ready[name]);
-if (!target) fail('Not published: connect WordPress, Ghost or a publish folder first (Connect). Nothing was sent.');
+if (!target) fail('Not published: connect WordPress, Ghost or a publish folder first (More → Connect). Nothing was sent.');
 
 /** Local images the post uses: the cover in the front matter and every Markdown image with a relative path. */
 const localImages = [...new Set([fields.image, ...[...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((match) => match[1])].filter((src) => src && !/^[a-z]+:/i.test(String(src))).map(String))].filter((src) => existsSync(join(folder, src)));

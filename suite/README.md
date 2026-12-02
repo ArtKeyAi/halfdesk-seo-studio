@@ -34,7 +34,7 @@ planted typos.
 
 1. Import the suite in Halfdesk.
 2. Open it: Home walks you through your site, competitors, voice and the first checks (about two minutes).
-3. Connect what you want in the app's Connect. **Everything is optional**; without connections SEO Studio uses free
+3. Connect what you want in More → Connect. **Everything is optional**; without connections SEO Studio uses free
    sources (autocomplete, Openverse images, public pages, a local crawl) and its own data.
 
 ## Keys

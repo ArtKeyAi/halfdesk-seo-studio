@@ -379,7 +379,7 @@ function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingSta
       </ul>
       <div className="flex flex-col gap-2">
         <span className="text-label">What's connected</span>
-        <p className="text-caption text-fg-secondary">Everything is optional. Without a connection SEO Studio uses free sources; add them any time in the app's Connect.</p>
+        <p className="text-caption text-fg-secondary">Everything is optional. Without a connection SEO Studio uses free sources; add them any time in More → Connect, at the top of this window.</p>
         {connections === null ? (
           <span className="inline-flex items-center gap-2 text-caption text-fg-tertiary">
             <Spinner /> Checking

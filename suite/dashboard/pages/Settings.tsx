@@ -48,7 +48,7 @@ export function Settings() {
           </Button>
         </div>
       </Section>
-      <Section title="Connections" description="All optional. Add or change them in the app's Connect; passwords and tokens never reach this page." actions={<Button size="sm" onClick={check}>Check again</Button>}>
+      <Section title="Connections" description="All optional. Add or change them in More → Connect, at the top of this window; passwords and tokens never reach this page." actions={<Button size="sm" onClick={check}>Check again</Button>}>
         {problem && <Notice tone="failed">{problem}</Notice>}
         {connections === null ? (
           <span className="inline-flex items-center gap-2 text-caption text-fg-tertiary">

@@ -11,7 +11,7 @@ const MAX = 200;
 const STALE_DAYS = 30;
 
 const key = process.env.AHREFS_API_KEY?.trim();
-if (!key) fail('Connect your free Ahrefs API key first (Connect, "Ahrefs API key"): Domain Rating needs it. It uses no API units.');
+if (!key) fail('Connect your free Ahrefs API key first (More → Connect, "Ahrefs API key"): Domain Rating needs it. It uses no API units.');
 if (key.startsWith('dev-placeholder-')) fail("This is the dev kit's placeholder key, so Ahrefs wasn't called. Domain Rating needs a real free key from Ahrefs.");
 
 const records = readRecords();

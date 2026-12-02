@@ -13,7 +13,7 @@ const task = String(process.argv[2] ?? '').trim();
 if (task !== 'rankings' && task !== 'volumes') fail('Say which data to buy: rankings or volumes. Nothing was bought.');
 const login = process.env.DATAFORSEO_LOGIN?.trim();
 const password = process.env.DATAFORSEO_PASSWORD?.trim();
-if (!login || !password || login.startsWith('dev-placeholder-')) fail('Connect your DataForSEO login and password first. Nothing was bought.');
+if (!login || !password || login.startsWith('dev-placeholder-')) fail('Connect your DataForSEO login and password first (More → Connect). Nothing was bought.');
 const auth = `Basic ${Buffer.from(`${login}:${password}`).toString('base64')}`;
 
 const profile = existsSync('brand/profile.md') ? frontMatter(readFileSync('brand/profile.md', 'utf8')).fields : {};

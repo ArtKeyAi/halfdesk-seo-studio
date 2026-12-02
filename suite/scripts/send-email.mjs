@@ -44,7 +44,7 @@ const env = (name) => {
   return value && !value.startsWith('dev-placeholder-') ? value : '';
 };
 const from = env('EMAIL_FROM');
-if (!from) fail('Set "Send outreach as" in Connect (such as "Sam Lee <sam@example.com>"). Nothing was sent.');
+if (!from) fail('Set "Send outreach as" in More → Connect (such as "Sam Lee <sam@example.com>"). Nothing was sent.');
 const text = body.replace(/^\s+/, '').replace(/\r\n/g, '\n');
 
 let via;
@@ -59,7 +59,7 @@ try {
     if (response.status >= 300) throw new Error(`Resend refused it (HTTP ${response.status}): ${response.text.slice(0, 200)}`);
     via = 'Resend';
   } else {
-    if (!env('SMTP_HOST')) throw new Error('Set up a mail server (or a Resend key) in Connect.');
+    if (!env('SMTP_HOST')) throw new Error('Set up a mail server (or a Resend key) in More → Connect.');
     const nodemailer = createRequire(import.meta.url)('../vendor/nodemailer/lib/nodemailer.js');
     const port = Number(env('SMTP_PORT')) || 587;
     const transport = nodemailer.createTransport({
