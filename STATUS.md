@@ -1,13 +1,14 @@
 # Status
 
-**Phase 2/3, 2026-12-01 ~23:00, stopped at a usage limit.** Done and committed: `suite.yaml` (9 collections, posts
-bundle, 14 actions with publish/send/money gates, 16 workflows), all actions with 16 passing tests (`npm test`), SOP,
-7 agents, 9 skills (copied and adapted, attributed), the reads-human checker recalibrated on real human text (default
-bar 86, `test/calibration.md`), 11 dashboard pages plus the onboarding, demo data, README, THIRD_PARTY, `.dsuite`
-packing. `validate` green. Screenshot matrix taken once (`screenshots/`, 83 of 88; reran nothing yet after fixes).
-Test instance: the packed suite imports cleanly (14 scripts, 15 optional keys, no Setup blocker) and opens on the
-onboarding. **Next:** repack, re-import, finish the onboarding in the test instance (forms were just replaced, see
-App issues), rerun `bash tools/screenshots.sh` and review, one real end-to-end run (folder publish), final report.
+**Phase 3 done, 2026-12-02 ~03:00, final report sent.** `validate` green; 16 tests pass (`npm test`); 88 screenshots
+(every page, light and dark, 1024/1280/1920, demo/empty/worst) in `screenshots/`, plus `screenshots/app-*.png` from
+the test app. **Test app (`c92de75` build):** the `.dsuite` imports cleanly (14 scripts, 15 optional keys, no Setup
+blocker), opens on the onboarding, and all four steps work (profile, competitors, voice, first checks: the audit ran;
+Check DR stopped with "connect your free Ahrefs key"). A dashboard-started paid action waited at its money gate
+($0.15 at most) and was rejected. **Real agent:** Codex (GPT-6-Luna) took a short write-check-publish task from the
+chat and started run 3; in Manual mode it stopped at its first permission prompt (reading `brand/` files), which I
+did not approve on the user's behalf, so the run was stopped there and the publish gate wasn't reached by an agent.
+`seo-studio-1.0.0.dsuite` is packed. Blockers: none.
 
 ## App issues
 

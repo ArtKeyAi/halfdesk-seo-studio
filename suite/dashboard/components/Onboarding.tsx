@@ -352,7 +352,7 @@ function ChecksStep({ state, onBack, onStarted, onDone }: { state: OnboardingSta
                 {run && (run.status === 'running' || run.status === 'waiting') ? <Spinner /> : isStarted ? <StatusDot tone={run?.status === 'failed' ? 'failed' : 'running'} /> : <StatusDot tone="idle" />}
               </span>
               <span className="min-w-0 flex-1 text-body">{check.label}</span>
-              <span className="text-caption text-fg-tertiary">{skipped ? 'Needs a main topic' : isStarted ? (run?.status === 'failed' ? 'Failed: see the run' : run && run.status !== 'completed' ? 'Running' : 'Started') : 'Not started'}</span>
+              <span className="text-caption text-fg-tertiary">{skipped ? 'Needs a main topic' : isStarted ? (run?.status === 'failed' ? 'Failed: see the run' : run?.status === 'completed' ? 'Done' : run ? 'Running' : 'Started') : 'Not started'}</span>
             </li>
           );
         })}
