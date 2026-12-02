@@ -91,7 +91,7 @@ function Studio({ domain, name }: { domain: string; name: string }) {
           }
           trend={drPoints.length > 1 ? <Sparkline values={drPoints.slice(-26).map((point) => point.value as number)} label="Domain Rating, last six months" /> : undefined}
         />
-        <Metric label="Links won" value={formatCount(liveRows.length)} hint={`From ${referring.toLocaleString('en-US')} ${referring === 1 ? 'site' : 'sites'}${lostLately ? ` · ${lostLately} lost in 30 days` : ''}`} />
+        <Metric label="Links won" value={formatCount(liveRows.length)} hint={`From ${referring.toLocaleString('en-US')} ${referring === 1 ? 'site' : 'sites'}${lostLately ? ` · ${lostLately} lost` : ''}`} />
         <Metric label="Posts published" value={formatCount(publishedRows.length)} hint={publishedMonth ? `${publishedMonth} in the last 30 days` : 'None in the last 30 days'} />
         <Metric label="Keywords in the top 10" value={ranked.length === 0 ? DASH : formatCount(top10)} hint={ranked.length === 0 ? 'Track rankings to see it' : `Of ${ranked.length} tracked`} />
         <Metric

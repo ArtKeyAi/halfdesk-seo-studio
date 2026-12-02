@@ -243,8 +243,9 @@ export function LinkBuilding() {
       <AddProspect
         open={adding}
         onOpenChange={setAdding}
-        onAdded={(id) => {
-          setShownId(id);
+        existing={new Set(rows.flatMap((row) => [row.id, str(row.fields.url)]))}
+        onShow={(id) => {
+          setShownId(rows.find((row) => row.id === id || str(row.fields.url) === id)?.id ?? id);
           setOpen(true);
         }}
       />
@@ -319,7 +320,7 @@ function ProspectDetail({ row, emails, onOpenEmail }: { row: RecordRow; emails: 
 const EMPTY_PROSPECT = { url: '', kind: 'resource page', target: '', contact: '' };
 
 /** Adds one page you already know could link to you, as Find prospects would (status found). Empties itself on close and on add. */
-function AddProspect({ open, onOpenChange, onAdded }: { open: boolean; onOpenChange: (open: boolean) => void; onAdded: (id: string) => void }) {
+function AddProspect({ open, onOpenChange, existing, onShow }: { open: boolean; onOpenChange: (open: boolean) => void; existing: Set<string>; onShow: (id: string) => void }) {
   const [form, setForm] = useState(EMPTY_PROSPECT);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -346,11 +347,17 @@ function AddProspect({ open, onOpenChange, onAdded }: { open: boolean; onOpenCha
       setProblem("The email doesn't look right; leave it empty and Find contact looks for one.");
       return;
     }
+    if (existing.has(url)) {
+      // Already a prospect: open it rather than send it back to found.
+      close(false);
+      onShow(url);
+      return;
+    }
     setBusy(true);
     setProblem(null);
     try {
       await upsertRecord({ collection: 'prospects', id: url, fields: { url, domain: hostOf(url), kind: form.kind, status: 'found', ...(target ? { target } : {}), ...(contact ? { contact } : {}) } });
-      onAdded(url);
+      onShow(url);
       close(false);
     } catch (error) {
       setProblem(reason(error));

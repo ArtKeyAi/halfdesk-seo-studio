@@ -122,7 +122,8 @@ function SiteStep({ state, onDone }: { state: OnboardingState | null; onDone: (d
       const lines = [`domain: ${domain}`, name.trim() && `name: ${yamlText(name)}`, offer.trim() && `offer: ${yamlText(offer)}`, audience.trim() && `audience: ${yamlText(audience)}`, location.trim() && `location: ${yamlText(location)}`, seed.trim() && `topic: ${yamlText(seed)}`].filter(Boolean);
       await writeFile({
         path: 'brand/profile.md',
-        // The fields hold what was typed; the body is left for the strategist, so Voice doesn't show it twice.
+        // The fields hold what was typed; the body starts with the name only, so Voice doesn't show offer and audience
+        // twice. The person adds to it on Voice.
         text: `---\n${lines.join('\n')}\n---\n\n# ${name.trim() || domain}\n`,
       });
       await upsertRecord({ collection: 'domains', id: domain, fields: { domain, role: 'mine', ...(name.trim() ? { name: name.trim() } : {}) } });

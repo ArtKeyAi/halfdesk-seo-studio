@@ -120,7 +120,7 @@ export function Keywords() {
       <Sheet open={open && shown !== null} onOpenChange={setOpen} title={shown ? termOf(shown) : ''} description={shown ? `${str(shown.fields.cluster) || 'No cluster'} · ${sentence(shown.fields.status)}` : undefined} size="lg" actions={shown ? <KeywordVerb row={shown} /> : undefined}>
         {shown && <KeywordEditor key={shown.id} row={shown} />}
       </Sheet>
-      <AddKeyword open={adding} onOpenChange={setAdding} clusters={[...new Set(live.map((row) => str(row.fields.cluster)).filter(Boolean))]} onAdded={(id) => setShownId(id)} />
+      <AddKeyword open={adding} onOpenChange={setAdding} clusters={[...new Set(live.map((row) => str(row.fields.cluster)).filter(Boolean))]} existing={new Set(rows.map((row) => row.id))} onOpen={openRow} rows={rows} />
     </Page>
   );
 }
@@ -155,7 +155,8 @@ function KeywordList({ rows, loading, selectedId, onOpen }: { rows: RecordRow[];
   );
 }
 
-function KeywordTable({ rows, loading, selectedId, onOpen, empty, cluster = true }: { rows: RecordRow[]; loading?: boolean; selectedId: string | null; onOpen: (row: RecordRow) => void; empty: string; cluster?: boolean }) {
+/** `narrow`: inside a cluster's sheet (720 px), only the keyword, its numbers, its status and its verb. */
+function KeywordTable({ rows, loading, selectedId, onOpen, empty, narrow = false }: { rows: RecordRow[]; loading?: boolean; selectedId: string | null; onOpen: (row: RecordRow) => void; empty: string; narrow?: boolean }) {
   return (
     <Table<RecordRow>
       rows={loading ? undefined : rows}
@@ -167,11 +168,15 @@ function KeywordTable({ rows, loading, selectedId, onOpen, empty, cluster = true
       limit={50}
       columns={[
         { key: 'term', title: 'Keyword', value: termOf, render: termOf },
-        ...(cluster ? [{ key: 'cluster', title: 'Cluster', value: (row: RecordRow) => str(row.fields.cluster), render: (row: RecordRow) => str(row.fields.cluster) || <span className="text-fg-tertiary">{DASH}</span> }] : []),
-        { key: 'intent', title: 'Intent', width: '120px', value: (row) => str(row.fields.intent), render: (row) => sentence(row.fields.intent) },
+        ...(narrow
+          ? []
+          : [
+              { key: 'cluster', title: 'Cluster', value: (row: RecordRow) => str(row.fields.cluster), render: (row: RecordRow) => str(row.fields.cluster) || <span className="text-fg-tertiary">{DASH}</span> },
+              { key: 'intent', title: 'Intent', width: '120px', value: (row: RecordRow) => str(row.fields.intent), render: (row: RecordRow) => sentence(row.fields.intent) },
+            ]),
         { key: 'volume', title: 'Searches', numeric: true, width: '96px', value: (row) => num(row.fields.volume), render: (row) => (num(row.fields.volume) === null ? DASH : formatCount(num(row.fields.volume) as number)) },
         { key: 'difficulty', title: 'Difficulty', numeric: true, width: '96px', value: (row) => num(row.fields.difficulty), render: (row) => (num(row.fields.difficulty) === null ? DASH : String(num(row.fields.difficulty))) },
-        { key: 'priority', title: 'Priority', width: '88px', value: (row) => PRIORITY_ORDER[str(row.fields.priority)] ?? 1, render: (row) => sentence(row.fields.priority) },
+        ...(narrow ? [] : [{ key: 'priority', title: 'Priority', width: '88px', value: (row: RecordRow) => PRIORITY_ORDER[str(row.fields.priority)] ?? 1, render: (row: RecordRow) => sentence(row.fields.priority) }]),
         { key: 'status', title: 'Status', width: '112px', value: (row) => STATUS_ORDER[str(row.fields.status)] ?? 0, render: (row) => <Status value={row.fields.status} /> },
         { key: 'actions', title: '', sortable: false, sticky: true, width: '120px', render: (row) => <KeywordVerb row={row} /> },
       ]}
@@ -182,7 +187,7 @@ function KeywordTable({ rows, loading, selectedId, onOpen, empty, cluster = true
 
 /** One keyword's fields, editable in place, and its history. */
 function KeywordEditor({ row }: { row: RecordRow }) {
-  const initial = {
+  const live = {
     cluster: str(row.fields.cluster),
     intent: str(row.fields.intent) || 'informational',
     priority: str(row.fields.priority) || 'medium',
@@ -190,27 +195,33 @@ function KeywordEditor({ row }: { row: RecordRow }) {
     volume: num(row.fields.volume) === null ? '' : String(num(row.fields.volume)),
     difficulty: num(row.fields.difficulty) === null ? '' : String(num(row.fields.difficulty)),
   };
-  const [form, setForm] = useState(initial);
+  type Key = keyof typeof live;
+  const [edits, setEdits] = useState<Partial<Record<Key, string>>>({});
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
-  const set = (key: keyof typeof initial) => (value: string) => {
-    setForm({ ...form, [key]: value });
+  const form = { ...live, ...edits };
+  const set = (key: Key) => (value: string) => {
+    setEdits({ ...edits, [key]: value });
     setSaved(false);
   };
-  const changed = (Object.keys(initial) as Array<keyof typeof initial>).some((key) => form[key] !== initial[key]);
+  const touched = (Object.keys(edits) as Key[]).filter((key) => edits[key] !== live[key]);
+  const changed = touched.length > 0;
   const numberOf = (text: string) => (text.trim() === '' ? null : Number(text));
   const save = async () => {
+    if (!changed) return;
     const volume = numberOf(form.volume);
     const difficulty = numberOf(form.difficulty);
     if ((volume !== null && (!Number.isFinite(volume) || volume < 0)) || (difficulty !== null && (!Number.isFinite(difficulty) || difficulty < 0 || difficulty > 100))) {
       setProblem('Searches is a whole number; difficulty is 0 to 100.');
       return;
     }
+    const value = { cluster: form.cluster.trim(), intent: form.intent, priority: form.priority, status: form.status, volume, difficulty };
     setBusy(true);
     setProblem(null);
     try {
-      await upsertRecord({ collection: 'keywords', id: row.id, fields: { cluster: form.cluster.trim(), intent: form.intent, priority: form.priority, status: form.status, volume, difficulty } });
+      await upsertRecord({ collection: 'keywords', id: row.id, fields: Object.fromEntries(touched.map((key) => [key, value[key]])) });
+      setEdits({});
       setSaved(true);
     } catch (error) {
       setProblem(reason(error));
@@ -249,7 +260,7 @@ function KeywordEditor({ row }: { row: RecordRow }) {
           <Button
             variant="ghost"
             onClick={() => {
-              setForm(initial);
+              setEdits({});
               setProblem(null);
             }}
           >
@@ -268,7 +279,7 @@ function KeywordEditor({ row }: { row: RecordRow }) {
 const EMPTY_KEYWORD = { term: '', cluster: '', intent: 'informational', priority: 'medium' };
 
 /** Adds one keyword by hand, as Find keywords would (source manual, status new). Empties itself on close and on add. */
-function AddKeyword({ open, onOpenChange, clusters, onAdded }: { open: boolean; onOpenChange: (open: boolean) => void; clusters: string[]; onAdded: (id: string) => void }) {
+function AddKeyword({ open, onOpenChange, clusters, existing, rows, onOpen }: { open: boolean; onOpenChange: (open: boolean) => void; clusters: string[]; existing: Set<string>; rows: RecordRow[]; onOpen: (row: RecordRow) => void }) {
   const [form, setForm] = useState(EMPTY_KEYWORD);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -285,11 +296,17 @@ function AddKeyword({ open, onOpenChange, clusters, onAdded }: { open: boolean; 
       setProblem('Type the keyword, the way people search for it.');
       return;
     }
+    const known = existing.has(term) ? rows.find((row) => row.id === term) : undefined;
+    if (known) {
+      // Already tracked: open it rather than reset its status, cluster and source.
+      close(false);
+      onOpen(known);
+      return;
+    }
     setBusy(true);
     setProblem(null);
     try {
       await upsertRecord({ collection: 'keywords', id: term, fields: { term, cluster: form.cluster.trim(), intent: form.intent, priority: form.priority, source: 'manual', status: 'new' } });
-      onAdded(term);
       close(false);
     } catch (error) {
       setProblem(reason(error));
@@ -376,7 +393,7 @@ function Clusters({ rows, selectedId, onOpen }: { rows: RecordRow[]; selectedId:
         {shown && (
           <KeywordTable
             rows={groups.get(shown.name) ?? []}
-            cluster={false}
+            narrow
             selectedId={selectedId}
             onOpen={(row) => {
               setOpen(false);
