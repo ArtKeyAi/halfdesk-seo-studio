@@ -192,6 +192,11 @@ test('send-email sends through SMTP, marks it sent and refuses a template email'
     assert.equal(refused.code, 1);
     assert.match(refused.stderr, /Not sent: it reads human/);
     assert.equal(sink.messages.length, 1);
+    // An approval names the address it approved: an email that goes elsewhere now isn't sent.
+    const moved = await runAsync(dir, 'send-email', ['cafeculture-2', 'someone@else.example', ''], { records: { ...records, outreach: [{ ...records.outreach[0], id: 'cafeculture-2', status: 'draft' }] }, env });
+    assert.equal(moved.code, 1);
+    assert.match(moved.stderr, /Not sent: the email now goes to \S+@\S+, not someone@else\.example as approved/);
+    assert.equal(sink.messages.length, 1);
   } finally {
     await sink.close();
   }

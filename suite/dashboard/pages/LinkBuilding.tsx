@@ -231,7 +231,8 @@ export function LinkBuilding() {
               <ActionButton name="check-text" inputs={{ file: str(email.fields.file) || `pitches/${email.id}.md` }}>
                 Check text
               </ActionButton>
-              <ActionButton name="send-email" inputs={{ id: email.id }} variant="primary">
+              {/* To and Subject show on the approval, and the email goes out only if it still matches them. */}
+              <ActionButton name="send-email" inputs={{ id: email.id, to: str(email.fields.to), subject: str(email.fields.subject) }} variant="primary">
                 Send
               </ActionButton>
             </div>

@@ -372,9 +372,11 @@ actions:
     title: Send email
     description: Sends one outreach email by your mail server or Resend. It refuses an email under the reads-human bar.
     run: scripts/send-email.mjs
-    args: ['{{inputs.id}}']
+    args: ['{{inputs.id}}', '{{inputs.to}}', '{{inputs.subject}}']
     inputs:
       id: { type: text, title: Email, required: true }
+      to: { type: text, title: To, description: "The address you approve: shown on the approval, and sent only if the email still goes there." }
+      subject: { type: text, title: Subject, description: "The subject you approve: shown on the approval, and sent only if the email still has it." }
     gate: { kind: send, label: Send the outreach email }
     keys: [SMTP_PASSWORD, RESEND_API_KEY]
     timeout: 120
@@ -484,15 +486,16 @@ workflows:
       pitches/<id>-<step>.md (id: the prospect's domain and page, as a short slug), with to, subject, step and
       sendAfter (step 1 today, step 2 four days later, step 3 ten days later) in each file's front matter, and add each
       one to the outreach collection with status draft. Have the humanizer check each email with check-text and revise
-      until it passes the bar. Then run send-email for step 1: it waits for the user's approval.
+      until it passes the bar. Then run send-email for step 1 with its id, to and subject: it waits for the user's
+      approval, which shows them.
     agents: [outreach-writer, humanizer]
   follow-ups:
     title: Send follow-ups
     description: Sends the follow-up emails that are due, each after your approval. A reply stops a sequence.
     instructions: >-
       For each outreach row with status draft and step above 1 whose sendAfter is today or earlier: if its prospect's
-      status is replied, won or lost, set the email's status to stopped. Otherwise run send-email for it, which waits
-      for the user's approval.
+      status is replied, won or lost, set the email's status to stopped. Otherwise run send-email for it with its id, to
+      and subject, which waits for the user's approval.
   competitor-gap:
     title: Find content gaps
     description: Compares a competitor's pages with your keywords and posts, and adds the gaps to Keywords.
