@@ -18,7 +18,7 @@ import {
   useRecordHistory,
   Input,
   type RecordHistoryEntry,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Attribution } from '../components/Attribution';
 import { DASH, domainOf, formatDay, num, sentence, signed, str, today } from '../components/util';

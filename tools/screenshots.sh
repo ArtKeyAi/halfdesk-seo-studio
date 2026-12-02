@@ -5,11 +5,11 @@ PAGES="home keywords content links backlinks authority rankings health voice act
 for page in $PAGES; do
   for theme in light dark; do
     for width in 1024 1280 1920; do
-      npx dashagent screenshot --page "$page" --width "$width" --height 1080 --theme "$theme" --out "screenshots/$page-demo-$theme-$width.png" --json > /dev/null 2>&1 || echo "failed: $page $theme $width"
+      npx halfdesk screenshot --page "$page" --width "$width" --height 1080 --theme "$theme" --out "screenshots/$page-demo-$theme-$width.png" --json > /dev/null 2>&1 || echo "failed: $page $theme $width"
     done
   done
   for data in empty worst; do
-    npx dashagent screenshot --page "$page" --data "$data" --width 1280 --height 1080 --out "screenshots/$page-$data-light-1280.png" --json > /dev/null 2>&1 || echo "failed: $page $data"
+    npx halfdesk screenshot --page "$page" --data "$data" --width 1280 --height 1080 --out "screenshots/$page-$data-light-1280.png" --json > /dev/null 2>&1 || echo "failed: $page $data"
   done
 done
 echo done

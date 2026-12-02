@@ -1,4 +1,4 @@
-import { Badge, Meter, StatusDot } from '@dashagent/dashboard';
+import { Badge, Meter, StatusDot } from '@halfdesk/dashboard';
 import { DASH } from './util';
 
 export interface HumanFinding {

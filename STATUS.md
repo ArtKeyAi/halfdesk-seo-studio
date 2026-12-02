@@ -14,7 +14,7 @@ did not approve on the user's behalf, so the run was stopped there and the publi
 
 - **Dashboard forms are dead in the app** (found 2026-12-01 in the test instance): the dashboard frame is sandboxed
   without `allow-forms`, so `<form onSubmit>` never fires ("Blocked form submission … 'allow-forms' permission is not
-  set" in the frame's console). `dashagent dev` didn't show it, and AUTHORING.md doesn't say it. Worked around: no
+  set" in the frame's console). `halfdesk dev` didn't show it, and AUTHORING.md doesn't say it. Worked around: no
   `<form>`, buttons with onClick and Enter handling. Not reported to the orchestrator yet.
 
 - **`proposeSchedule` drops action targets** (reported to the orchestrator 2026-12-01). `packages/dashboard/src/react/

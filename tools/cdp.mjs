@@ -1,11 +1,11 @@
-// Drives a Dashagent test instance over the DevTools protocol (Node's own WebSocket, no dependencies).
+// Drives a Halfdesk test instance over the DevTools protocol (Node's own WebSocket, no dependencies).
 //   node tools/cdp.mjs <port> targets
 //   node tools/cdp.mjs <port> eval <target-match> "<js expression>"
 //   node tools/cdp.mjs <port> shot <target-match> <out.png>
 //   node tools/cdp.mjs <port> keys <target-match> "<text>" | key <target-match> <Enter|Escape|Tab|ctrl+1|...>
 //   node tools/cdp.mjs <port> click <target-match> "<css selector or text:Button label>"
 // <target-match> is a substring of a target's url or title (the main window: "index.html"; a dashboard: "dashboard").
-// For the test instance only (suites\_app\start-test-instance.ps1); never point it at the user's own Dashagent.
+// For the test instance only (suites\_app\start-test-instance.ps1); never point it at the user's own Halfdesk.
 import { writeFileSync } from 'node:fs';
 
 const [port, command, match, ...rest] = process.argv.slice(2);

@@ -1,4 +1,4 @@
-import { Button, Notice, Page, Parameters, runAction, Schedules, Section, Spinner, StatusDot, usePages, writeJsonFile } from '@dashagent/dashboard';
+import { Button, Notice, Page, Parameters, runAction, Schedules, Section, Spinner, StatusDot, usePages, writeJsonFile } from '@halfdesk/dashboard';
 import { useEffect, useState } from 'react';
 import { ScheduleButton } from '../components/ScheduleButton';
 import { str, useMine } from '../components/util';

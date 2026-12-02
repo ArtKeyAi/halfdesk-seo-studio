@@ -1,5 +1,5 @@
-// The app's records contract for script actions: rows in from DASHAGENT_RECORDS_IN (JSON, `{ collection: [ { id,
-// ...fields } ] }`), changes out to DASHAGENT_RECORDS_OUT (JSONL, one `{ collection, op, id, fields }` per line), and
+// The app's records contract for script actions: rows in from HALFDESK_RECORDS_IN (JSON, `{ collection: [ { id,
+// ...fields } ] }`), changes out to HALFDESK_RECORDS_OUT (JSONL, one `{ collection, op, id, fields }` per line), and
 // the result as a `RESULT:` line. Every script in SEO Studio goes through here.
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -11,7 +11,7 @@ export function fail(message) {
 
 /** The collections' rows, by collection name; `{}` when the app gave none. */
 export function readRecords() {
-  const input = process.env.DASHAGENT_RECORDS_IN;
+  const input = process.env.HALFDESK_RECORDS_IN;
   if (!input) return {};
   try {
     return JSON.parse(readFileSync(input, 'utf8'));
@@ -31,12 +31,12 @@ export function remove(collection, id) {
   queued.push({ collection, op: 'delete', id: String(id) });
 }
 
-/** Writes the queued changes. Without DASHAGENT_RECORDS_OUT (a script run by hand) they're printed instead. */
+/** Writes the queued changes. Without HALFDESK_RECORDS_OUT (a script run by hand) they're printed instead. */
 export function flush() {
   if (queued.length === 0) return;
   const lines = queued.map((line) => `${JSON.stringify(line)}\n`).join('');
   queued.length = 0;
-  const out = process.env.DASHAGENT_RECORDS_OUT;
+  const out = process.env.HALFDESK_RECORDS_OUT;
   if (out) appendFileSync(out, lines);
   else process.stdout.write(lines);
 }
@@ -81,9 +81,9 @@ export function slugify(text, max = 60) {
   return slug.length <= max ? slug : slug.slice(0, max).replace(/-[^-]*$/, '') || slug.slice(0, max);
 }
 
-/** The action's structured output: DASHAGENT_OUTPUT's file in the app (the dashboard reads it), else printed. */
+/** The action's structured output: HALFDESK_OUTPUT's file in the app (the dashboard reads it), else printed. */
 export function output(value) {
-  const file = process.env.DASHAGENT_OUTPUT;
+  const file = process.env.HALFDESK_OUTPUT;
   if (file) writeFileSync(file, JSON.stringify(value));
   else console.log(JSON.stringify(value, null, 2));
 }

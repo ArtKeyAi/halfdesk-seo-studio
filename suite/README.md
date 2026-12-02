@@ -2,7 +2,7 @@
 
 Your whole organic growth in one place: keywords and a content calendar, blog posts written end to end that read
 human, link building with outreach, and your backlinks, Domain Rating, rankings and site health tracked over time.
-An AI Suite for [Dashagent](https://github.com/ArtKeyAi/dashagent): it runs on the agent you already use (Claude Code,
+An AI Suite for [Halfdesk](https://github.com/ArtKeyAi/halfdesk): it runs on the agent you already use (Claude Code,
 Codex, OpenCode or Antigravity), on your computer.
 
 ## What it does
@@ -32,7 +32,7 @@ planted typos.
 
 ## Setup
 
-1. Import the suite in Dashagent.
+1. Import the suite in Halfdesk.
 2. Open it: Home walks you through your site, competitors, voice and the first checks (about two minutes).
 3. Connect what you want in the app's Connect. **Everything is optional**; without connections SEO Studio uses free
    sources (autocomplete, Openverse images, public pages, a local crawl) and its own data.

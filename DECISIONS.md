@@ -32,7 +32,7 @@
     Replies aren't read (no mailbox access); the user marks a prospect Replied, Won or Lost on Link building.
 11. **Images from Openverse** (free, no key): only CC0, public-domain and CC BY images, saved with their credit, which
     goes into the caption. No image generation (it would need a paid key).
-12. **Demo data isn't packed.** `data/` holds a synthetic business for `dashagent dev` and screenshots; the `.dsuite`
+12. **Demo data isn't packed.** `data/` holds a synthetic business for `halfdesk dev` and screenshots; the `.dsuite`
     ships without data (as `pack` does), so a new install starts on the onboarding.
 13. **The DR response shape is confirmed second-hand.** A shared lesson (bhived, 2026-11) reports a live 200 of
     `{"domain_rating":{"domain_rating":92.0,"license":"http://ahrefs.com/legal/domain-rating-license"}}`, zero API
@@ -54,4 +54,4 @@
 19. **Schedules target actions directly** since the kit fix (`5566454`); the one-step workflows are gone. Only
     `follow-ups` is a scheduled workflow, because it needs judgement.
 20. **The licence notices travel inside the `.dsuite`.** `tools/pack.mjs` copies `THIRD_PARTY.md` and `third_party/`
-    into `suite/` before `dashagent pack`; the masters stay at the top, as the rules say.
+    into `suite/` before `halfdesk pack`; the masters stay at the top, as the rules say.

@@ -1,4 +1,4 @@
-import { Button, proposeSchedule, useSchedules } from '@dashagent/dashboard';
+import { Button, proposeSchedule, useSchedules } from '@halfdesk/dashboard';
 import { useState, type ReactNode } from 'react';
 
 /**

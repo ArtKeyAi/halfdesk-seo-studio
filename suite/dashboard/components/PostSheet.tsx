@@ -1,4 +1,4 @@
-import { ActionButton, BundleView, DocumentView, Notice, Sheet, Skeleton, Tabs, TabsContent, TabsList, TabsTrigger, useFiles, useJsonFile, WorkflowButton, type RecordRow } from '@dashagent/dashboard';
+import { ActionButton, BundleView, DocumentView, Notice, Sheet, Skeleton, Tabs, TabsContent, TabsList, TabsTrigger, useFiles, useJsonFile, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
 import { HumanFindings, SeoFindings, type HumanCheck, type SeoCheck } from './Findings';
 import { Status } from './Status';
 import { formatDay, str } from './util';

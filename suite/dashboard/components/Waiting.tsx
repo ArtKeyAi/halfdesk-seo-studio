@@ -1,4 +1,4 @@
-import { GateCard, Section, useApprovals, type GateKind } from '@dashagent/dashboard';
+import { GateCard, Section, useApprovals, type GateKind } from '@halfdesk/dashboard';
 
 /** The gates of some kinds as decision cards, on the page where the decision is ("Ready to publish" on Content). */
 export function Waiting({ kinds, title, description }: { kinds: GateKind[]; title: string; description?: string }) {

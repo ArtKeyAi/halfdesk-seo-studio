@@ -15,7 +15,7 @@ import {
   useCollection,
   useRecordHistory,
   type RecordHistoryEntry,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Attribution } from '../components/Attribution';
 import { ScheduleButton } from '../components/ScheduleButton';

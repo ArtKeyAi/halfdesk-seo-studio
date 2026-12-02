@@ -1,14 +1,14 @@
 {
   "name": "seo-studio",
   "private": true,
-  "description": "SEO Studio: an AI Suite for Dashagent. The suite is in suite/.",
+  "description": "SEO Studio: an AI Suite for Halfdesk. The suite is in suite/.",
   "scripts": {
-    "validate": "dashagent validate",
-    "dev": "dashagent dev",
-    "pack": "dashagent pack",
+    "validate": "halfdesk validate",
+    "dev": "halfdesk dev",
+    "pack": "halfdesk pack",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
-    "dashagent": "file:../../app/packages/cli/out/dashagent-0.1.0.tgz"
+    "halfdesk": "file:../../app/packages/cli/out/halfdesk-0.1.0.tgz"
   }
 }

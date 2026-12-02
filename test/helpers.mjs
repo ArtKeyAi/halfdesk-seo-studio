@@ -1,5 +1,5 @@
-// Runs a suite script the way the app does: cwd is suite/, the records come in through DASHAGENT_RECORDS_IN and go
-// out through DASHAGENT_RECORDS_OUT, and the network is replaced by fixtures (SEO_STUDIO_FIXTURES) or local test
+// Runs a suite script the way the app does: cwd is suite/, the records come in through HALFDESK_RECORDS_IN and go
+// out through HALFDESK_RECORDS_OUT, and the network is replaced by fixtures (SEO_STUDIO_FIXTURES) or local test
 // servers (SEO_STUDIO_ALLOW_LOCAL). Never a real key: placeholders that look like keys.
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -44,7 +44,7 @@ export function runScript(cwd, name, args = [], { records = {}, env = {}, fixtur
   const result = spawnSync(process.execPath, [join('scripts', `${name}.mjs`), ...args], {
     cwd,
     encoding: 'utf8',
-    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, DASHAGENT_RECORDS_IN: recordsIn, DASHAGENT_RECORDS_OUT: recordsOut, ...fixtureEnv, ...env },
+    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, HALFDESK_RECORDS_IN: recordsIn, HALFDESK_RECORDS_OUT: recordsOut, ...fixtureEnv, ...env },
     timeout: 60_000,
   });
   const changes = readFileSync(recordsOut, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));

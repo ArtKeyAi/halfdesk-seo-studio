@@ -14,7 +14,7 @@ import {
   TrendingUpIcon,
   useApprovals,
   UsersIcon,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { Activity } from './pages/Activity';
 import { Authority } from './pages/Authority';
 import { Backlinks } from './pages/Backlinks';

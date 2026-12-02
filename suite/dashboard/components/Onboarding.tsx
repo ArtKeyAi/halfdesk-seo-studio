@@ -17,7 +17,7 @@ import {
   writeFile,
   writeJsonFile,
   type RunInfo,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useEffect, useState, type ReactNode } from 'react';
 import { domainOf } from './util';
 

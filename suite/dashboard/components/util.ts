@@ -1,4 +1,4 @@
-import { useCollection, type RecordRow } from '@dashagent/dashboard';
+import { useCollection, type RecordRow } from '@halfdesk/dashboard';
 
 /** An unset value, as tables show it. */
 export const DASH = '–';

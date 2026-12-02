@@ -1,4 +1,4 @@
-import { StatusDot, type StatusTone } from '@dashagent/dashboard';
+import { StatusDot, type StatusTone } from '@halfdesk/dashboard';
 
 export interface Stage {
   id: string;

@@ -1,4 +1,4 @@
-import { formatCount, Metric, Metrics, Notice, Page, SearchInput, Segmented, Table, Toolbar, useCollection, WorkflowButton, type RecordRow } from '@dashagent/dashboard';
+import { formatCount, Metric, Metrics, Notice, Page, SearchInput, Segmented, Table, Toolbar, useCollection, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Calendar } from '../components/Calendar';
 import { PostSheet } from '../components/PostSheet';

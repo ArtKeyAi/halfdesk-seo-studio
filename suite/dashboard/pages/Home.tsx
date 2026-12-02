@@ -20,7 +20,7 @@ import {
   WorkflowButton,
   type RecordRow,
   type StatusTone,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { Attribution } from '../components/Attribution';
 import { Onboarding, type OnboardingState } from '../components/Onboarding';
 import { DASH, formatDay, num, signed, str, timeOf, today, useMine } from '../components/util';

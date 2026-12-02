@@ -121,7 +121,7 @@ Charts come from each row's history (`seriesFromHistory`): DR per domain, positi
 | `send-email` | **send** "Send the outreach email" | `SMTP_PASSWORD`, `RESEND_API_KEY` (reserved) | SMTP (vendored nodemailer, MIT-0) or Resend. Refuses an email under the reads-human bar; marks the outreach row sent and schedules the follow-up |
 | `buy-data` | **money** "Buy data from DataForSEO" · at most $0.15 a run | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` (reserved) | Rankings (Google organic, live, depth 30, ≤25 keywords) or search volumes (one task, ≤1,000 keywords) |
 
-Every script reads rows from `DASHAGENT_RECORDS_IN`, writes changes to `DASHAGENT_RECORDS_OUT`, prints a `RESULT:`
+Every script reads rows from `HALFDESK_RECORDS_IN`, writes changes to `HALFDESK_RECORDS_OUT`, prints a `RESULT:`
 line, and makes every request through one module (`lib/http.mjs`) that the tests replace with fixtures. No
 test-only key goes into `suite.yaml`. Script tests run against a local test site (port 9611), a fake WordPress (9612)
 and a fake SMTP server (9613), all under the dev project's `test/`, never in the suite.
@@ -239,7 +239,7 @@ link building with outreach, Home with the onboarding.
 **Cut line:** if time runs short, these go first, in this order, and the plan and README say so: `buy-data`,
 `refresh-post`, `monthly-report`, `fix-plan`, `find-broken-links`, `competitor-pages` (and `competitor-gap`).
 
-- [x] T1. `dashagent new` the project; `suite.yaml` with keys, domains, collections, bundle, actions, workflows,
+- [x] T1. `halfdesk new` the project; `suite.yaml` with keys, domains, collections, bundle, actions, workflows,
       parameters, MCP; `validate` green.
 - [x] T2. SOP (`AGENTS.md`), seven agents, skills (copied and adapted), `rules/ai-tells.json`.
 - [x] T3. Script library: `lib/{records,http,html,humanlint,seo}.mjs`, with tests (`node --test`).
@@ -254,4 +254,4 @@ link building with outreach, Home with the onboarding.
 - [ ] T9. One real end-to-end run on a free or fake path with Codex or OpenCode, gates holding: Write a post for one
       keyword on the test instance, publishing to a folder (`PUBLISH_DIR` under `.test\`), with the publish gate
       rejected once and approved once; plus Pitch with `send-email` to the fake SMTP server, the send gate held.
-- [x] T10. `README.md`, `THIRD_PARTY.md`, `dashagent pack`, final report to the orchestrator.
+- [x] T10. `README.md`, `THIRD_PARTY.md`, `halfdesk pack`, final report to the orchestrator.

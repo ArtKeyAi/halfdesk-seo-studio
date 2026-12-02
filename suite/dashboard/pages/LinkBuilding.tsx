@@ -14,7 +14,7 @@ import {
   useCollection,
   WorkflowButton,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Attribution } from '../components/Attribution';
 import { Pipeline } from '../components/Pipeline';

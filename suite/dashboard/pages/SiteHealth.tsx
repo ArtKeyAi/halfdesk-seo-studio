@@ -18,7 +18,7 @@ import {
   useJsonFile,
   WorkflowButton,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { ScheduleButton } from '../components/ScheduleButton';
 import { DASH, formatDay, num, shortUrl, str } from '../components/util';

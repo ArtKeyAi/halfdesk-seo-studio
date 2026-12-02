@@ -15,7 +15,7 @@ import {
   useFile,
   useJsonFile,
   writeFile,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { HumanFindings, type HumanCheck } from '../components/Findings';
 

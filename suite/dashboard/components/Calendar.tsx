@@ -1,4 +1,4 @@
-import { Button, ChevronLeftIcon, ChevronRightIcon, StatusDot, type RecordRow } from '@dashagent/dashboard';
+import { Button, ChevronLeftIcon, ChevronRightIcon, StatusDot, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { str, today } from './util';
 

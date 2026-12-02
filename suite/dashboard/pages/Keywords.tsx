@@ -1,4 +1,4 @@
-import { formatCount, Metric, Metrics, Notice, Page, RecordTable, Section, Segmented, Sheet, Table, useCollection, WorkflowButton, type RecordRow } from '@dashagent/dashboard';
+import { formatCount, Metric, Metrics, Notice, Page, RecordTable, Section, Segmented, Sheet, Table, useCollection, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Status } from '../components/Status';
 import { DASH, num, sentence, str } from '../components/util';

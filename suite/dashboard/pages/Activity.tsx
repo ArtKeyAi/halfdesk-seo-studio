@@ -1,4 +1,4 @@
-import { Approvals, History, Page, Section } from '@dashagent/dashboard';
+import { Approvals, History, Page, Section } from '@halfdesk/dashboard';
 
 /** The agents' side, for when you want to look under the hood: what waits for you and what ran. */
 export function Activity() {

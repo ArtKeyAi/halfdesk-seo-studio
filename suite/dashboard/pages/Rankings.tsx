@@ -17,7 +17,7 @@ import {
   useRecordHistory,
   WorkflowButton,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
 import { DASH, formatDay, num, sentence, shortUrl, str, today } from '../components/util';
