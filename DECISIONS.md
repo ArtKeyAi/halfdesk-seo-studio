@@ -55,3 +55,15 @@
     `follow-ups` is a scheduled workflow, because it needs judgement.
 20. **The licence notices travel inside the `.dsuite`.** `tools/pack.mjs` copies `THIRD_PARTY.md` and `third_party/`
     into `suite/` before `halfdesk pack`; the masters stay at the top, as the rules say.
+21. **The setup chat replaces the dashboard's onboarding (1.1.0, M11), superseding 1 and 14.** The profile comes from
+    "About you" (business, voice, audience, brand); the site's address is also asked as the `site` parameter, because
+    scripts and the dashboard don't see About you. Installs from before 1.1.0 keep working: without `site`, the
+    `domains` row with role `mine` is the site, and a site set only as the parameter is added as that row.
+22. **Gmail is offered for outreach** because `send-email` can send through smtp.gmail.com (port 465) with the
+    address and an app password, the same vendored nodemailer path as a mail server. The order is Resend, Gmail, then
+    the mail server.
+23. **Sign-in where a script can use it.** Resend's MCP `send-email` tool and DataForSEO's `api_request` tool are
+    called by Send email and Buy SEO data. Ahrefs' MCP tools aren't documented for scripts, so Check DR stops with one
+    line asking for the free API key; agents may still use `mcp__ahrefs__` tools when asked for Ahrefs data.
+24. **No key renamed:** the suite's names already matched the catalog's. Gmail's keys (`GMAIL_ADDRESS`,
+    `GMAIL_APP_PASSWORD`) are new.

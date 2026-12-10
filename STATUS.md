@@ -1,5 +1,14 @@
 # Status
 
+**1.1.0, the new setup format (M11), 2026-12-10.** Setup now happens in Halfdesk's setup chat: `suite.yaml` declares
+the profile (business, voice, audience, brand), five features (Domain Rating → Ahrefs; publish → WordPress or Ghost;
+outreach → Gmail, Resend or a mail server; rankings → Search Console and paid keyword data → DataForSEO, both
+optional), the services (Ahrefs, Resend and DataForSEO with MCP sign-in), four questions (site, posts a week, length,
+tone) and a first win (Audit site). The dashboard's own onboarding and `data/onboarding.json` are gone; Home has
+`<SetupChecklist/>` and Settings' Connect buttons open the setup chat. Scripts reach services through
+`lib/connections.mjs` (the kit's `services.mjs`): Resend and DataForSEO work by sign-in, Check DR asks for the free
+Ahrefs key. `validate` clean, typecheck clean, 23 tests pass. Not yet checked in a test app.
+
 **Phase 3 done, 2026-12-02 ~03:00, final report sent.** `validate` green; 16 tests pass (`npm test`); 88 screenshots
 (every page, light and dark, 1024/1280/1920, demo/empty/worst) in `screenshots/`, plus `screenshots/app-*.png` from
 the test app. **Test app (`c92de75` build):** the `.dsuite` imports cleanly (14 scripts, 15 optional keys, no Setup

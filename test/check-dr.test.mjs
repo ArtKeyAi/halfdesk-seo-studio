@@ -54,3 +54,14 @@ test('without a key, or with the dev placeholder, Ahrefs is never called', () =>
   assert.equal(placeholder.code, 1);
   assert.equal(placeholder.requests.length, 0);
 });
+
+test('the site from the setup question is checked first and kept as your domain', () => {
+  const dir = scratchSuite({ 'preferences.md': '---\nsite: https://www.northwind-coffee.com/\n---\n' });
+  const run = runScript(dir, 'check-dr', [''], { records: { domains: [domains[1]] }, env: KEY, fixtures: fixture('ahrefs.json') });
+  assert.equal(run.code, 0, run.stderr);
+  assert.deepEqual(run.requests.map((request) => new URL(request.url).searchParams.get('target')), ['northwind-coffee.com', 'beanbox.com']);
+  const own = run.changes.filter((change) => change.id === 'northwind-coffee.com');
+  assert.equal(own[0].fields.role, 'mine');
+  assert.ok(own.every((change) => change.fields.role !== 'prospect'));
+  assert.match(run.result, /^Your site has DR 34\./);
+});

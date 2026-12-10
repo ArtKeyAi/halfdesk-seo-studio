@@ -7,7 +7,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { onDomain, parsePage } from '../lib/html.mjs';
 import { HttpError, pool, request } from '../lib/http.mjs';
-import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from '../lib/records.mjs';
+import { mySite } from '../lib/prefs.mjs';
+import { fail, finish, now, plural, readRecords, today, upsert } from '../lib/records.mjs';
 import { allowed, parseRobots, sitemapUrls } from '../lib/sitemap.mjs';
 
 const RULES = JSON.parse(readFileSync(new URL('../style/audit-rules.json', import.meta.url), 'utf8')).rules;
@@ -20,9 +21,8 @@ const SEVERITY = {
 
 const limit = Math.max(1, Math.min(1000, Math.round(Number(process.argv[2]) || 200)));
 const records = readRecords();
-const mine = (records.domains ?? []).find((row) => row.role === 'mine');
-const domain = domainOf(mine?.domain ?? mine?.id);
-if (!domain) fail('Add your site first (Home, "Your site"): the audit crawls only your own domain.');
+const domain = mySite(records);
+if (!domain) fail('Add your site first (Settings → Preferences, "Your site"): the audit crawls only your own domain.');
 
 // The home page decides the host the crawl stays on (https or http, www or not).
 let home;
@@ -32,7 +32,7 @@ try {
   try {
     home = await request(`http://${domain}/`, { timeout: 20_000 });
   } catch {
-    fail(`Couldn't reach ${domain}: ${error instanceof HttpError ? error.message : error}. Check the address in your profile.`);
+    fail(`Couldn't reach ${domain}: ${error instanceof HttpError ? error.message : error}. Check your site's address in Settings.`);
   }
 }
 const origin = new URL(home.url).origin;

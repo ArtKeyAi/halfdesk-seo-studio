@@ -1,4 +1,4 @@
-import { Button, Notice, Page, Parameters, runAction, Schedules, Section, Spinner, StatusDot, usePages, writeJsonFile } from '@halfdesk/dashboard';
+import { Button, Notice, Page, Parameters, runAction, Schedules, Section, showConnect, Spinner, StatusDot, usePages, useSetup } from '@halfdesk/dashboard';
 import { useEffect, useState } from 'react';
 import { ScheduleButton } from '../components/ScheduleButton';
 import { str, useMine } from '../components/util';
@@ -6,12 +6,16 @@ import { str, useMine } from '../components/util';
 interface Connection {
   id: string;
   title: string;
-  ready: boolean | null;
+  ready: boolean;
   detail: string;
+  /** A service connects in the app's setup chat; a setting (`key`) in the app's Connect. */
+  service?: string;
+  key?: string;
 }
 
 export function Settings() {
   const mine = useMine();
+  const setup = useSetup();
   const { go } = usePages();
   const [connections, setConnections] = useState<Connection[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -24,31 +28,28 @@ export function Settings() {
       })
       .catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)));
   };
-  useEffect(check, []);
+  // Again when the setup changes, so a service connected in the app shows here.
+  const left = setup.data?.left.length;
+  useEffect(check, [left]);
+  const connect = (connection: Connection) => void (connection.service ? setup.open(`service:${connection.service}`) : showConnect({ key: connection.key })).catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)));
 
   return (
     <Page title="Settings" description="Your site, your connections, what runs on a schedule, and how the writing sounds.">
       <Section title="Your site">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-body">{mine.row ? `${str(mine.row.fields.name) || 'Your site'} · ${str(mine.row.fields.domain) || mine.row.id}` : 'Not set up yet.'}</span>
+          <span className="text-body">{mine.domain ? `${str(mine.row?.fields.name) || 'Your site'} · ${mine.domain}` : 'Not set up yet: add it under Preferences.'}</span>
           <Button size="sm" onClick={() => go('voice')}>
             Edit profile
           </Button>
           <Button size="sm" onClick={() => go('authority')}>
             Competitors
           </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              void writeJsonFile({ path: 'data/onboarding.json', data: { step: 1, done: false } }).then(() => go('home'));
-            }}
-          >
-            Run setup again
+          <Button size="sm" variant="ghost" onClick={() => void setup.open()}>
+            Open setup
           </Button>
         </div>
       </Section>
-      <Section title="Connections" description="All optional. Add or change them in More → Connect, at the top of this window; passwords and tokens never reach this page." actions={<Button size="sm" onClick={check}>Check again</Button>}>
+      <Section title="Connections" description="All optional. Connect opens the app's setup, where keys go in; passwords and keys never reach this page." actions={<Button size="sm" onClick={check}>Check again</Button>}>
         {problem && <Notice tone="failed">{problem}</Notice>}
         {connections === null ? (
           <span className="inline-flex items-center gap-2 text-caption text-fg-tertiary">
@@ -59,10 +60,15 @@ export function Settings() {
             {connections.map((connection) => (
               <li key={connection.id} className="flex items-start gap-3 px-3 py-2.5">
                 <span className="mt-1.5 inline-flex">{connection.ready ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
-                <span className="flex min-w-0 flex-col">
+                <span className="flex min-w-0 flex-1 flex-col">
                   <span className="text-body text-fg">{connection.title}</span>
                   <span className="text-caption text-fg-secondary">{connection.detail}</span>
                 </span>
+                {(connection.service || connection.key) && (
+                  <Button size="sm" variant="ghost" className="shrink-0" onClick={() => connect(connection)}>
+                    {connection.ready ? 'Change' : connection.key ? 'Set' : 'Connect'}
+                  </Button>
+                )}
               </li>
             ))}
           </ul>
@@ -85,7 +91,7 @@ export function Settings() {
         </div>
         <Schedules propose={false} />
       </Section>
-      <Section title="Writing" description="Tone, length, posts a week and the reads-human bar every post and email must reach.">
+      <Section title="Preferences" description="Your site, tone, length, posts a week and the reads-human bar every post and email must reach.">
         <Parameters />
       </Section>
     </Page>

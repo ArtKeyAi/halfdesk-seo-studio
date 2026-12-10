@@ -5,8 +5,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { frontMatter } from '../lib/markdown.mjs';
-import { humanBar, preferences } from '../lib/prefs.mjs';
-import { domainOf, fail, finish, now, readRecords, upsert } from '../lib/records.mjs';
+import { humanBar, mySite, preferences } from '../lib/prefs.mjs';
+import { fail, finish, now, readRecords, upsert } from '../lib/records.mjs';
 import { checkPost } from '../lib/seo.mjs';
 
 const slug = String(process.argv[2] ?? '').trim();
@@ -17,11 +17,10 @@ if (!file) fail(`There's no ${folder}/post.md or draft.md yet. Write the post fi
 
 const records = readRecords();
 const row = (records.posts ?? []).find((post) => post.slug === slug || post.id === slug);
-const mine = (records.domains ?? []).find((domain) => domain.role === 'mine');
 const source = readFileSync(file, 'utf8');
 const prefs = preferences();
 const bar = humanBar();
-const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: prefs.postLength, siteDomain: domainOf(mine?.domain ?? mine?.id), folder });
+const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: prefs.postLength, siteDomain: mySite(records), folder });
 const human = checkText(source, { kind: 'post', bar, banned: readBannedWords() });
 const at = now();
 

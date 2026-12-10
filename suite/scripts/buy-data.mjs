@@ -3,26 +3,36 @@
 // - rankings: Google's live organic results (30 deep, $0.002 per 10 results, so $0.006 a keyword) for up to 25
 //   tracked keywords, and where your site ranks in each;
 // - volumes: Google Ads search volumes for up to 1,000 keywords in one task ($0.09).
-// The location and language come from brand/profile.md (United Kingdom or United States; English).
+// The location and language come from brand/profile.md (United Kingdom or United States; English). DataForSEO comes
+// through the connection helper: its MCP server when you signed in, else its API with your login.
 import { existsSync, readFileSync } from 'node:fs';
+import { resultData, service } from '../lib/connections.mjs';
 import { request } from '../lib/http.mjs';
 import { frontMatter } from '../lib/markdown.mjs';
+import { mySite } from '../lib/prefs.mjs';
 import { domainOf, fail, finish, now, plural, readRecords, upsert } from '../lib/records.mjs';
 
 const task = String(process.argv[2] ?? '').trim();
 if (task !== 'rankings' && task !== 'volumes') fail('Say which data to buy: rankings or volumes. Nothing was bought.');
-const login = process.env.DATAFORSEO_LOGIN?.trim();
-const password = process.env.DATAFORSEO_PASSWORD?.trim();
-if (!login || !password || login.startsWith('dev-placeholder-')) fail('Connect your DataForSEO login and password first (More → Connect). Nothing was bought.');
-const auth = `Basic ${Buffer.from(`${login}:${password}`).toString('base64')}`;
+const dataforseo = await service('dataforseo', ['DATAFORSEO_LOGIN', 'DATAFORSEO_PASSWORD']);
+if (!dataforseo) fail('Connect DataForSEO first (Settings → Connections). Nothing was bought.');
 
 const profile = existsSync('brand/profile.md') ? frontMatter(readFileSync('brand/profile.md', 'utf8')).fields : {};
 const location = /united kingdom|\buk\b|england|scotland|wales/i.test(String(profile.location ?? '')) ? 2826 : 2840;
 const records = readRecords();
-const mine = (records.domains ?? []).find((row) => row.role === 'mine');
-const domain = domainOf(mine?.domain ?? mine?.id ?? profile.domain);
+const domain = mySite(records) || domainOf(profile.domain);
 
 async function post(path, payload) {
+  if (dataforseo.via === 'mcp') {
+    // DataForSEO's MCP server (v3) makes every API call with one tool, api_request: method, path and the body as
+    // data; noAiMode asks for the full response, the same as the API's.
+    // https://github.com/dataforseo/mcp-server-typescript#mcp-tools
+    const body = resultData(await dataforseo.call('api_request', { method: 'POST', path: `/v3/${path}`, data: payload, noAiMode: true }));
+    if (body?.status_code !== 20000) fail(`DataForSEO: ${body?.status_message ?? 'the request failed'}.`);
+    return body;
+  }
+  const { DATAFORSEO_LOGIN: login, DATAFORSEO_PASSWORD: password } = dataforseo.keys;
+  const auth = `Basic ${Buffer.from(`${login}:${password}`).toString('base64')}`;
   const response = await request(`https://api.dataforseo.com/v3/${path}`, { method: 'POST', headers: { authorization: auth, 'content-type': 'application/json' }, body: JSON.stringify(payload), timeout: 120_000 });
   if (response.status === 401) fail('DataForSEO refused the login (HTTP 401). Nothing was bought.');
   if (response.status !== 200) fail(`DataForSEO answered HTTP ${response.status}.`);
@@ -32,7 +42,7 @@ async function post(path, payload) {
 }
 
 if (task === 'rankings') {
-  if (!domain) fail('Add your site first, so the rankings know which domain is yours. Nothing was bought.');
+  if (!domain) fail('Add your site first (Settings → Preferences, "Your site"), so the rankings know which domain is yours. Nothing was bought.');
   const tracked = (records.rankings ?? []).map((row) => row.keyword ?? row.id).filter(Boolean).slice(0, 25);
   if (tracked.length === 0) fail('Track a keyword first (Rankings, Track keyword). Nothing was bought.');
   const body = await post('serp/google/organic/live/advanced', tracked.map((keyword) => ({ keyword, location_code: location, language_code: 'en', depth: 30 })));

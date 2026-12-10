@@ -9,28 +9,27 @@ import {
   Table,
   Section,
   seriesFromHistory,
+  SetupChecklist,
   Skeleton,
   Sparkline,
   StatusDot,
   useApprovals,
   useCollection,
-  useJsonFile,
   usePages,
   useRecordHistory,
+  useSetup,
   WorkflowButton,
   type RecordRow,
   type StatusTone,
 } from '@halfdesk/dashboard';
 import { Attribution } from '../components/Attribution';
-import { Onboarding, type OnboardingState } from '../components/Onboarding';
 import { DASH, formatDay, num, signed, str, timeOf, today, useMine } from '../components/util';
 
 const DAY = 86_400_000;
 
 export function Home() {
   const mine = useMine();
-  const onboarding = useJsonFile<OnboardingState>('data/onboarding.json');
-  if (mine.loading || (onboarding.loading && onboarding.data === undefined)) {
+  if (mine.loading) {
     return (
       <Page title="Home">
         <Skeleton className="h-24 w-full" />
@@ -38,15 +37,11 @@ export function Home() {
       </Page>
     );
   }
-  // Without the site there's nothing to show yet: start (or restart) the onboarding at its first step.
-  if (!mine.row) return <Onboarding state={onboarding.data && !onboarding.data.done ? onboarding.data : null} />;
-  if (onboarding.data && !onboarding.data.done) return <Onboarding state={onboarding.data} />;
-  return <Studio domain={str(mine.row.fields.domain) || mine.row.id} name={str(mine.row.fields.name)} />;
+  return <Studio domain={mine.domain} name={str(mine.row?.fields.name)} dr={num(mine.row?.fields.dr)} historyId={mine.row?.id ?? mine.domain} />;
 }
 
-function Studio({ domain, name }: { domain: string; name: string }) {
-  const history = useRecordHistory('domains', { id: domain });
-  const mine = useCollection('domains', { where: { role: 'mine' }, limit: 1 });
+function Studio({ domain, name, dr, historyId }: { domain: string; name: string; dr: number | null; historyId: string }) {
+  const history = useRecordHistory(historyId ? 'domains' : null, { id: historyId });
   const live = useCollection('backlinks', { where: { status: 'live' }, limit: 1000 });
   const backlinks = useCollection('backlinks', { limit: 1000 });
   const published = useCollection('posts', { where: { status: 'published' }, limit: 1000 });
@@ -54,7 +49,6 @@ function Studio({ domain, name }: { domain: string; name: string }) {
   const waiting = useApprovals().data ?? [];
 
   const drPoints = seriesFromHistory(history.data ?? [], 'dr').filter((point) => point.value !== null);
-  const dr = num(mine.data?.[0]?.fields.dr);
   const monthAgo = [...drPoints].reverse().find((point) => point.at <= Date.now() - 30 * DAY)?.value ?? null;
   const liveRows = live.data ?? [];
   const referring = new Set(liveRows.map((row) => str(row.fields.domain) || row.id)).size;
@@ -71,14 +65,16 @@ function Studio({ domain, name }: { domain: string; name: string }) {
 
   return (
     <Page
-      title={name || domain}
-      description={name ? `${domain} · where your organic growth stands today.` : 'Where your organic growth stands today.'}
+      title={name || domain || 'Home'}
+      description={name && domain ? `${domain} · where your organic growth stands today.` : 'Where your organic growth stands today.'}
       actions={
         <WorkflowButton workflow="write-post" variant="primary">
           Write a post
         </WorkflowButton>
       }
     >
+      <SetupChecklist />
+      {!domain && <NoSite />}
       <Metrics>
         <Metric
           label="Domain Rating"
@@ -125,6 +121,24 @@ function Studio({ domain, name }: { domain: string; name: string }) {
 
       <NextToWrite />
     </Page>
+  );
+}
+
+/** Without a site the audits, Domain Rating and links have nothing to check: the setup chat asks for it. */
+function NoSite() {
+  const setup = useSetup();
+  // The checklist already lists the question while it shows.
+  if (setup.data && !setup.data.dismissed && setup.data.left.some((item) => item.id === 'q:site')) return null;
+  return (
+    <Notice
+      action={
+        <Button size="sm" onClick={() => void setup.open('q:site')}>
+          Add your site
+        </Button>
+      }
+    >
+      Add your site so the audit, Domain Rating and link checks know which one is yours.
+    </Notice>
   );
 }
 

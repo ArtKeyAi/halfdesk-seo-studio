@@ -61,7 +61,7 @@ export async function domainRating(domain, key, { attempts = 3 } = {}) {
       continue;
     }
     if (status === 401 || status === 403) {
-      throw new AhrefsError(`Ahrefs refused the key (HTTP ${status}${reason ? `: ${reason}` : ''}). Check the Ahrefs API key in More → Connect: a free key from Account settings, API keys.`, { status, stop: true });
+      throw new AhrefsError(`Ahrefs refused the key (HTTP ${status}${reason ? `: ${reason}` : ''}). Check the Ahrefs API key in Settings → Connections: a free key from Account settings, API keys.`, { status, stop: true });
     }
     if (status === 429) throw new AhrefsError(`Ahrefs is rate-limiting (HTTP 429${reason ? `: ${reason}` : ''}). Try again in a few minutes.`, { status, stop: true });
     if (status >= 500 && attempt < attempts) continue;

@@ -9,7 +9,7 @@ Codex, OpenCode or Antigravity), on your computer.
 
 | Page | What you do there |
 |---|---|
-| **Home** | Where the site stands (Domain Rating, links won, posts published, keywords in the top 10, what waits for you), the main verbs, what needs you and what to write next. The first time, a four-step setup. |
+| **Home** | Where the site stands (Domain Rating, links won, posts published, keywords in the top 10, what waits for you), the main verbs, what needs you and what to write next. Until everything you picked is connected, a setup checklist. |
 | **Keywords** | Free keyword ideas from Google's and DuckDuckGo's autocomplete, clustered by topic with intent, difficulty and priority. Add a keyword or change one by hand, brief it or write its post. |
 | **Content** | Every post from planned to published, as a library or a calendar. Each post's text (edit it in place, then check it again), brief, SEO check and reads-human check. Posts wait for your approval before they're published. |
 | **Link building** | Prospects of six kinds (guest posts, resource pages, broken links, unlinked mentions, competitor gaps, digital PR), their contacts and Domain Rating, a pipeline from found to won (add a page you already know, or let Find prospects search), and personal three-email sequences that wait for you to send them. |
@@ -23,7 +23,7 @@ Codex, OpenCode or Antigravity), on your computer.
 
 Every post, email and pitch goes through a humanizer pass in your voice and a local check of the known AI tells (AI
 vocabulary, stock phrases, formula openings and closings, "not X but Y", reflex groups of three, hedging, em-dash
-habits, flat rhythm). **Publish post and Send email refuse any text under your bar** (Settings, default 75), so
+habits, flat rhythm). **Publish post and Send email refuse any text under your bar** (Settings, default 86), so
 nothing goes out unreviewed.
 
 It is about writing quality and your own voice. The writers never invent facts, statistics, quotes, reviews or
@@ -32,24 +32,29 @@ planted typos.
 
 ## Setup
 
-1. Import the suite in Halfdesk.
-2. Open it: Home walks you through your site, competitors, voice and the first checks (about two minutes).
-3. Connect what you want in More → Connect. **Everything is optional**; without connections SEO Studio uses free
-   sources (autocomplete, Openverse images, public pages, a local crawl) and its own data.
+1. Add the suite in Halfdesk.
+2. Open it, and the app's setup chat takes about a minute: drop your website link (your profile goes to About you,
+   which every suite shares), pick what SEO Studio should do, connect what those need on each connect card, then your
+   site's address, posts a week, post length and tone. It ends with a free check of your site.
+3. Skip anything. Home keeps a checklist of what's left, Settings → Connections connects a service later, and an
+   action that needs one asks for it when it runs. **Everything is optional**; without connections SEO Studio uses
+   free sources (autocomplete, Openverse images, public pages, a local crawl) and its own data.
 
-## Keys
+## Connections
 
-| Key | For | Cost |
-|---|---|---|
-| `AHREFS_API_KEY` | Domain Rating. Create one in Ahrefs (a free account works): Account settings, API keys. | Free, no API units |
-| `WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD` | Publishing to WordPress (Users, Profile, Application passwords). | Free |
-| `GHOST_URL`, `GHOST_ADMIN_API_KEY` | Publishing to Ghost (Settings, Integrations, custom integration). | Free |
-| `PUBLISH_DIR` | Publishing Markdown to a folder (a static site, or a git repository: it's committed). | Free |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Sending outreach from your mailbox. | Free |
-| `RESEND_API_KEY` | Sending outreach through Resend instead of a mail server. | Resend's pricing |
-| `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | Optional paid rankings and search volumes. | At most $0.15 a run, approved each time |
+| Service | For | How | Cost |
+|---|---|---|---|
+| Ahrefs | Domain Rating | A free API key (`AHREFS_API_KEY`). Sign-in needs Ahrefs Lite, and Check DR still uses the key. | Free, no API units |
+| WordPress | Publishing | An application password (`WORDPRESS_URL`, `WORDPRESS_USER`, `WORDPRESS_APP_PASSWORD`) | Free |
+| Ghost | Publishing | An Admin API key (`GHOST_URL`, `GHOST_ADMIN_API_KEY`) | Free |
+| Publish folder | Publishing Markdown to a folder (a static site, or a git repository: it's committed) | A setting (`PUBLISH_DIR`) | Free |
+| Gmail | Outreach email | An app password (`GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`), sent through Gmail's mail server | Free |
+| Resend | Outreach email | Sign-in, or an API key (`RESEND_API_KEY`) | Resend's pricing |
+| Mail server | Outreach email from any mailbox | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM` | Free |
+| DataForSEO | Optional paid rankings and search volumes | Sign-in, or the API login (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`) | At most $0.15 a run, approved each time |
 
-Passwords and tokens reach only the action that uses them, and only after you approve it. **Search Console** is
+"Send outreach as" (`EMAIL_FROM`) is the sender, for Resend and a mail server; Gmail sends as your Gmail address.
+Passwords and keys reach only the action that uses them, and only after you approve it. **Search Console** is
 optional: link any Search Console MCP server as `gsc` for free rankings and clicks.
 
 ## Costs

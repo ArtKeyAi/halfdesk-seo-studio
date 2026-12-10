@@ -1,4 +1,4 @@
-import { useCollection, type RecordRow } from '@halfdesk/dashboard';
+import { useCollection, useParameters, type RecordRow } from '@halfdesk/dashboard';
 
 /** An unset value, as tables show it. */
 export const DASH = '–';
@@ -74,10 +74,23 @@ export function domainOf(value: string): string {
   }
 }
 
-/** The person's own site: the `domains` row with role `mine`. `loading` until the collection has answered. */
-export function useMine(): { row: RecordRow | null; loading: boolean; error: string | null } {
+/**
+ * The person's own site: `domain` is the `site` parameter (asked in the setup chat), else the `domains` row with role
+ * `mine` (installs from before 1.1.0); `row` is that site's row, once a check has added it. `loading` until both have
+ * answered.
+ */
+export function useMine(): { domain: string; row: RecordRow | null; loading: boolean; error: string | null } {
   const mine = useCollection('domains', { where: { role: 'mine' }, limit: 5 });
-  return { row: mine.data?.[0] ?? null, loading: mine.loading && mine.data === undefined, error: mine.error };
+  const parameters = useParameters();
+  const site = domainOf(str(parameters.data?.values.site));
+  const rows = mine.data ?? [];
+  const row = (site ? rows.find((entry) => domainOf(str(entry.fields.domain) || entry.id) === site) : rows[0]) ?? null;
+  return {
+    domain: site || (row ? str(row.fields.domain) || row.id : ''),
+    row,
+    loading: (mine.loading && mine.data === undefined) || (parameters.loading && parameters.data === undefined),
+    error: mine.error ?? parameters.error,
+  };
 }
 
 /** Sentence case for a choice value: "guest post" → "Guest post". */

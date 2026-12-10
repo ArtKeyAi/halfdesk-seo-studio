@@ -4,16 +4,18 @@
 // - WordPress: the REST API (`/wp-json/wp/v2`), with an application password; local images are uploaded first.
 // - Ghost: the Admin API (`/ghost/api/admin`), with a short-lived token signed from the Admin API key.
 // - A folder: Markdown with front matter in PUBLISH_DIR (images beside it), committed when it's a git repository.
-// Then the post is marked published, with its address, and so is its keyword.
+// WordPress and Ghost come through the connection helper (lib/connections.mjs), without waiting: the folder is the
+// other way to publish. Then the post is marked published, with its address, and so is its keyword.
 import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, isAbsolute, join } from 'node:path';
+import { real, service } from '../lib/connections.mjs';
 import { checkText, readBannedWords } from '../lib/humanlint.mjs';
 import { request } from '../lib/http.mjs';
 import { firstHeading, frontMatter, toHtml, withFrontMatter } from '../lib/markdown.mjs';
-import { humanBar, preferences } from '../lib/prefs.mjs';
-import { domainOf, fail, finish, now, readRecords, today, upsert } from '../lib/records.mjs';
+import { humanBar, mySite, preferences } from '../lib/prefs.mjs';
+import { fail, finish, now, readRecords, today, upsert } from '../lib/records.mjs';
 import { checkPost } from '../lib/seo.mjs';
 
 const slug = String(process.argv[2] ?? '').trim();
@@ -24,31 +26,27 @@ if (!existsSync(file)) fail(`There's no ${file}. Write and check the post first.
 
 const records = readRecords();
 const row = (records.posts ?? []).find((post) => post.slug === slug || post.id === slug);
-const mine = (records.domains ?? []).find((domain) => domain.role === 'mine');
+const site = mySite(records);
 const source = readFileSync(file, 'utf8');
 const { fields, body } = frontMatter(source);
 
 // The last check: nothing under the bar, no SEO errors.
 const bar = humanBar();
 const human = checkText(source, { kind: 'post', bar, banned: readBannedWords() });
-const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: preferences().postLength, siteDomain: domainOf(mine?.domain ?? mine?.id), folder });
+const seo = checkPost(source, { slug, keyword: row?.keyword ?? '', length: preferences().postLength, siteDomain: site, folder });
 if (!human.passed) fail(`Not published: it reads human ${human.score}, under your bar of ${bar}. ${human.summary} Run Check post and revise it first.`);
 if (!seo.passed) fail(`Not published: ${seo.summary} ${seo.checks.filter((check) => check.severity === 'error').map((check) => check.message).join(' ')}`);
 
-const env = (name) => {
-  const value = process.env[name]?.trim();
-  return value && !value.startsWith('dev-placeholder-') ? value : '';
-};
+const wordpressKeys = await service('wordpress', ['WORDPRESS_URL', 'WORDPRESS_USER', 'WORDPRESS_APP_PASSWORD'], { wait: false });
+const ghostKeys = await service('ghost', ['GHOST_URL', 'GHOST_ADMIN_API_KEY'], { wait: false });
+const keys = { ...wordpressKeys?.keys, ...ghostKeys?.keys, PUBLISH_DIR: real(process.env.PUBLISH_DIR) };
+const env = (name) => keys[name] ?? '';
 const title = String(fields.title ?? firstHeading(body) ?? row?.title ?? slug);
 const description = String(fields.description ?? '');
 const wanted = String(row?.target ?? fields.target ?? '');
-const ready = {
-  wordpress: Boolean(env('WORDPRESS_URL') && env('WORDPRESS_USER') && env('WORDPRESS_APP_PASSWORD')),
-  ghost: Boolean(env('GHOST_URL') && env('GHOST_ADMIN_API_KEY')),
-  folder: Boolean(env('PUBLISH_DIR')),
-};
+const ready = { wordpress: Boolean(wordpressKeys), ghost: Boolean(ghostKeys), folder: Boolean(env('PUBLISH_DIR')) };
 const target = ready[wanted] ? wanted : ['wordpress', 'ghost', 'folder'].find((name) => ready[name]);
-if (!target) fail('Not published: connect WordPress, Ghost or a publish folder first (More → Connect). Nothing was sent.');
+if (!target) fail('Not published: connect WordPress or Ghost, or set a publish folder, first (Settings → Connections). Nothing was sent.');
 
 /** Local images the post uses: the cover in the front matter and every Markdown image with a relative path. */
 const localImages = [...new Set([fields.image, ...[...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((match) => match[1])].filter((src) => src && !/^[a-z]+:/i.test(String(src))).map(String))].filter((src) => existsSync(join(folder, src)));
@@ -128,7 +126,6 @@ function toFolder() {
       note += `; git commit failed: ${String(error.stderr ?? error.message).trim().split('\n')[0]}`;
     }
   }
-  const site = domainOf(mine?.domain ?? mine?.id);
   return { url: site ? `https://${site}/blog/${slug}` : path, note };
 }
 

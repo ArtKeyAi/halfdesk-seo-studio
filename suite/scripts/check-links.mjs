@@ -4,12 +4,12 @@
 // so a slow server never marks a link lost. The approach follows AgriciDaniel/claude-seo's verify_backlinks.py (MIT).
 import { onDomain, parsePage } from '../lib/html.mjs';
 import { HttpError, pool, request } from '../lib/http.mjs';
+import { mySite } from '../lib/prefs.mjs';
 import { domainOf, fail, finish, now, plural, readRecords, today, upsert } from '../lib/records.mjs';
 
 const records = readRecords();
 const backlinks = records.backlinks ?? [];
-const mine = (records.domains ?? []).find((row) => row.role === 'mine');
-const myDomain = domainOf(mine?.domain ?? mine?.id);
+const myDomain = mySite(records);
 if (backlinks.length === 0) fail('No backlinks to check yet. Add the links you win on Backlinks, or mark a prospect won on Link building.');
 
 const REL_RANK = { follow: 0, ugc: 1, nofollow: 2, sponsored: 3 };
@@ -28,7 +28,7 @@ await pool(backlinks, 4, async (row) => {
   const domain = myDomain || domainOf(row.target);
   if (!domain) {
     counts.unreachable += 1;
-    upsert('backlinks', row.id, { checkedAt: at, note: 'Add your site in the onboarding first, so the check knows which links are yours.' });
+    upsert('backlinks', row.id, { checkedAt: at, note: 'Add your site first (Settings → Preferences, "Your site"), so the check knows which links are yours.' });
     return;
   }
   let response;

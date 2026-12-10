@@ -120,7 +120,7 @@ export function Authority() {
         <Metric
           label="Your Domain Rating"
           value={loading ? <Skeleton className="h-7 w-12" /> : myDr === null ? DASH : String(myDr)}
-          hint={mine ? (myChange === null ? (myDr === null ? 'Not checked yet' : 'No change data yet') : `${signed(myChange)} in 30 days`) : 'Add your site on Home'}
+          hint={mine ? (myChange === null ? (myDr === null ? 'Not checked yet' : 'No change data yet') : `${signed(myChange)} in 30 days`) : 'Not checked yet'}
         />
         <Metric label="Competitors' average" value={average === null ? DASH : String(Math.round(average * 10) / 10)} hint={rated.length > 0 ? `Across ${rated.length} ${rated.length === 1 ? 'competitor' : 'competitors'}` : 'No competitors checked'} />
         <Metric label="Your place" value={ranked === null || rated.length === 0 ? DASH : `${ranked} of ${rated.length + 1}`} hint="Among you and your competitors" />
@@ -155,7 +155,7 @@ export function Authority() {
             { key: 'change', title: '30 days', numeric: true, width: '104px', value: (row) => row.change, render: (row) => (row.change === null ? DASH : signed(row.change)) },
             { key: 'checkedAt', title: 'Checked', width: '136px', value: (row) => row.checkedAt, render: (row) => formatDay(row.checkedAt) },
           ]}
-          empty="No sites tracked yet. Add your site on Home, then add competitors here."
+          empty="No sites tracked yet. Check DR adds your site; add competitors here."
         />
         <div className="mt-2">
           <Attribution />

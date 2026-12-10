@@ -21,7 +21,7 @@ import { useState } from 'react';
 import { HumanFindings, type HumanCheck } from '../components/Findings';
 
 const DOCS = [
-  { id: 'profile', path: 'brand/profile.md', title: 'Profile', empty: 'Who you are, what you sell and who for. The onboarding writes it; edit it any time.' },
+  { id: 'profile', path: 'brand/profile.md', title: 'Profile', empty: "Notes for the writers beyond About you: what you sell, who it's for, where (country and language), competitors." },
   { id: 'voice', path: 'brand/voice.md', title: 'Voice', empty: 'How you write and the words you never use. Every post and email follows it.' },
   { id: 'experience', path: 'brand/experience.md', title: 'Things only you know', empty: 'Your own tests, numbers and stories. The only first-hand details writers may use: nothing is invented.' },
 ];

@@ -1,7 +1,7 @@
 // Runs a suite script the way the app does: cwd is suite/, the records come in through HALFDESK_RECORDS_IN and go
 // out through HALFDESK_RECORDS_OUT, and the network is replaced by fixtures (SEO_STUDIO_FIXTURES) or local test
 // servers (SEO_STUDIO_ALLOW_LOCAL). Never a real key: placeholders that look like keys.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -54,3 +54,13 @@ export function runScript(cwd, name, args = [], { records = {}, env = {}, fixtur
 }
 
 export const fixture = (name) => JSON.parse(readFileSync(join(FIXTURES, name), 'utf8'));
+
+/** runScript, but without blocking the event loop, so an in-process server (a mail sink, a fake Halfdesk) can answer. */
+export function runAsync(cwd, name, args, options) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, ['-e', `import(${JSON.stringify(import.meta.url)}).then(({ runScript }) => process.stdout.write(JSON.stringify(runScript(${JSON.stringify(cwd)}, ${JSON.stringify(name)}, ${JSON.stringify(args)}, ${JSON.stringify(options)}))))`]);
+    let out = '';
+    child.stdout.on('data', (chunk) => (out += chunk));
+    child.on('close', () => resolve(JSON.parse(out)));
+  });
+}

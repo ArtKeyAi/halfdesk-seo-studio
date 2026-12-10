@@ -293,7 +293,6 @@ for (const [collection, lines] of logs) {
   lines.sort((a, b) => a.at - b.at);
   writeFileSync(join(dir, `edits-${date(END)}.jsonl`), lines.map((line) => JSON.stringify(line)).join('\n') + '\n');
 }
-writeFileSync(join(SUITE, 'data', 'onboarding.json'), `${JSON.stringify({ step: 4, done: true }, null, 2)}\n`);
 for (const [path, text] of Object.entries(DOCUMENTS)) {
   const file = join(SUITE, path);
   mkdirSync(dirname(file), { recursive: true });

@@ -6,7 +6,7 @@ description: >
   from web search, and competitors' pages. Classify intent, estimate difficulty from
   who ranks (with Domain Rating by Ahrefs, https://ahrefs.com/, from check-dr), and keep the keywords collection
   current. Search volume only from Search Console or the gated buy-data action, never
-  guessed. Use in the find-keywords and competitor-gap workflows, at onboarding, and
+  guessed. Use in the find-keywords and competitor-gap workflows, at setup, and
   whenever the strategist needs keyword opportunities for a topic.
 license: Apache-2.0
 ---

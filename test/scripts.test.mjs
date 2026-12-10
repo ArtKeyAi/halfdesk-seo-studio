@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { DOCUMENTS } from '../tools/demo-docs.mjs';
-import { runScript, scratchSuite } from './helpers.mjs';
+import { runAsync, runScript, scratchSuite } from './helpers.mjs';
 import { smtpSink } from './smtp-sink.mjs';
 
 /** The demo post with a local cover image, as the SEO editor leaves it. */
@@ -202,16 +201,6 @@ test('send-email sends through SMTP, marks it sent and refuses a template email'
   }
 });
 
-/** runScript, but without blocking the event loop, so an in-process server can answer. */
-function runAsync(cwd, name, args, options) {
-  return new Promise((resolve) => {
-    const child = spawn(process.execPath, ['-e', `import(${JSON.stringify(new URL('./helpers.mjs', import.meta.url).href)}).then(({ runScript }) => process.stdout.write(JSON.stringify(runScript(${JSON.stringify(cwd)}, ${JSON.stringify(name)}, ${JSON.stringify(args)}, ${JSON.stringify(options)}))))`]);
-    let out = '';
-    child.stdout.on('data', (chunk) => (out += chunk));
-    child.on('close', () => resolve(JSON.parse(out)));
-  });
-}
-
 mkdirSync(join(tmpdir(), 'seo-studio-tests'), { recursive: true });
 
 test('check-text applies the words in brand/voice.md', () => {
@@ -235,5 +224,5 @@ test('unreachable pages: check-links keeps the status and says why, audit-site s
   assert.equal(links.changes[0].fields.status, undefined);
   const audit = runScript(dir, 'audit-site', ['5'], { records: { domains: [{ id: 'gone.example', domain: 'gone.example', role: 'mine' }] }, fixtures: [{ match: 'nothing-matches', status: 200, body: '' }] });
   assert.equal(audit.code, 1);
-  assert.match(audit.stderr, /Couldn't reach gone\.example: .+[^.]\. Check the address in your profile\./);
+  assert.match(audit.stderr, /Couldn't reach gone\.example: .+[^.]\. Check your site's address in Settings\./);
 });

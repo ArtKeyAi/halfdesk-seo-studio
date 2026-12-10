@@ -1,82 +1,69 @@
 # SEO Studio: the whole organic-growth stack for one site. Keywords and a content calendar, blog posts written end to
 # end, link building with outreach, backlink and Domain Rating tracking, rankings and site health.
 # Every connection is optional: it runs on free sources (autocomplete, Openverse, public pages, a local crawl) and on
-# its own data. What publishes, sends or spends waits at a gate, and its passwords reach only that action.
+# its own data. What publishes, sends or spends waits at a gate, and its passwords reach only that action. Scripts reach
+# a service through lib/connections.mjs, by MCP sign-in or by key, whichever the person connected.
 name: SEO Studio
 description: Your whole organic growth in one place. Keywords, blog posts that read human, link building, backlink and Domain Rating tracking, rankings and site health.
-version: 1.0.0
+version: 1.1.0
 author: Halfdesk
 license: Apache-2.0
 
+# Setup: the app's setup chat asks for these ("npx halfdesk docs services"); the suite draws no onboarding of its own.
+# The profile ("About you") is the business, its voice, audience and brand; agents see it, scripts don't, so the site's
+# address is also asked as the `site` parameter, which the scripts and the dashboard read.
+profile: [business, voice, audience, brand]
+features:
+  - id: authority
+    title: Track Domain Rating
+    unlocks: Your site's and your competitors' Domain Rating, from Ahrefs' free API.
+    needs: [ahrefs]
+  - id: publish
+    title: Publish to your blog
+    unlocks: Posts go live on WordPress or Ghost (or in a folder) when you approve them.
+    needs: [[wordpress, ghost]]
+  - id: outreach
+    title: Send outreach emails
+    unlocks: Link-building emails go out from your address when you approve each one.
+    needs: [[gmail, resend, smtp]]
+  - id: rankings
+    title: Rankings from Search Console
+    unlocks: Free positions and clicks for the keywords you track.
+    needs: [gsc]
+    recommended: false
+  - id: keyword-data
+    title: Paid keyword data
+    unlocks: Rankings and search volumes from DataForSEO, at most $0.15 a run.
+    needs: [dataforseo]
+    recommended: false
+services:
+  ahrefs: { mcp: official, key: AHREFS_API_KEY }
+  wordpress: { key: [WORDPRESS_URL, WORDPRESS_USER, WORDPRESS_APP_PASSWORD] }
+  ghost: { key: [GHOST_URL, GHOST_ADMIN_API_KEY] }
+  # Gmail sends through its mail server (smtp.gmail.com) with an app password: the same mail code as smtp.
+  gmail: { key: [GMAIL_ADDRESS, GMAIL_APP_PASSWORD] }
+  resend: { mcp: official, key: RESEND_API_KEY }
+  smtp: { key: [SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM] }
+  dataforseo: { mcp: official, key: [DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD] }
+setup:
+  questions:
+    - { ask: "What's your site's address?", saves: site }
+    - { ask: How many posts a week?, choices: [1, 2, 3, 5], default: 2, saves: postsPerWeek }
+    - { ask: How long should posts be?, choices: [short, standard, long], default: standard, saves: postLength }
+    - { ask: How should posts and emails sound?, choices: [plain-spoken, expert, friendly, playful], default: plain-spoken, saves: tone }
+  firstWin: { run: audit-site, title: Check your site now }
+
 keys:
-  AHREFS_API_KEY:
-    title: Ahrefs API key
-    description: Free. Unlocks Domain Rating for your site, competitors and prospects. In Ahrefs (a free account works), Account settings, API keys, then Generate. It uses no API units.
-    required: false
-  WORDPRESS_URL:
-    title: WordPress address
-    description: Your WordPress site, such as https://example.com, for publishing posts.
-    required: false
-    secret: false
-  WORDPRESS_USER:
-    title: WordPress user
-    description: The WordPress user that publishes the posts.
-    required: false
-    secret: false
-  WORDPRESS_APP_PASSWORD:
-    title: WordPress application password
-    description: In WordPress, Users, Profile, Application passwords. Only Publish post gets it, after you approve the post.
-    required: false
-  GHOST_URL:
-    title: Ghost address
-    description: Your Ghost site, such as https://example.ghost.io, for publishing posts.
-    required: false
-    secret: false
-  GHOST_ADMIN_API_KEY:
-    title: Ghost Admin API key
-    description: In Ghost, Settings, Integrations, Add custom integration, Admin API key. Only Publish post gets it, after you approve the post.
-    required: false
   PUBLISH_DIR:
     title: Publish folder
-    description: A folder on this computer (a static site's content folder or a git repository) where published posts are written as Markdown, when you don't use WordPress or Ghost.
+    description: A folder for Markdown posts, when you don't use WordPress or Ghost.
     required: false
     secret: false
-  SMTP_HOST:
-    title: Mail server
-    description: Your outgoing mail server, such as smtp.gmail.com, for outreach emails.
-    required: false
-    secret: false
-  SMTP_PORT:
-    title: Mail server port
-    description: Usually 465 (TLS) or 587 (STARTTLS).
-    required: false
-    secret: false
-  SMTP_USER:
-    title: Mail user
-    description: The account you sign in to the mail server with.
-    required: false
-    secret: false
-  SMTP_PASSWORD:
-    title: Mail password
-    description: The mail account's password or app password. Only Send email gets it, after you approve the email.
-    required: false
-  RESEND_API_KEY:
-    title: Resend API key
-    description: Instead of a mail server, Resend's API key. Only Send email gets it, after you approve the email.
-    required: false
   EMAIL_FROM:
     title: Send outreach as
-    description: The sender, such as "Sam Lee <sam@example.com>".
+    description: Your sender, such as "Sam Lee <sam@example.com>". With Resend, on a domain you verified there.
     required: false
     secret: false
-  DATAFORSEO_LOGIN:
-    title: DataForSEO login
-    description: Optional and paid. For rankings and search volumes. Only Buy SEO data gets it, after you approve the cost.
-    required: false
-  DATAFORSEO_PASSWORD:
-    title: DataForSEO password
-    description: Optional and paid. Only Buy SEO data gets it, after you approve the cost.
-    required: false
 
 domains:
   - { host: api.ahrefs.com, why: "Domain Rating, from Ahrefs' free API." }
@@ -84,18 +71,33 @@ domains:
   - { host: duckduckgo.com, why: "Free keyword ideas from DuckDuckGo's autocomplete." }
   - { host: api.openverse.org, why: "Free images (CC0, public domain and CC BY) for posts." }
   - { host: api.resend.com, why: "Outreach email, when you use Resend instead of a mail server." }
+  - { host: smtp.gmail.com, why: "Outreach email from your Gmail, with an app password." }
   - { host: api.dataforseo.com, why: "Optional paid rankings and search volumes." }
 
 mcp:
   gsc:
     title: Google Search Console
-    why: Optional. Free rankings, clicks and queries for your own site. Link any Search Console MCP server.
+    why: Free rankings, clicks and queries for your own site.
     required: false
+  # Signed in to Resend or DataForSEO, agents could also send or buy through their MCP tools: those wait at the same
+  # kind of gate as Send email and Buy SEO data.
+  resend:
+    required: false
+    tools:
+      send-email: { gate: { kind: send, label: Send an email through Resend } }
+  dataforseo:
+    required: false
+    tools:
+      api_request: { gate: { kind: money, label: Buy data from DataForSEO } }
 
 requirements:
   notes: Runs on free sources and its own data. Connect Ahrefs (free) for Domain Rating, and WordPress, Ghost or a folder to publish.
 
 parameters:
+  site:
+    type: text
+    title: Your site
+    description: The site to audit, track and grow, such as example.com.
   tone:
     type: choice
     title: Tone
@@ -280,6 +282,7 @@ actions:
     args: ['{{inputs.domain}}']
     inputs:
       domain: { type: text, title: Domain, description: One domain only. Leave empty for every tracked domain. }
+    needs: [ahrefs]
     timeout: 600
   check-links:
     title: Check links
@@ -292,7 +295,7 @@ actions:
     run: scripts/audit-site.mjs
     args: ['{{inputs.pages}}']
     inputs:
-      pages: { type: number, title: Pages to crawl, default: 200 }
+      pages: { type: number, title: Pages to crawl, default: 50 }
     timeout: 1800
   keyword-ideas:
     title: Find keyword ideas
@@ -354,7 +357,7 @@ actions:
     timeout: 300
   check-connections:
     title: Check connections
-    description: Which connections are set up. It sees names and addresses, never a password.
+    description: Which services are connected, by sign-in or by key. It never sees a password.
     run: scripts/check-connections.mjs
     quick: true
     timeout: 30
@@ -370,7 +373,7 @@ actions:
     timeout: 120
   send-email:
     title: Send email
-    description: Sends one outreach email by your mail server or Resend. It refuses an email under the reads-human bar.
+    description: Sends one outreach email by Gmail, Resend or your mail server. It refuses an email under the reads-human bar.
     run: scripts/send-email.mjs
     args: ['{{inputs.id}}', '{{inputs.to}}', '{{inputs.subject}}']
     inputs:
@@ -378,7 +381,7 @@ actions:
       to: { type: text, title: To, description: "The address you approve: shown on the approval, and sent only if the email still goes there." }
       subject: { type: text, title: Subject, description: "The subject you approve: shown on the approval, and sent only if the email still has it." }
     gate: { kind: send, label: Send the outreach email }
-    keys: [SMTP_PASSWORD, RESEND_API_KEY]
+    keys: [SMTP_PASSWORD, RESEND_API_KEY, GMAIL_APP_PASSWORD]
     timeout: 120
   buy-data:
     title: Buy SEO data
@@ -388,22 +391,11 @@ actions:
     inputs:
       task: { type: choice, title: Data, options: [rankings, volumes], default: rankings, required: true }
     gate: { kind: money, label: Buy rankings or search volumes from DataForSEO, cost: { amount: 0.15, currency: USD, per: run at most } }
-    keys: [DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD]
+    keys: [DATAFORSEO_PASSWORD]
+    needs: [dataforseo]
     timeout: 300
 
 workflows:
-  onboard:
-    title: Set up my site
-    description: Reads your homepage, completes your profile, and runs the first checks.
-    inputs:
-      domain: { type: text, title: Your site, required: true }
-    instructions: >-
-      Have the strategist read the homepage of the domain and complete brand/profile.md (keep everything the user
-      wrote; add only what the site itself says, and mark nothing as fact that the site doesn't state). Then run the
-      check-dr action, the audit-site action with pages 50, and the keyword-ideas action with the profile's main
-      product or service as the seed. Finish with one line on what the first checks found.
-    agents: [strategist]
-    tier: fast
   find-keywords:
     title: Find keywords
     description: Free keyword ideas for a seed, clustered, with intent and difficulty, added to Keywords.
