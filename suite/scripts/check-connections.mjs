@@ -16,11 +16,13 @@ const SERVICES = [
   { id: 'resend', title: 'Resend', for: 'Sending outreach.', keys: ['RESEND_API_KEY'] },
   { id: 'smtp', title: 'Mail server', for: 'Sending outreach from any mailbox.', keys: ['SMTP_HOST'] },
   { id: 'dataforseo', title: 'DataForSEO', for: 'Paid rankings and search volumes (optional).', keys: ['DATAFORSEO_LOGIN'] },
+  // Sign-in only (no key): outside Halfdesk there's nothing to look for, so it shows as not connected there.
+  { id: 'tinyfish', title: 'TinyFish', for: 'Free web search and page reading for research (optional).', keys: [] },
 ];
 
 const connections = [];
 for (const item of SERVICES) {
-  const connection = process.env.HALFDESK_SERVICES_URL ? await connect(item.id, { wait: false }) : item.keys.every((name) => real(process.env[name])) ? { via: 'key' } : null;
+  const connection = process.env.HALFDESK_SERVICES_URL ? await connect(item.id, { wait: false }) : item.keys.length > 0 && item.keys.every((name) => real(process.env[name])) ? { via: 'key' } : null;
   const how = connection?.via === 'mcp' ? 'Signed in.' : connection ? 'Key set.' : '';
   connections.push({ id: item.id, service: item.id, title: item.title, ready: Boolean(connection), detail: how ? `${how} ${item.for}` : item.for });
 }

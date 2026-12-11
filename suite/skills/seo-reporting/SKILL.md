@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 ---
 
-<!-- Adapted from https://github.com/anthropics/knowledge-work-plugins (Apache-2.0), marketing/skills/seo-audit/SKILL.md at 0f9465302d18cc503f46846404d270678dc2e971. Changed: rewritten for SEO Studio's analyst: the audit's on-page, technical, content-gap and competitor sections and its output tables (executive summary, keyword opportunity table, on-page issues table, technical checklist, competitor comparison, prioritized action plan) now read the collections and their history (domains, backlinks, posts, keywords, rankings, audits, issues, prospects, outreach) for a monthly report and a fix plan; a Search Console import; the "~~" connector placeholders, the Ahrefs/Semrush suggestion and the closing follow-up menu removed; no estimated traffic, rankings or volumes ("no data" instead); Domain Rating always credited to Ahrefs. -->
+<!-- Adapted from https://github.com/anthropics/knowledge-work-plugins (Apache-2.0), marketing/skills/seo-audit/SKILL.md at 0f9465302d18cc503f46846404d270678dc2e971. Changed: rewritten for SEO Studio's analyst: the audit's on-page, technical, content-gap and competitor sections and its output tables (executive summary, keyword opportunity table, on-page issues table, technical checklist, competitor comparison, prioritized action plan) now read the collections and their history (domains, backlinks, posts, keywords, rankings, audits, issues, prospects, outreach) for a monthly report and a fix plan; a Search Console import; the "~~" connector placeholders, the Ahrefs/Semrush suggestion and the closing follow-up menu removed; no estimated traffic, rankings or volumes ("no data" instead); Domain Rating always credited to Ahrefs; the browser checks' screenshots and live results as report sources. -->
 
 # SEO Reporting
 
@@ -19,7 +19,7 @@ Report the site's SEO health from what SEO Studio has recorded, and turn what's 
 
 ## In SEO Studio
 
-- **Data:** the collections (`domains`, `backlinks`, `posts`, `keywords`, `rankings`, `audits`, `issues`, `prospects`, `outreach`) through the `records_*` tools, and their history (every change is kept with when it happened and by which run), the audit reports in `audits/`, the competitor lists in `reports/gaps/`, and Search Console through the `gsc` MCP server when it is linked.
+- **Data:** the collections (`domains`, `backlinks`, `posts`, `keywords`, `rankings`, `audits`, `issues`, `prospects`, `outreach`) through the `records_*` tools, and their history (every change is kept with when it happened and by which run), the audit reports in `audits/`, the competitor lists in `reports/gaps/`, the screenshots in `captures` (with the pages they show) and the notes on pages read in the person's browser in `reports/pages/`, the live results in `results`, and Search Console through the `gsc` MCP server when it is linked (or, in the read-search-console check the person starts, through their browser: the suite rules' "Search Console in your browser").
 - **Only what's recorded.** Never estimate traffic, rankings, search volumes or link counts, and never fill a gap with a typical figure. When a collection is empty, or has nothing for the period, write "no data" and say how to get it (run check-dr, audit-site, check-links, link Search Console, or Buy SEO data). Every number in a report names where it came from.
 - **Domain Rating attribution (required by Ahrefs' licence).** Every Domain Rating mentioned anywhere carries "Domain Rating by Ahrefs (https://ahrefs.com/)": after the number in prose ("Domain Rating 34, Domain Rating by Ahrefs (https://ahrefs.com/)"), and in any table with a Domain Rating column both in the column header and in a line under the table.
 - **Read-only, except the import.** Reports change no rows. Only the Search Console import updates `rankings` and adds `keywords`.
@@ -139,9 +139,13 @@ End the plan with a short **Technical SEO Checklist**:
 
 Status: Pass, Fail, or Warning, from the latest audit. A check the audit didn't cover is "not checked".
 
+### Screenshots
+
+The month's `captures` rows, newest first: what each shows (`subject`), the page's address (`url`), the date, and the image as a relative link (`![<subject>](captures/<file name>)` from `reports/`). Never take screenshots for a report: they come only from the checks the person runs in their browser. When the month has none, write one line: "No screenshots this month: Check live results (Keywords) and Check a page in your browser (Site health) keep one each."
+
 ## 3. Search Console Import (when `gsc` is linked)
 
-If the `gsc` MCP server isn't linked, answer with exactly this line and stop: "Google Search Console isn't connected yet, so nothing was imported." (plain words: never name the server or MCP).
+If the `gsc` MCP server isn't linked, answer with exactly this line and stop: "Google Search Console isn't connected yet, so nothing was imported. Read Search Console in your browser (on Rankings) reads it where you're signed in." (plain words: never name the server or MCP). Don't open the person's browser for it: that is its own check, which they start.
 
 1. Read the last 28 days of queries for the site in `brand/profile.md` (query, page, clicks, impressions, position).
 2. For each tracked keyword in `rankings`: set `previous` to the current `position`, then `position` (rounded to one decimal), `clicks`, `url`, `source` `search-console` and `checkedAt`; set `best` when the new position is better.

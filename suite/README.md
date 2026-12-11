@@ -10,13 +10,13 @@ Codex, OpenCode or Antigravity), on your computer.
 | Page | What you do there |
 |---|---|
 | **Home** | Where the site stands (Domain Rating, links won, posts published, keywords in the top 10, what waits for you), the main verbs, what needs you and what to write next. Until everything you picked is connected, a setup checklist. |
-| **Keywords** | Free keyword ideas from Google's and DuckDuckGo's autocomplete, clustered by topic with intent, difficulty and priority. Add a keyword or change one by hand, brief it or write its post. |
+| **Keywords** | Free keyword ideas from Google's and DuckDuckGo's autocomplete, clustered by topic with intent, difficulty and priority. Add a keyword or change one by hand, brief it or write its post. With your browser, a keyword's live results page as you see it (who ranks, the featured snippet, People also ask, where you show), with a screenshot. |
 | **Content** | Every post from planned to published, as a library or a calendar. Each post's text (edit it in place, then check it again), brief, SEO check and reads-human check. Posts wait for your approval before they're published. |
 | **Link building** | Prospects of six kinds (guest posts, resource pages, broken links, unlinked mentions, competitor gaps, digital PR), their contacts and Domain Rating, a pipeline from found to won (add a page you already know, or let Find prospects search), and personal three-email sequences that wait for you to send them. |
 | **Backlinks** | Every link you've won, checked on its page: live, changed (link type, anchor or target) or lost, with its anchor text and rel. |
-| **Authority** | Domain Rating over time for your site and your competitors, from Ahrefs' free API, and how strong your prospects are. |
-| **Rankings** | Positions and clicks for the keywords you track, from Search Console (free, when linked) or DataForSEO (paid, optional). |
-| **Site health** | A crawl of your site: broken links, redirects, titles, descriptions, headings, canonicals, images, the sitemap, each with the fix. |
+| **Authority** | Domain Rating over time for your site and your competitors, from Ahrefs' free API, and how strong your prospects are. With your browser, competitors' pages as visitors see them, with notes and screenshots. |
+| **Rankings** | Positions and clicks for the keywords you track, from Search Console (free, when linked, or read in your browser where you're signed in) or DataForSEO (paid, optional). |
+| **Site health** | A crawl of your site: broken links, redirects, titles, descriptions, headings, canonicals, images, the sitemap, each with the fix. With your browser, one of your pages as visitors see it, next to what the crawl saw, with a screenshot. |
 | **Voice** | Your profile, your voice, the things only you know, and a checker you can paste any text into. It flags the words your voice says you never use. |
 
 ## "Reads human"
@@ -56,6 +56,16 @@ planted typos.
 "Send outreach as" (`EMAIL_FROM`) is the sender, for Resend and a mail server; Gmail sends as your Gmail address.
 Passwords and keys reach only the action that uses them, and only after you approve it. **Search Console** is
 optional: link any Search Console MCP server as `gsc` for free rankings and clicks.
+
+**Your browser** (optional, off unless you pick "Checks in your browser"): with Halfdesk's browser extension, three
+checks you start yourself work in your own Chrome or Edge, in a tab group of their own: **Check live results**
+(Keywords), **Check a page in your browser** (Site health and Authority) and **Read Search Console in your browser**
+(Rankings). They only read pages and save screenshots in `reports/captures/`, each with the page it shows; nothing is
+published, submitted or changed there, and no other run uses your browser.
+
+**TinyFish** (optional, sign-in): free web search and page reading (12,000 searches and 1,000 pages a day) that the
+agents use for keyword, competitor and link research when it's connected. Its paid automation isn't used unless you
+ask, and then it waits for your approval with its cost.
 
 ## Costs
 

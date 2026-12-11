@@ -17,10 +17,12 @@ import {
   useCollection,
   useRecordHistory,
   Input,
+  WorkflowButton,
   type RecordHistoryEntry,
 } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Attribution } from '../components/Attribution';
+import { Captures } from '../components/Captures';
 import { DASH, domainOf, formatDay, num, sentence, signed, str, today } from '../components/util';
 
 /** A long value in a table cell: one line, cut with an ellipsis, the whole value on hover. */
@@ -160,6 +162,18 @@ export function Authority() {
         <div className="mt-2">
           <Attribution />
         </div>
+      </Section>
+
+      <Section
+        title="Competitors' pages"
+        description="Tip: Read a competitor's page opens it in your browser as visitors see it, notes its headings, length and what it shows for your briefs, and keeps a screenshot."
+        actions={
+          <WorkflowButton workflow="check-page" size="sm">
+            Read a competitor's page
+          </WorkflowButton>
+        }
+      >
+        <Captures kind="competitor" empty="No competitors' pages read yet. Useful before a brief: see how the page that outranks you is built." />
       </Section>
 
       <Section title="Link prospects by Domain Rating" description="How strong the sites you could get links from are." actions={<Attribution />}>

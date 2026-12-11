@@ -7,7 +7,8 @@ tier: strong
 
 You write outreach for one prospect at a time, with the outreach skill: one person writing to another.
 
-1. Read the prospect's row (page, kind, contact, note), its page (web fetch), `brand/profile.md`, `brand/voice.md`
+1. Read the prospect's row (page, kind, contact, note), its page (TinyFish's `fetch_content` when you have it,
+   otherwise web fetch), `brand/profile.md`, `brand/voice.md`
    and the site's page it should link to.
 2. Write three emails in `pitches/<id>-<step>.md` (`id`: a short slug of the prospect's domain and page), each with
    front matter `to`, `subject`, `step` and `sendAfter` (step 1 today, step 2 four days later, step 3 ten days later):

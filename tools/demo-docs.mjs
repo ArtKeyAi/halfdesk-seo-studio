@@ -320,7 +320,99 @@ Finish and publish the pour over ratio and espresso grind size posts, follow up 
 four broken links.
 `;
 
+// The browser checks' screenshots, as plain wireframes (SVG text, so the demo holds no real page and no binary file).
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function wireframe(address, heading, blocks) {
+  const rows = blocks
+    .map(([label, height], index, all) => {
+      const y = 150 + all.slice(0, index).reduce((sum, [, h]) => sum + h + 18, 0);
+      return `<rect x="80" y="${y}" width="760" height="${height}" rx="6" fill="#f2f2f2"/><text x="100" y="${y + 28}" font-size="18" fill="#555">${esc(label)}</text>`;
+    })
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, sans-serif"><rect width="1280" height="800" fill="#fff"/><rect width="1280" height="56" fill="#f7f7f7"/><rect x="80" y="14" width="640" height="28" rx="14" fill="#fff" stroke="#ddd"/><text x="100" y="34" font-size="14" fill="#666">${esc(address)}</text><text x="80" y="118" font-size="30" fill="#222">${esc(heading)}</text>${rows}<rect x="880" y="150" width="320" height="260" rx="6" fill="#f7f7f7"/></svg>\n`;
+}
+
+const pageNotes = (title, url, kind, words, screenshot, body) => `---
+title: ${title}
+url: ${url}
+kind: ${kind}
+checked: 2026-11-30
+words: ${words}
+screenshot: ${screenshot}
+---
+
+${body}`;
+
+export const CAPTURES = {
+  'reports/captures/2026-11-27-results-cold-brew-ratio.svg': wireframe('google.com/search?q=cold+brew+ratio&hl=en&gl=GB', 'cold brew ratio', [
+    ['Featured snippet: kettleandcrema.com, "1:8 for a concentrate"', 110],
+    ['People also ask: 4 questions', 120],
+    ['1. kettleandcrema.com: Cold brew ratio: the only guide you need', 70],
+    ['2. morningpour.co: How much coffee for cold brew?', 70],
+    ['3. northwind-coffee.com: The cold brew ratio we use for every batch', 70],
+  ]),
+  'reports/captures/2026-11-29-results-pour-over-ratio.svg': wireframe('google.com/search?q=pour+over+ratio&hl=en&gl=GB', 'pour over ratio', [
+    ['AI overview, citing brewlab-supply.com and morningpour.co', 110],
+    ['1. brewlab-supply.com: The pour over ratio cheat sheet', 70],
+    ['2. morningpour.co: Pour over coffee ratio, explained', 70],
+    ['People also ask: 3 questions', 110],
+  ]),
+  'reports/captures/2026-11-30-site-northwind-coffee-com-brewing.svg': wireframe('northwind-coffee.com/brewing', 'Brewing guides', [
+    ['Six guide cards, loaded after the page (JavaScript)', 220],
+    ['About 620 words in the guides\' summaries', 90],
+    ['Footer: newsletter sign-up', 60],
+  ]),
+  'reports/captures/2026-11-30-site-northwind-coffee-com.svg': wireframe('northwind-coffee.com', 'Small-batch coffee, roasted in Leeds', [
+    ['Hero: this month\'s coffees', 200],
+    ['Second H1: "Subscribe and save" (the crawl\'s multiple-H1 finding)', 80],
+    ['Brewing guides and the blog', 120],
+  ]),
+  'reports/captures/2026-11-30-competitor-kettleandcrema-com-blog-cold-brew-ratio.svg': wireframe('kettleandcrema.com/blog/cold-brew-ratio', 'Cold brew ratio: the only guide you need', [
+    ['Table of contents: 9 sections', 90],
+    ['Ratio calculator (interactive)', 150],
+    ['FAQ: 6 questions · author and date shown', 110],
+  ]),
+};
+
 export const DOCUMENTS = {
+  'reports/pages/northwind-coffee-com-brewing.md': pageNotes('Brewing guides | Northwind Coffee Roasters', 'https://northwind-coffee.com/brewing', 'site', 620, 'reports/captures/2026-11-30-site-northwind-coffee-com-brewing.svg', `## Outline
+
+- H1: Brewing guides
+- H2: Filter · Espresso · Cold brew
+
+## What the page shows
+
+Six guide cards with a short summary each, a newsletter sign-up in the footer. No cookie banner over the content.
+
+## Compared with the crawl
+
+The crawl reported thin content (140 words). The page as it shows has about 620 words: the guide cards load after the
+page, with JavaScript, so a crawler that doesn't run it sees only the headings. Search engines that render the page
+see the cards, but later; putting the summaries in the page's HTML would settle it.
+`),
+  'reports/pages/northwind-coffee-com.md': pageNotes('Northwind Coffee Roasters | Small-batch coffee, roasted in Leeds', 'https://northwind-coffee.com/', 'site', 410, 'reports/captures/2026-11-30-site-northwind-coffee-com.svg', `## Outline
+
+- H1: Small-batch coffee, roasted in Leeds
+- H1: Subscribe and save
+- H2: This month's coffees · Brewing guides · From the blog
+
+## Compared with the crawl
+
+Confirms the crawl's "two H1 headings": the subscription banner uses a second H1.
+`),
+  'reports/pages/kettleandcrema-com-blog-cold-brew-ratio.md': pageNotes('Cold brew ratio: the only guide you need', 'https://kettleandcrema.com/blog/cold-brew-ratio', 'competitor', 2300, 'reports/captures/2026-11-30-competitor-kettleandcrema-com-blog-cold-brew-ratio.svg', `## Outline
+
+- H1: Cold brew ratio: the only guide you need
+- H2: The short answer · Concentrate or ready to drink · Ratio calculator · Grind size · Steep time · Which beans ·
+  Storing it · Common mistakes · FAQ
+
+## For briefs and gaps
+
+About 2,300 words, a table of contents, an interactive ratio calculator and a six-question FAQ, with the author and the
+date shown. It holds the featured snippet for "cold brew ratio". It has no tasting notes of its own: our blind tasting
+in brand/experience.md is the gap.
+`),
+
   'brand/profile.md': profile,
   'brand/voice.md': voice,
   'brand/experience.md': experience,

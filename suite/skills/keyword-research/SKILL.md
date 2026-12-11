@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 ---
 
-<!-- Adapted from https://github.com/anthropics/knowledge-work-plugins (Apache-2.0), marketing/skills/seo-audit/SKILL.md (sections "1. Keyword Research", "3. Content Gap Analysis" and "Keyword Opportunity Table") at 0f9465302d18cc503f46846404d270678dc2e971. Changed: rewritten as its own skill for SEO Studio's strategist; the "~~SEO tools" connector and the Ahrefs/Semrush suggestion replaced by free sources (keyword-ideas, web search, competitor-pages) and the keywords collection; a difficulty estimate from the search results and Domain Rating (check-dr); search volume only from Search Console or the gated buy-data action; the opportunity table written to reports/keywords/. -->
+<!-- Adapted from https://github.com/anthropics/knowledge-work-plugins (Apache-2.0), marketing/skills/seo-audit/SKILL.md (sections "1. Keyword Research", "3. Content Gap Analysis" and "Keyword Opportunity Table") at 0f9465302d18cc503f46846404d270678dc2e971. Changed: rewritten as its own skill for SEO Studio's strategist; the "~~SEO tools" connector and the Ahrefs/Semrush suggestion replaced by free sources (keyword-ideas, web search, competitor-pages) and the keywords collection; a difficulty estimate from the search results and Domain Rating (check-dr); search volume only from Search Console or the gated buy-data action; the opportunity table written to reports/keywords/; the live results the person checked in their browser (the results collection) and TinyFish search when connected. -->
 
 # Keyword Research
 
@@ -24,7 +24,8 @@ What you have, cheapest first:
 | Source | How | Gives |
 |---|---|---|
 | `action_keyword-ideas` with a seed | Google and DuckDuckGo autocomplete, with question words and letters (about 30 requests) | New ideas added to `keywords` with status `new` and source `autocomplete` or `questions`. No volumes. |
-| Web search | Search the seed and the best ideas; read People Also Ask, related searches, and the top 10 results | Questions, variants, and who ranks (for difficulty and intent) |
+| The `results` collection | Rows that Check live results wrote: the Google results page as the person sees it, checked in their browser | Who ranks, the featured snippet, People also ask and where the site shows, for the keywords they checked. Use a row checked in the last 30 days before searching again |
+| Web search | Search the seed and the best ideas; read People Also Ask, related searches, and the top 10 results. TinyFish's `search` and `fetch_content` when you have them (free, fast), otherwise your own web search and fetch | Questions, variants, and who ranks (for difficulty and intent) |
 | `action_competitor-pages` with a competitor's domain | The competitor's content pages and titles from its sitemap (`reports/gaps/<domain>.json`) | Topics they cover that you don't |
 | `action_check-dr` with one domain | Domain Rating from Ahrefs' free API (needs the free Ahrefs key) | How strong a ranking site is. Domain Rating by Ahrefs (https://ahrefs.com/) |
 | Search Console, when the `gsc` MCP server is linked | Your site's queries, impressions, clicks and positions | Real demand for queries you already show up for, and current rankings |

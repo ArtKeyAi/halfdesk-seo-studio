@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { checkText } from '../suite/lib/humanlint.mjs';
 import { frontMatter } from '../suite/lib/markdown.mjs';
 import { checkPost } from '../suite/lib/seo.mjs';
-import { DOCUMENTS } from './demo-docs.mjs';
+import { CAPTURES, DOCUMENTS } from './demo-docs.mjs';
 
 const SUITE = join(dirname(fileURLToPath(import.meta.url)), '..', 'suite');
 const END = Date.parse('2026-12-01T09:00:00Z');
@@ -285,6 +285,29 @@ for (const [check, severity, path, detail, status, since] of issues) {
   put('issues', daysAgo(3, 6), id, status === 'open' ? { lastSeen: date(daysAgo(3)) } : { status }, status === 'open' ? 'script' : 'dashboard');
 }
 
+// ---- The browser checks: live results and screenshots ---------------------------------------------------------------
+const results = [
+  ['cold brew ratio', 3, 27, 'kettleandcrema.com', '/blog/cold-brew-ratio', ['What is the best ratio for cold brew?', 'Is cold brew 1:4 or 1:8?', 'How long should cold brew steep?', 'Can you use regular coffee for cold brew?'], ['1. kettleandcrema.com · Cold brew ratio: the only guide you need · https://kettleandcrema.com/blog/cold-brew-ratio', '2. morningpour.co · How much coffee for cold brew? · https://morningpour.co/cold-brew-coffee-ratio', '3. northwind-coffee.com · The cold brew ratio we use for every batch · https://northwind-coffee.com/blog/cold-brew-ratio', '4. reddit.com · What ratio do you use for cold brew? · https://www.reddit.com/r/coldbrew/', '5. brewlab-supply.com · Cold brew guide · https://brewlab-supply.com/guides/cold-brew'], 'Videos, People also ask'],
+  ['pour over ratio', null, 29, '', '', ['What is the golden ratio for pour over?', 'How many grams of coffee for 500 ml?', 'Is 1:15 or 1:17 better?'], ['1. brewlab-supply.com · The pour over ratio cheat sheet · https://brewlab-supply.com/pour-over-ratio', '2. morningpour.co · Pour over coffee ratio, explained · https://morningpour.co/pour-over-ratio', '3. kettleandcrema.com · Pour over, step by step · https://kettleandcrema.com/blog/pour-over'], 'AI overview (cites brewlab-supply.com, morningpour.co), People also ask'],
+];
+for (const [keyword, position, day, snippet, path, questions, top, features] of results) {
+  const slug = keyword.replaceAll(' ', '-');
+  const screenshot = `reports/captures/2026-11-${day}-results-${slug}.svg`;
+  const searchUrl = `https://www.google.com/search?q=${keyword.replaceAll(' ', '+')}&hl=en&gl=GB`;
+  const at = Date.parse(`2026-11-${day}T10:12:00Z`);
+  put('results', at, keyword, { keyword, position, page: position === null ? '' : `https://${MINE}/blog/${slug}`, snippet: snippet ? `https://${snippet}${path}` : '', questions: questions.join('\n'), top: top.join('\n'), features, searchUrl, screenshot, checkedAt: iso(at) }, 'agent');
+  put('captures', at, screenshot, { file: screenshot, url: searchUrl, kind: 'results', subject: keyword, takenAt: iso(at), note: position === null ? 'Not on page one.' : `You're at ${position}.` }, 'agent');
+}
+const pages = [
+  ['reports/captures/2026-11-30-site-northwind-coffee-com-brewing.svg', `https://${MINE}/brewing`, 'site', 'Brewing guides', 'reports/pages/northwind-coffee-com-brewing.md', 'Shows about 620 words once loaded: the crawl saw 140 (the cards come from JavaScript).', 9],
+  ['reports/captures/2026-11-30-site-northwind-coffee-com.svg', `https://${MINE}/`, 'site', 'Northwind Coffee Roasters home page', 'reports/pages/northwind-coffee-com.md', 'Two H1 headings, as the crawl found.', 10],
+  ['reports/captures/2026-11-30-competitor-kettleandcrema-com-blog-cold-brew-ratio.svg', 'https://kettleandcrema.com/blog/cold-brew-ratio', 'competitor', 'Cold brew ratio: the only guide you need', 'reports/pages/kettleandcrema-com-blog-cold-brew-ratio.md', 'About 2,300 words, a calculator and an FAQ; holds the featured snippet.', 11],
+];
+for (const [file, url, kind, subject, report, note, hour] of pages) {
+  const at = Date.parse(`2026-11-30T${String(hour).padStart(2, '0')}:00:00Z`);
+  put('captures', at, file, { file, url, kind, subject, report, takenAt: iso(at), note }, 'agent');
+}
+
 // ---- Write ---------------------------------------------------------------------------------------------------------
 rmSync(join(SUITE, 'data'), { recursive: true, force: true });
 for (const [collection, lines] of logs) {
@@ -293,7 +316,7 @@ for (const [collection, lines] of logs) {
   lines.sort((a, b) => a.at - b.at);
   writeFileSync(join(dir, `edits-${date(END)}.jsonl`), lines.map((line) => JSON.stringify(line)).join('\n') + '\n');
 }
-for (const [path, text] of Object.entries(DOCUMENTS)) {
+for (const [path, text] of Object.entries({ ...DOCUMENTS, ...CAPTURES })) {
   const file = join(SUITE, path);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);

@@ -20,6 +20,7 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useState } from 'react';
+import { Captures } from '../components/Captures';
 import { ScheduleButton } from '../components/ScheduleButton';
 import { DASH, formatDay, num, shortUrl, str } from '../components/util';
 
@@ -144,6 +145,17 @@ export function SiteHealth() {
           />
         </div>
         <FixGuide rules={rules} open={open} />
+      </Section>
+      <Section
+        title="Your pages in your browser"
+        description="Tip: Check a page opens one of your pages as visitors see it once it has loaded, next to what the crawl saw, and keeps a screenshot. It uses your browser."
+        actions={
+          <WorkflowButton workflow="check-page" size="sm">
+            Check a page
+          </WorkflowButton>
+        }
+      >
+        <Captures kind="site" empty="No pages checked in your browser yet. Useful when the crawl reports a missing title, heading or text that your page shows once its JavaScript has run." />
       </Section>
       <Sheet open={reportOpen && report !== null} onOpenChange={setReportOpen} title="Audit report" size="lg">
         {report && <DocumentView path={report} />}

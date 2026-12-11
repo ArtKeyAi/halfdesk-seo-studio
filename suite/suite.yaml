@@ -1,7 +1,8 @@
 # SEO Studio: the whole organic-growth stack for one site. Keywords and a content calendar, blog posts written end to
 # end, link building with outreach, backlink and Domain Rating tracking, rankings and site health.
 # Every connection is optional: it runs on free sources (autocomplete, Openverse, public pages, a local crawl) and on
-# its own data. What publishes, sends or spends waits at a gate, and its passwords reach only that action. Scripts reach
+# its own data. The person's own browser and TinyFish are optional too: the browser only in the checks the person starts
+# (live results, a page as it shows, Search Console where they're signed in), TinyFish for faster search and reading. What publishes, sends or spends waits at a gate, and its passwords reach only that action. Scripts reach
 # a service through lib/connections.mjs, by MCP sign-in or by key, whichever the person connected.
 name: SEO Studio
 description: Your whole organic growth in one place. Keywords, blog posts that read human, link building, backlink and Domain Rating tracking, rankings and site health.
@@ -36,6 +37,16 @@ features:
     unlocks: Rankings and search volumes from DataForSEO, at most $0.15 a run.
     needs: [dataforseo]
     recommended: false
+  - id: live-checks
+    title: Checks in your browser
+    unlocks: See a keyword's results page, your pages and competitors' pages as you see them, with screenshots, and read Search Console where you're signed in.
+    needs: [browser]
+    recommended: false
+  - id: research
+    title: Faster web research
+    unlocks: TinyFish's free web search and page reading for keyword, competitor and link research.
+    needs: [tinyfish]
+    recommended: false
 services:
   ahrefs: { mcp: official, key: AHREFS_API_KEY }
   wordpress: { key: [WORDPRESS_URL, WORDPRESS_USER, WORDPRESS_APP_PASSWORD] }
@@ -45,6 +56,8 @@ services:
   resend: { mcp: official, key: RESEND_API_KEY }
   smtp: { key: [SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM] }
   dataforseo: { mcp: official, key: [DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD] }
+  # Sign-in only: agents reach TinyFish through its MCP tools, and no script calls it, so a key would connect nothing.
+  tinyfish: { mcp: official }
 setup:
   questions:
     - { ask: "What's your site's address?", saves: site }
@@ -52,6 +65,13 @@ setup:
     - { ask: How long should posts be?, choices: [short, standard, long], default: standard, saves: postLength }
     - { ask: How should posts and emails sound?, choices: [plain-spoken, expert, friendly, playful], default: plain-spoken, saves: tone }
   firstWin: { run: audit-site, title: Check your site now }
+
+# The person's own browser, only for the checks they start (check-results, check-page, read-search-console). Reading
+# and screenshots; nothing is published, submitted, sent or changed there. No clicks by position: Google's results,
+# web pages and Search Console's tables all read from the page's structure.
+browser:
+  why: "Opens a keyword's Google results, your pages and competitors' pages as your browser shows them, and Search Console where you're signed in, when you start that check. It reads and saves screenshots; it never publishes, submits or changes anything."
+  vision: false
 
 keys:
   PUBLISH_DIR:
@@ -89,6 +109,16 @@ mcp:
     required: false
     tools:
       api_request: { gate: { kind: money, label: Buy data from DataForSEO } }
+  # Search and page reading are free (12,000 searches and 1,000 pages a day); automation spends the TinyFish wallet.
+  tinyfish:
+    title: TinyFish
+    why: Fast web search and page reading for keyword, competitor and link research.
+    required: false
+    tools:
+      search: read
+      fetch_content: read
+      run_web_automation: { gate: { kind: money, label: Run a TinyFish web automation, cost: { amount: 0.016, currency: USD, per: step } } }
+      run_web_automation_async: { gate: { kind: money, label: Run a TinyFish web automation, cost: { amount: 0.016, currency: USD, per: step } } }
 
 requirements:
   notes: Runs on free sources and its own data. Connect Ahrefs (free) for Domain Rating, and WordPress, Ghost or a folder to publish.
@@ -227,8 +257,35 @@ collections:
       best: { type: number, title: Best }
       url: { type: text, title: Ranking page }
       clicks: { type: number, title: Clicks (28 days) }
-      source: { type: choice, title: Source, options: [search-console, dataforseo, manual], default: manual }
+      source: { type: choice, title: Source, options: [search-console, dataforseo, browser, manual], default: manual }
       checkedAt: { type: text, title: Checked }
+  results:
+    title: Live results
+    description: A keyword's Google results page as your browser shows it, from Check live results. One row per keyword, the latest check.
+    key: keyword
+    fields:
+      keyword: { type: text, title: Keyword, required: true }
+      position: { type: number, title: Your place }
+      page: { type: text, title: Your page }
+      snippet: { type: text, title: Featured snippet }
+      questions: { type: longText, title: People also ask }
+      top: { type: longText, title: First ten results }
+      features: { type: text, title: Also on the page }
+      searchUrl: { type: text, title: Results page }
+      screenshot: { type: text, title: Screenshot }
+      checkedAt: { type: text, title: Checked }
+  captures:
+    title: Screenshots
+    description: Screenshots taken in your browser, each with the page it shows.
+    key: file
+    fields:
+      file: { type: text, title: File, required: true }
+      url: { type: text, title: Page }
+      kind: { type: choice, title: Kind, options: [results, site, competitor], default: site }
+      subject: { type: text, title: Of }
+      report: { type: text, title: Notes }
+      takenAt: { type: text, title: Taken }
+      note: { type: text, title: Note }
   audits:
     title: Site audits
     description: One row per audit of your site.
@@ -424,9 +481,9 @@ workflows:
       keyword: { type: text, title: Keyword, required: true }
       slug: { type: text, title: Slug, description: The post's slug. Made from the keyword when empty. }
     instructions: >-
-      Have the strategist use the content-brief skill for the keyword: study the current search results with web
-      search, then write posts/<slug>/brief.md. Make sure the posts collection has the post (status brief) and set the
-      keyword's status to brief.
+      Have the strategist use the content-brief skill for the keyword: study the current search results (the keyword's
+      row in results when it was checked in the last 30 days, and web search), then write posts/<slug>/brief.md. Make
+      sure the posts collection has the post (status brief) and set the keyword's status to brief.
     agents: [strategist]
   write-post:
     title: Write post
@@ -494,9 +551,9 @@ workflows:
     inputs:
       competitor: { type: text, title: Competitor, required: true }
     instructions: >-
-      Run competitor-pages for the competitor. Have the strategist compare its pages with the keywords and posts
-      collections and add each topic we don't cover yet to keywords (source competitor, status new), with a cluster.
-      Write the comparison to reports/gaps/<competitor>.md.
+      Run competitor-pages for the competitor. Have the strategist compare its pages (and its pages already read in
+      reports/pages/, if any) with the keywords and posts collections and add each topic we don't cover yet to keywords
+      (source competitor, status new), with a cluster. Write the comparison to reports/gaps/<competitor>.md.
     agents: [strategist]
   import-search-console:
     title: Import from Search Console
@@ -505,8 +562,39 @@ workflows:
       With the gsc MCP server, read the last 28 days of queries for the site in brand/profile.md. Update the rankings
       collection (source search-console) with each tracked keyword's position, clicks and page, keeping previous and
       best. Add queries with at least 10 impressions that aren't keywords yet to keywords (source search-console).
-      If the gsc server isn't linked, answer only "Google Search Console isn't connected yet, so nothing was imported." and stop.
+      If the gsc server isn't linked, answer only "Google Search Console isn't connected yet, so nothing was imported. Read Search Console in your browser (on Rankings) reads it where you're signed in." and stop.
     agents: [analyst]
+  check-results:
+    title: Check live results
+    description: Opens Google's results for a keyword in your browser, as you see them, and keeps who ranks, the featured snippet, People also ask, where you show, and a screenshot.
+    inputs:
+      keyword: { type: text, title: Keyword, required: true, description: "One keyword, such as cold brew ratio. One search, nothing clicked." }
+    instructions: >-
+      Do "Check live results" in the suite rules (AGENTS.md) for the keyword, yourself: one search in your browser's
+      tab group, reading only, then the results row, the screenshot and its captures row, People also ask questions in
+      keywords, and the keyword's rankings row only where those steps allow. Nothing on the results page is clicked.
+      End with the result line.
+    agents: []
+  check-page:
+    title: Check a page in your browser
+    description: Opens one page, yours or a competitor's, as visitors see it, notes its title, headings, length and what it shows, and keeps a screenshot.
+    inputs:
+      url: { type: text, title: Page, required: true, description: "The page's full address, such as https://example.com/guide." }
+    instructions: >-
+      Do "Check a page" in the suite rules (AGENTS.md) for the page in the inputs, yourself: open only that page in
+      your browser's tab group, read it, compare it with the last crawl when it's one of the site's own pages, save the
+      screenshot, reports/pages/ notes and the captures row. Nothing on the page is clicked, typed or submitted. End
+      with the result line.
+    agents: []
+  read-search-console:
+    title: Read Search Console in your browser
+    description: Reads the last 28 days of your Search Console performance report where you're signed in, into Rankings and Keywords. For when Search Console isn't connected here. Reading only.
+    instructions: >-
+      Do "Search Console in your browser" in the suite rules (AGENTS.md), yourself: read the site's performance report
+      in your browser's tab group, where the person is already signed in, and update rankings and keywords. Only the
+      report's view controls are clicked; nothing is exported, shared, submitted, removed or changed, and no screenshot
+      is taken. End with the result line.
+    agents: []
   fix-plan:
     title: Plan fixes
     description: Turns the open site issues into a fix list, most important first.
@@ -521,7 +609,8 @@ workflows:
       month: { type: text, title: Month, description: YYYY-MM. The last full month when empty. }
     instructions: >-
       Have the analyst use the seo-reporting skill to write reports/<month>.md from the collections and their history.
-      Every Domain Rating in it carries "Domain Rating by Ahrefs" with a link to https://ahrefs.com/.
+      Every Domain Rating in it carries "Domain Rating by Ahrefs" with a link to https://ahrefs.com/. The month's
+      screenshots (captures rows) go in a Screenshots section, each with the page it shows; none are taken for it.
     agents: [analyst]
 
 outcomes:

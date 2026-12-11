@@ -1,5 +1,14 @@
 # Status
 
+**1.1.0, the browser and TinyFish, 2026-12-11.** Three checks the person starts use their own browser (M12), reading
+only: Check live results (Keywords: a keyword's Google results as they see them, into the new `results` collection),
+Check a page in your browser (Site health and Authority: a page once it has loaded, notes in `reports/pages/`) and
+Read Search Console in your browser (Rankings). Screenshots go to `reports/captures/` with a `captures` row and show
+as galleries; the browser feature is off by default and no other run opens it. TinyFish (sign-in) is optional
+research: `search` and `fetch_content` read, automation behind a money gate. `validate` clean (new CLI), typecheck
+clean, 23 tests pass. One app issue reported (DECISIONS 27): a `browser:` suite's every run waits for the browser
+at its start until it's connected or set to Run without it.
+
 **1.1.0, the new setup format (M11), 2026-12-10.** Setup now happens in Halfdesk's setup chat: `suite.yaml` declares
 the profile (business, voice, audience, brand), five features (Domain Rating → Ahrefs; publish → WordPress or Ghost;
 outreach → Gmail, Resend or a mail server; rankings → Search Console and paid keyword data → DataForSEO, both

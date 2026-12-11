@@ -67,3 +67,55 @@
     line asking for the free API key; agents may still use `mcp__ahrefs__` tools when asked for Ahrefs data.
 24. **No key renamed:** the suite's names already matched the catalog's. Gmail's keys (`GMAIL_ADDRESS`,
     `GMAIL_APP_PASSWORD`) are new.
+25. **The browser (M12) fits four things, all started by the person (1.1.0, 2026-12-11).** Check live results (a
+    keyword's Google results page as they see it: who ranks, the featured snippet, People also ask, where the site
+    shows); Check a page in your browser (one page, theirs or a competitor's, once it has loaded, for what the crawl
+    can't see and for briefs); Read Search Console in your browser (their performance report where they're signed in,
+    when no `gsc` server is linked); and screenshots of those pages for reports. Not in the browser: publishing (only
+    `publish-post`), outreach (only `send-email`), contacts (`find-contacts` reads public pages), Domain Rating, the
+    crawl itself, and Google Analytics (the suite keeps no traffic data, so there's nothing for it to fill).
+26. **The browser is never a must (the user, 2026-12-11: "don't make using browser is a must … just give it helpfull
+    hints for usecases").** Its feature, "Checks in your browser", is `recommended: false`. No existing flow opens it:
+    keywords, briefs, posts, audits, rankings and reports read what the checks saved (`results`, `reports/pages/`,
+    `captures`) and otherwise work as before. Agents can't see which features the person picked or whether the browser
+    is connected (only a requirement set to "Run without it" reaches the prompt), so the browser is used only in the
+    three dedicated workflows or when the person's request in that run asks for it. The dashboard gives quiet tips
+    next to the buttons (Keywords, Rankings, Site health, Authority), never a blocker.
+27. **Found in the app, not fixable here:** a suite that declares `browser:` makes **every** run and tracked action
+    wait for the browser at its start until it's connected or set to "Run without it" (`apps/orchestrator/src/suites/
+    requirements.ts` adds the browser as `required: true`; `runs/loop.ts` and `actions/run.ts` call `connectFirst`,
+    which waits for every missing connectable requirement), whatever features were picked. That contradicts decision
+    26 for people who never connect a browser; reported to the main session for an app fix.
+28. **Live results narrow decision 5, they don't drop it.** Still no scraping and no bulk rank checks: one search per
+    run, one results page, in the person's own browser as they'd look themselves; nothing clicked (no ads, no People
+    also ask, no consent or "not a robot" page: the check stops there and says so). The results are personal (signed
+    in, their location), so they go in their own `results` collection, and into `rankings` only for a tracked keyword
+    whose position isn't from Search Console or DataForSEO (new source `browser`, "Not on page 1" when absent).
+29. **Screenshots** go to `reports/captures/<date>-<kind>-<slug>.png` (inside `outputs:` `reports/**`), each with a
+    `captures` row holding the page's address. None of a signed-in page (Search Console, the site's admin); the results
+    screenshot is the results column, without Google's top bar and the person's account picture. Site health shows
+    the site's own pages, Authority competitors' pages, Keywords the results (in each row's sheet).
+30. **A page check doesn't write `issues`.** `audit-site` marks any open issue it doesn't find as fixed, so browser
+    findings there would vanish on the next audit. They go to `reports/pages/<slug>.md` ("Compared with the crawl")
+    and the capture's note.
+31. **Search Console in the browser is its own workflow,** reading only: the property list, date range, totals, tabs
+    and paging are the only clicks; never Export, Share, Settings, users, Request indexing, Removals, sitemap Submit or
+    Validate fix. The `rankings` feature still needs `gsc` alone: `[[gsc, browser]]` would make the setup chat show
+    only the browser card (`gsc` isn't a catalog service), pushing the browser on people who want Search Console.
+32. **`vision: false`.** Google's results, web pages and Search Console's tables all read from the page's structure;
+    nothing here needs clicks by position (Search Console's chart is a picture, but its table has the numbers).
+33. **TinyFish, sign-in only, for research.** `services.tinyfish: { mcp: official }` without the key fallback: agents
+    reach TinyFish only through its MCP tools, and no script calls it, so a pasted key would connect nothing. `search`
+    and `fetch_content` are declared read (free: 12,000 searches and 1,000 pages a day); `run_web_automation` and its
+    async twin wait at a money gate ($0.016 a step); its other paid tools ask by default. The SOP and the strategist,
+    prospector and outreach-writer use only `search` and `fetch_content`, when connected, else their own web search.
+    Feature "Faster web research", `recommended: false`.
+34. **No browser tool names** in the SOP, agents, skills, workflows or dashboard (the owner may swap Playwright MCP for
+    another driver): the steps say "open the page", "read it", "take a screenshot and save it at <path>", and if the
+    tool can't save to a path, the agent saves what it returns there.
+35. **The browser workflows run with `agents: []`:** the orchestrator does them itself, with AGENTS.md's steps, so
+    nothing is lost in a hand-off and no subagent gets the browser for a task that isn't a browser check.
+36. **Demo screenshots are SVG wireframes** written by `tools/make-demo.mjs`: no binary files and no real page in the
+    repository. The SOP's screenshots are PNGs.
+37. **`tools/pack.mjs` uses the app checkout's CLI** (`../../app/packages/cli/dist/cli.mjs`) when it's there, since
+    the `halfdesk` in `node_modules` predates the catalog's TinyFish; it passes `--out` through.

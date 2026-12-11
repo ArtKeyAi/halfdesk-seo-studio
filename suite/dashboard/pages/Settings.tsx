@@ -31,6 +31,10 @@ export function Settings() {
   // Again when the setup changes, so a service connected in the app shows here.
   const left = setup.data?.left.length;
   useEffect(check, [left]);
+  // The browser connects in the app's setup chat. Connected when its feature is on and the checklist doesn't list it.
+  const browserOn = setup.data?.features.some((feature) => feature.id === 'live-checks' && feature.on) ?? false;
+  const browserLeft = setup.data?.left.some((item) => (item.kind as string) === 'browser') ?? false;
+  const browserReady = browserOn && !browserLeft;
   const connect = (connection: Connection) => void (connection.service ? setup.open(`service:${connection.service}`) : showConnect({ key: connection.key })).catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)));
 
   return (
@@ -71,6 +75,20 @@ export function Settings() {
                 )}
               </li>
             ))}
+            <li className="flex items-start gap-3 px-3 py-2.5">
+              <span className="mt-1.5 inline-flex">{browserReady ? <StatusDot tone="running" /> : <StatusDot tone="idle" />}</span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-body text-fg">Your browser</span>
+                <span className="text-caption text-fg-secondary">
+                  {browserReady
+                    ? "Connected. Check live results, Check a page and Read Search Console use it, only when you start them."
+                    : "Optional. Your own Chrome or Edge for live results as you see them, pages once they've loaded, Search Console where you're signed in, and screenshots."}
+                </span>
+              </span>
+              <Button size="sm" variant="ghost" className="shrink-0" onClick={() => void setup.open('browser').catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)))}>
+                {browserReady ? 'Change' : 'Connect'}
+              </Button>
+            </li>
           </ul>
         )}
       </Section>

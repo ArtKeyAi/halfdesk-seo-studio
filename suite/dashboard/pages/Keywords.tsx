@@ -25,9 +25,10 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useState } from 'react';
+import { ShotDetails } from '../components/Captures';
 import { Choice, LabelledChoice } from '../components/Choice';
 import { Status } from '../components/Status';
-import { DASH, keywordId, num, onEnter, reason, sentence, str } from '../components/util';
+import { DASH, formatDay, keywordId, num, onEnter, reason, sentence, shortUrl, str } from '../components/util';
 
 const slugOf = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 
@@ -117,7 +118,24 @@ export function Keywords() {
         className="w-fit"
       />
       {view === 'keywords' ? <KeywordList rows={rows} loading={keywords.loading && keywords.data === undefined} selectedId={open ? shownId : null} onOpen={openRow} /> : <Clusters rows={live} selectedId={open ? shownId : null} onOpen={openRow} />}
-      <Sheet open={open && shown !== null} onOpenChange={setOpen} title={shown ? termOf(shown) : ''} description={shown ? `${str(shown.fields.cluster) || 'No cluster'} · ${sentence(shown.fields.status)}` : undefined} size="lg" actions={shown ? <KeywordVerb row={shown} /> : undefined}>
+      <LiveResults />
+      <Sheet
+        open={open && shown !== null}
+        onOpenChange={setOpen}
+        title={shown ? termOf(shown) : ''}
+        description={shown ? `${str(shown.fields.cluster) || 'No cluster'} · ${sentence(shown.fields.status)}` : undefined}
+        size="lg"
+        actions={
+          shown ? (
+            <div className="flex items-center gap-2">
+              <WorkflowButton workflow="check-results" inputs={{ keyword: termOf(shown) }} size="sm">
+                Check live results
+              </WorkflowButton>
+              <KeywordVerb row={shown} />
+            </div>
+          ) : undefined
+        }
+      >
         {shown && <KeywordEditor key={shown.id} row={shown} />}
       </Sheet>
       <AddKeyword open={adding} onOpenChange={setAdding} clusters={[...new Set(live.map((row) => str(row.fields.cluster)).filter(Boolean))]} existing={new Set(rows.map((row) => row.id))} onOpen={openRow} rows={rows} />
@@ -404,5 +422,99 @@ function Clusters({ rows, selectedId, onOpen }: { rows: RecordRow[]; selectedId:
         )}
       </Sheet>
     </Section>
+  );
+}
+
+/** Your place among the first ten, as a cell reads it. */
+const placeOf = (row: RecordRow) => (num(row.fields.position) === null ? 'Not on page 1' : `${num(row.fields.position)}`);
+
+/** The results pages Check live results read in the person's browser, one row per keyword, with its screenshot in the sheet. */
+function LiveResults() {
+  const results = useCollection('results', { limit: 200 });
+  const [shownId, setShownId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const rows = results.data ?? [];
+  const shown = rows.find((row) => row.id === shownId) ?? null;
+  const lines = (value: unknown) => str(value).split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  return (
+    <Section
+      title="Live results"
+      description="Tip: Check live results shows a keyword's Google results as you see them (who ranks, the featured snippet, People also ask, where you show) and keeps a screenshot. It uses your browser."
+      actions={
+        <WorkflowButton workflow="check-results" size="sm">
+          Check live results
+        </WorkflowButton>
+      }
+    >
+      {results.error && <Notice tone="failed">{results.error}</Notice>}
+      <Table<RecordRow>
+        rows={results.loading && results.data === undefined ? undefined : rows}
+        loading={results.loading && results.data === undefined}
+        rowKey={(row) => row.id}
+        initialSort={{ key: 'checkedAt', direction: 'desc' }}
+        selectedKey={open ? shownId : null}
+        onRowClick={(row) => {
+          setShownId(row.id);
+          setOpen(true);
+        }}
+        limit={10}
+        columns={[
+          { key: 'keyword', title: 'Keyword', value: (row) => str(row.fields.keyword) || row.id, render: (row) => str(row.fields.keyword) || row.id },
+          { key: 'position', title: 'Your place', numeric: true, width: '120px', value: (row) => num(row.fields.position) ?? 99, render: (row) => <span className={num(row.fields.position) === null ? 'whitespace-nowrap text-fg-tertiary' : ''}>{placeOf(row)}</span> },
+          { key: 'snippet', title: 'Featured snippet', value: (row) => str(row.fields.snippet), render: (row) => shortUrl(row.fields.snippet) || <span className="text-fg-tertiary">None</span> },
+          { key: 'checkedAt', title: 'Checked', width: '120px', value: (row) => str(row.fields.checkedAt), render: (row) => formatDay(row.fields.checkedAt, true) },
+        ]}
+        empty="No live results yet. Check live results opens a keyword's Google results in your browser, reads them without clicking anything, and keeps a screenshot. Briefs use what it saw."
+      />
+      <Sheet
+        open={open && shown !== null}
+        onOpenChange={setOpen}
+        title={shown ? str(shown.fields.keyword) || shown.id : ''}
+        description={shown ? `Your place: ${placeOf(shown)} · checked ${formatDay(shown.fields.checkedAt)} in your browser` : undefined}
+        size="lg"
+        actions={
+          shown ? (
+            <WorkflowButton workflow="check-results" inputs={{ keyword: str(shown.fields.keyword) || shown.id }} size="sm">
+              Check again
+            </WorkflowButton>
+          ) : undefined
+        }
+      >
+        {shown && (
+          <div className="flex flex-col gap-6">
+            <ResultList title="First ten results" items={lines(shown.fields.top)} empty="Not recorded." ordered />
+            <ResultList title="People also ask" items={lines(shown.fields.questions)} empty="None on the page." />
+            {str(shown.fields.features) && (
+              <p className="text-body">
+                <span className="text-fg-secondary">Also on the page: </span>
+                {str(shown.fields.features)}
+              </p>
+            )}
+            <ShotDetails file={str(shown.fields.screenshot)} url={str(shown.fields.searchUrl)} when={str(shown.fields.checkedAt)} note={str(shown.fields.page) ? `Your page: ${str(shown.fields.page)}` : undefined} />
+            <p className="text-caption text-fg-tertiary">The results as your browser showed them: signed in as you, where you are. Search Console's positions are averages over everyone's searches.</p>
+          </div>
+        )}
+      </Sheet>
+    </Section>
+  );
+}
+
+function ResultList({ title, items, empty, ordered = false }: { title: string; items: string[]; empty: string; ordered?: boolean }) {
+  const List = ordered ? 'ol' : 'ul';
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-body font-medium text-fg">{title}</h3>
+      {items.length === 0 ? (
+        <p className="text-body text-fg-secondary">{empty}</p>
+      ) : (
+        <List className="flex flex-col gap-1 text-body">
+          {items.map((item, index) => (
+            <li key={`${index}-${item}`} className="min-w-0 break-words">
+              {item}
+            </li>
+          ))}
+        </List>
+      )}
+    </div>
   );
 }

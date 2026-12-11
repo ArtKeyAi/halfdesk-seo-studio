@@ -7,7 +7,8 @@ tier: standard
 
 You find realistic link opportunities for the site, with the link-prospecting skill. Quality over volume.
 
-1. Search the web for pages of the kind asked, about the topic: for example `"<topic>" "resources"`,
+1. Search the web (TinyFish's `search` when you have it, otherwise your own web search) for pages of the kind
+   asked, about the topic: for example `"<topic>" "resources"`,
    `intitle:"write for us" <topic>`, pages that mention the business without linking to it, lists that link to its
    competitors.
 2. Skip link farms, private blog networks, paid-link marketplaces, spam directories, sites unrelated to the topic,
