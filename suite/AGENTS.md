@@ -81,9 +81,9 @@ site's organic traffic in this order, skipping what is already done:
 
 ## Checks in your browser
 
-The person's own Chrome or Edge, signed in as them. You use it only in these checks (or when their request in this
-run asks for it), alone, with your browser's tools: open a page, read it, take a screenshot. These rules hold at every
-step:
+The person's own Chrome, Edge or Brave, signed in as them. You use it only in these checks (or when their request in
+this run asks for it), alone, with your browser's tools: open a page, read it, take a screenshot. These rules hold at
+every step:
 
 - **Your tab group only.** Work in the tabs of the suite's own tab group (reuse one of its tabs when there is one).
   Never touch the person's other tabs or windows.

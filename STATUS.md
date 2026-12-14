@@ -1,5 +1,15 @@
 # Status
 
+**1.1.1, fixes before app 0.1.4, 2026-12-14.** Site health's issues reach the app again: `audit-site` wrote each
+issue with a `fix` field that the `issues` collection doesn't declare, and the app refuses such a row, so every issue
+was dropped while the audit row (and its score, counted from those issues) was saved. That is the Mac test's "Health
+score 0 after a 93-page crawl with 0 errors, 0 warnings, 0 notices": the zeros were the empty issue list. The fix
+text stays in `style/audit-rules.json` (the dashboard, the report and now the Plan fixes workflow read it there).
+`test/helpers.mjs` now refuses record changes the way the app does (unknown collection or field, wrong kind of
+value), so every script test checks it; a new test crawls a clean synthetic site: 0 issues, score 100. The browser
+text says Chrome, Edge or Brave. `validate` (app kit, `dist/cli.mjs`) clean, typecheck clean, 24 tests pass.
+Not checked: a re-crawl of the Mac test's real site (synthetic data only), so whether it is really clean is open.
+
 **1.1.0, the browser and TinyFish, 2026-12-11.** Three checks the person starts use their own browser (M12), reading
 only: Check live results (Keywords: a keyword's Google results as they see them, into the new `results` collection),
 Check a page in your browser (Site health and Authority: a page once it has loaded, notes in `reports/pages/`) and

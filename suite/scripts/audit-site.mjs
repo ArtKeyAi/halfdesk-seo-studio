@@ -168,7 +168,9 @@ for (const issue of issues) {
 const existing = new Map((records.issues ?? []).map((row) => [row.id, row]));
 for (const [id, issue] of found) {
   const before = existing.get(id);
-  upsert('issues', id, { id, check: issue.check, severity: SEVERITY[issue.check] ?? 'notice', url: issue.url, detail: issue.detail, fix: RULES[issue.check]?.fix ?? '', lastSeen: date, ...(before ? (before.status === 'fixed' ? { status: 'open' } : {}) : { status: 'open', firstSeen: date }) });
+  // Only the collection's own fields: the app refuses a row with any other, so an extra `fix` here (the dashboard and
+  // the report take it from style/audit-rules.json) once kept every issue out while the score counted them.
+  upsert('issues', id, { id, check: issue.check, severity: SEVERITY[issue.check] ?? 'notice', url: issue.url, detail: issue.detail, lastSeen: date, ...(before ? (before.status === 'fixed' ? { status: 'open' } : {}) : { status: 'open', firstSeen: date }) });
 }
 for (const [id, row] of existing) if (!found.has(id) && row.status === 'open' && (row.url?.startsWith(origin) || onDomain(row.url, domain))) upsert('issues', id, { status: 'fixed' });
 

@@ -82,7 +82,7 @@ export function Settings() {
                 <span className="text-caption text-fg-secondary">
                   {browserReady
                     ? "Connected. Check live results, Check a page and Read Search Console use it, only when you start them."
-                    : "Optional. Your own Chrome or Edge for live results as you see them, pages once they've loaded, Search Console where you're signed in, and screenshots."}
+                    : "Optional. Your own Chrome, Edge or Brave for live results as you see them, pages once they've loaded, Search Console where you're signed in, and screenshots."}
                 </span>
               </span>
               <Button size="sm" variant="ghost" className="shrink-0" onClick={() => void setup.open('browser').catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)))}>

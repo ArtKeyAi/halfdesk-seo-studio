@@ -71,6 +71,28 @@ test('audit-site: crawls the site, finds the issues, writes the audit and its re
   assert.ok(audit.fields.score > 0 && audit.fields.score < 100);
   assert.ok(existsSync(join(dir, audit.fields.report)));
   assert.match(readFileSync(join(dir, audit.fields.report), 'utf8'), /## Errors/);
+  assert.equal(audit.fields.errors, run.changes.filter((change) => change.collection === 'issues' && change.fields.severity === 'error').length, 'every error the score counts is written as an issue');
+});
+
+// The Mac test (2026-12-14): a 93-page crawl showed Health score 0 with no issues listed, because the app refused every
+// issue row (an undeclared `fix` field) while the score counted them. A clean site scores 100.
+test('audit-site: a clean site scores 100 and writes no issues', () => {
+  const dir = scratchSuite();
+  const head = (title, description) => `<title>${title}</title><meta name="description" content="${description}">`;
+  const words = (topic) => `<p>${`${topic} notes from the roastery. `.repeat(60)}</p>`;
+  const fixtures = [
+    { match: `https://${SITE}/robots.txt`, status: 200, body: `User-agent: *\nSitemap: https://${SITE}/sitemap.xml\n` },
+    { match: `https://${SITE}/sitemap.xml`, status: 200, body: `<?xml version="1.0"?><urlset><url><loc>https://${SITE}/</loc></url><url><loc>https://${SITE}/about</loc></url><url><loc>https://${SITE}/blog/one</loc></url></urlset>` },
+    { match: `https://${SITE}/about`, status: 200, body: page(`<h1>About</h1>${words('About')}`, head('About Northwind Coffee Roasters', 'Who roasts the coffee.')) },
+    { match: `https://${SITE}/blog/one`, status: 200, body: page(`<h1>Cold brew</h1>${words('Cold brew')}<a href="/about">About</a>`, head('How to make cold brew at home', 'A cold brew guide.')) },
+    { match: `https://${SITE}/`, status: 200, body: page(`<h1>Home</h1><a href="/about">About</a><a href="/blog/one">Cold brew</a><script type="application/ld+json">{"@type":"Organization"}</script>`, head('Northwind Coffee Roasters: fresh coffee', 'Fresh specialty coffee.')) },
+  ];
+  const run = runScript(dir, 'audit-site', ['50'], { records: { domains }, fixtures });
+  assert.equal(run.code, 0, run.stderr);
+  assert.deepEqual(run.changes.filter((change) => change.collection === 'issues'), []);
+  const audit = run.changes.find((change) => change.collection === 'audits');
+  assert.deepEqual([audit.fields.pages, audit.fields.errors, audit.fields.warnings, audit.fields.notices, audit.fields.score], [3, 0, 0, 0, 100]);
+  assert.match(run.result, /^3 pages crawled\. Health score 100: 0 errors, 0 warnings, 0 notices\./);
 });
 
 test('keyword-ideas: adds new autocomplete ideas, skips known ones, tags questions', () => {

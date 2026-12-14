@@ -58,7 +58,7 @@ Passwords and keys reach only the action that uses them, and only after you appr
 optional: link any Search Console MCP server as `gsc` for free rankings and clicks.
 
 **Your browser** (optional, off unless you pick "Checks in your browser"): with Halfdesk's browser extension, three
-checks you start yourself work in your own Chrome or Edge, in a tab group of their own: **Check live results**
+checks you start yourself work in your own Chrome, Edge or Brave, in a tab group of their own: **Check live results**
 (Keywords), **Check a page in your browser** (Site health and Authority) and **Read Search Console in your browser**
 (Rankings). They only read pages and save screenshots in `reports/captures/`, each with the page it shows; nothing is
 published, submitted or changed there, and no other run uses your browser.

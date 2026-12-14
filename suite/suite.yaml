@@ -6,7 +6,7 @@
 # a service through lib/connections.mjs, by MCP sign-in or by key, whichever the person connected.
 name: SEO Studio
 description: Your whole organic growth in one place. Keywords, blog posts that read human, link building, backlink and Domain Rating tracking, rankings and site health.
-version: 1.1.0
+version: 1.1.1
 author: Halfdesk
 license: Apache-2.0
 
@@ -600,7 +600,8 @@ workflows:
     description: Turns the open site issues into a fix list, most important first.
     instructions: >-
       Have the analyst read the open rows of the issues collection and write reports/fix-plan-<date>.md: the fixes in
-      order of impact, each with the pages it affects and how to fix it in plain words.
+      order of impact, each with the pages it affects and how to fix it in plain words (style/audit-rules.json has each
+      check's fix).
     agents: [analyst]
   monthly-report:
     title: Write monthly report
