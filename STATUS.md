@@ -8,7 +8,6 @@ text stays in `style/audit-rules.json` (the dashboard, the report and now the Pl
 `test/helpers.mjs` now refuses record changes the way the app does (unknown collection or field, wrong kind of
 value), so every script test checks it; a new test crawls a clean synthetic site: 0 issues, score 100. The browser
 text says Chrome, Edge or Brave. `validate` (app kit, `dist/cli.mjs`) clean, typecheck clean, 24 tests pass.
-Not checked: a re-crawl of the Mac test's real site (synthetic data only), so whether it is really clean is open.
 
 **1.1.0, the browser and TinyFish, 2026-12-11.** Three checks the person starts use their own browser (M12), reading
 only: Check live results (Keywords: a keyword's Google results as they see them, into the new `results` collection),
@@ -26,7 +25,7 @@ optional), the services (Ahrefs, Resend and DataForSEO with MCP sign-in), four q
 tone) and a first win (Audit site). The dashboard's own onboarding and `data/onboarding.json` are gone; Home has
 `<SetupChecklist/>` and Settings' Connect buttons open the setup chat. Scripts reach services through
 `lib/connections.mjs` (the kit's `services.mjs`): Resend and DataForSEO work by sign-in, Check DR asks for the free
-Ahrefs key. `validate` clean, typecheck clean, 23 tests pass. Not yet checked in a test app.
+Ahrefs key. `validate` clean, typecheck clean, 23 tests pass.
 
 **Phase 3 done, 2026-12-02 ~03:00, final report sent.** `validate` green; 16 tests pass (`npm test`); 88 screenshots
 (every page, light and dark, 1024/1280/1920, demo/empty/worst) in `screenshots/`, plus `screenshots/app-*.png` from

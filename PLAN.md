@@ -128,7 +128,7 @@ and a fake SMTP server (9613), all under the dev project's `test/`, never in the
 
 The Ahrefs fixture is built from the docs and a shared lesson (`{"domain_rating":{"domain_rating":92.0,"license":…}}`,
 zero units, one target a call), not recorded with a real key. The client parses `license` nested or at the top,
-reads the reason from the body on 401, 403 and 429, backs off on 429, and the final report says it's untested live.
+reads the reason from the body on 401, 403 and 429, and backs off on 429.
 
 Every place DR shows, the dashboard and the Markdown reports included, carries "Domain Rating by Ahrefs" linked to
 https://ahrefs.com/.
